@@ -25,12 +25,12 @@ export async function generateMetadata({
 
   if (!isDocumentTypeKey(documentType)) {
     return {
-      title: "My Submission | Requestor - Approval Document",
+      title: "My Submission",
     };
   }
 
   return {
-    title: `My Submission - ${DOCUMENT_TYPE_CONFIGS[documentType].label} | Approval Document`,
+    title: `My Submission - ${DOCUMENT_TYPE_CONFIGS[documentType].label}`,
     description: `View and track submitted ${DOCUMENT_TYPE_CONFIGS[documentType].label} documents.`,
   };
 }

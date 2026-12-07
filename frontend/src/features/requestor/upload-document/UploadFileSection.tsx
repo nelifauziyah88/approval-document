@@ -11,6 +11,7 @@ export interface UploadFileSectionProps {
   error?: string;
   onFilesSelected: (files: File[]) => void;
   onRemoveFile: (fileId: string) => void;
+  onReplaceFile?: (fileId: string) => void;
 }
 
 export function UploadFileSection({
@@ -18,6 +19,7 @@ export function UploadFileSection({
   error,
   onFilesSelected,
   onRemoveFile,
+  onReplaceFile,
 }: UploadFileSectionProps) {
   return (
     <Card
@@ -49,7 +51,11 @@ export function UploadFileSection({
         error={error}
       />
 
-      <SelectedFileList files={files} onRemoveFile={onRemoveFile} />
+      <SelectedFileList
+        files={files}
+        onRemoveFile={onRemoveFile}
+        onReplaceFile={onReplaceFile}
+      />
 
       <div className="mt-4 rounded-lg border border-[#7A96C2] bg-white px-3.5 py-3">
         <p className="text-[12px] font-semibold text-[#0B55EC]">

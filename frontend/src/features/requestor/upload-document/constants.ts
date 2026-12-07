@@ -40,10 +40,11 @@ export interface UploadDocumentErrors {
 
 export interface SelectedDocumentFile {
   id: string;
-  file: File;
+  file?: File;
   name: string;
   size: number;
   extension: "docx" | "pdf";
+  isExisting?: boolean;
 }
 
 export const MAX_UPLOAD_FILE_SIZE_BYTES = 20 * 1024 * 1024;

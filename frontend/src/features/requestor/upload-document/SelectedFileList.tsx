@@ -6,6 +6,7 @@ import { formatFileSize, type SelectedDocumentFile } from "./constants";
 export interface SelectedFileListProps {
   files: SelectedDocumentFile[];
   onRemoveFile: (fileId: string) => void;
+  onReplaceFile?: (fileId: string) => void;
 }
 
 function FileTypeBadge({ extension }: { extension: "docx" | "pdf" }) {
@@ -33,6 +34,7 @@ function FileTypeBadge({ extension }: { extension: "docx" | "pdf" }) {
 export function SelectedFileList({
   files,
   onRemoveFile,
+  onReplaceFile,
 }: SelectedFileListProps) {
   if (files.length === 0) {
     return null;
@@ -57,26 +59,38 @@ export function SelectedFileList({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onRemoveFile(item.id)}
-            aria-label={`Remove ${item.name}`}
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B55EC]/40"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
+          <div className="flex shrink-0 items-center gap-1.5">
+            {onReplaceFile ? (
+              <button
+                type="button"
+                onClick={() => onReplaceFile(item.id)}
+                className="cursor-pointer rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-[#004DE8] hover:text-[#004DE8]"
+              >
+                Replace
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => onRemoveFile(item.id)}
+              aria-label={`Remove ${item.name}`}
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B55EC]/40"
             >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
         </li>
       ))}
     </ul>

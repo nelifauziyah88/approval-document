@@ -3,6 +3,13 @@ import type { DocumentTypeKey } from "../upload-document/constants";
 
 export type SubmissionStatus = "In Approval" | "Pending Approval" | "Draft";
 
+export interface ExistingDocumentFile {
+  id: string;
+  name: string;
+  size: number;
+  extension: "docx" | "pdf";
+}
+
 export interface SubmissionItem {
   id: string;
   documentType: DocumentTypeKey;
@@ -16,6 +23,7 @@ export interface SubmissionItem {
   relatedProject: string;
   description: string;
   status: SubmissionStatus;
+  files?: ExistingDocumentFile[];
 }
 
 export interface SubmissionFilterValues {
@@ -488,3 +496,31 @@ export const INITIAL_SUBMISSIONS: SubmissionItem[] = [
     status: "Draft",
   },
 ];
+
+export function getSubmissionFiles(
+  item: SubmissionItem
+): ExistingDocumentFile[] {
+  if (item.files && item.files.length > 0) {
+    return item.files;
+  }
+
+  const baseName = `${item.documentName
+    .trim()
+    .replace(/[^a-zA-Z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")}_${item.revision || "Rev0"}`;
+
+  return [
+    {
+      id: `${item.id}-docx`,
+      name: `${baseName}.docx`,
+      size: 2516582,
+      extension: "docx",
+    },
+    {
+      id: `${item.id}-pdf`,
+      name: `${baseName}.pdf`,
+      size: 2516582,
+      extension: "pdf",
+    },
+  ];
+}

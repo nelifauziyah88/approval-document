@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { RequestorShell } from "../components/RequestorShell";
 import {
@@ -7,17 +8,14 @@ import {
   type DocumentTypeKey,
 } from "../upload-document/constants";
 import {
-  INITIAL_SUBMISSIONS,
   type SubmissionFilterValues,
   type SubmissionItem,
 } from "./mySubmissionData";
 import { MySubmissionFilters } from "./MySubmissionFilters";
 import { MySubmissionPagination } from "./MySubmissionPagination";
 import { MySubmissionTable } from "./MySubmissionTable";
-import {
-  SubmissionDetailModal,
-  UpdateDraftModal,
-} from "./SubmissionModals";
+import { SubmissionDetailModal } from "./SubmissionModals";
+import { useSubmissionsStore } from "./submissionStore";
 
 export interface MySubmissionViewProps {
   documentType: DocumentTypeKey;
@@ -31,8 +29,12 @@ const DEFAULT_FILTERS: SubmissionFilterValues = {
 };
 
 function MySubmissionContent({ documentType }: MySubmissionViewProps) {
-  const [submissions, setSubmissions] = React.useState<SubmissionItem[]>(() =>
-    INITIAL_SUBMISSIONS.filter((item) => item.documentType === documentType)
+  const router = useRouter();
+  const allSubmissions = useSubmissionsStore();
+
+  const submissions = React.useMemo(
+    () => allSubmissions.filter((item) => item.documentType === documentType),
+    [allSubmissions, documentType]
   );
 
   const [draftFilters, setDraftFilters] =
@@ -44,9 +46,6 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
   const [pageSize, setPageSize] = React.useState(10);
 
   const [detailItem, setDetailItem] = React.useState<SubmissionItem | null>(
-    null
-  );
-  const [editingItem, setEditingItem] = React.useState<SubmissionItem | null>(
     null
   );
   const [actionNotice, setActionNotice] = React.useState<string | null>(null);
@@ -105,13 +104,9 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
     setCurrentPage(1);
   };
 
-  const handleSaveDraftUpdate = (updatedItem: SubmissionItem) => {
-    setSubmissions((prev) =>
-      prev.map((item) => (item.id === updatedItem.id ? updatedItem : item))
-    );
-    setEditingItem(null);
-    setActionNotice(
-      `Draft "${updatedItem.documentName}" (${updatedItem.documentNumber}) has been updated.`
+  const handleUpdateDraft = (item: SubmissionItem) => {
+    router.push(
+      `/requestor/${item.documentType}/update?id=${encodeURIComponent(item.id)}`
     );
   };
 
@@ -173,7 +168,7 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
         <MySubmissionTable
           items={paginatedSubmissions}
           onViewDetail={(item) => setDetailItem(item)}
-          onUpdateDraft={(item) => setEditingItem(item)}
+          onUpdateDraft={handleUpdateDraft}
           onDownloadFile={handleDownloadFile}
         />
 
@@ -191,15 +186,6 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
         item={detailItem}
         onClose={() => setDetailItem(null)}
       />
-
-      {editingItem ? (
-        <UpdateDraftModal
-          key={editingItem.id}
-          item={editingItem}
-          onClose={() => setEditingItem(null)}
-          onSave={handleSaveDraftUpdate}
-        />
-      ) : null}
     </div>
   );
 }
