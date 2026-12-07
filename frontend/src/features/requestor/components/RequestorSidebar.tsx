@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 import type { SidebarCategory } from "../data/dashboardData";
 
@@ -8,6 +9,7 @@ export interface RequestorSidebarProps {
   isDesktopOpen: boolean;
   isMobileOpen: boolean;
   onCloseMobile: () => void;
+  activeRoute?: string;
 }
 
 function CategoryGlyph({ icon }: { icon: SidebarCategory["icon"] }) {
@@ -110,12 +112,13 @@ export function RequestorSidebar({
   isDesktopOpen,
   isMobileOpen,
   onCloseMobile,
+  activeRoute = "dashboard",
 }: RequestorSidebarProps) {
   const [expandedIds, setExpandedIds] = React.useState<Record<string, boolean>>(
     () =>
       Object.fromEntries(categories.map((category) => [category.id, true]))
   );
-  const [activeItemKey, setActiveItemKey] = React.useState<string>("dashboard");
+  const [activeItemKey, setActiveItemKey] = React.useState<string>(activeRoute);
 
   const toggleCategory = (id: string) => {
     setExpandedIds((prev) => ({
@@ -127,13 +130,13 @@ export function RequestorSidebar({
   const sidebarContent = (
     <div className="flex h-full w-[240px] flex-col bg-[#0F1F4D] px-3 py-4 text-white">
       <div className="mb-3">
-        <button
-          type="button"
+        <Link
+          href="/requestor"
           onClick={() => {
             setActiveItemKey("dashboard");
             onCloseMobile();
           }}
-          className={`flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition-all ${
+          className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-[13px] font-medium transition-all ${
             activeItemKey === "dashboard"
               ? "bg-[#1660F6] text-white shadow-sm shadow-blue-950/30"
               : "text-slate-200 hover:bg-white/10"
@@ -155,7 +158,7 @@ export function RequestorSidebar({
             <rect x="14" y="14" width="7" height="7" rx="1" />
           </svg>
           <span>Dashboard</span>
-        </button>
+        </Link>
       </div>
 
       <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-wider text-blue-200/60 uppercase">
@@ -206,6 +209,42 @@ export function RequestorSidebar({
                   {category.items.map((item) => {
                     const itemKey = `${category.id}:${item.id}`;
                     const isSelected = activeItemKey === itemKey;
+                    const itemClassName = `flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] transition-colors ${
+                      isSelected
+                        ? "bg-[#1660F6] font-semibold text-white shadow-2xs"
+                        : "font-normal text-blue-100/80 hover:bg-white/8 hover:text-white"
+                    }`;
+
+                    if (
+                      item.id === "upload" ||
+                      item.id === "my-submission"
+                    ) {
+                      const targetHref =
+                        item.id === "upload"
+                          ? `/requestor/upload-document/${category.id}`
+                          : `/requestor/${category.id}/my-submission`;
+
+                      return (
+                        <li key={item.id}>
+                          <Link
+                            href={targetHref}
+                            onClick={() => {
+                              setActiveItemKey(itemKey);
+                              onCloseMobile();
+                            }}
+                            className={itemClassName}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                                isSelected ? "bg-white" : "bg-blue-200/45"
+                              }`}
+                            />
+                            <span>{item.label}</span>
+                          </Link>
+                        </li>
+                      );
+                    }
 
                     return (
                       <li key={item.id}>
@@ -215,16 +254,12 @@ export function RequestorSidebar({
                             setActiveItemKey(itemKey);
                             onCloseMobile();
                           }}
-                          className={`flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] transition-colors ${
-                            isSelected
-                              ? "bg-white/15 font-semibold text-white"
-                              : "font-normal text-blue-100/80 hover:bg-white/8 hover:text-white"
-                          }`}
+                          className={itemClassName}
                         >
                           <span
                             aria-hidden="true"
                             className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                              isSelected ? "bg-blue-300" : "bg-blue-200/45"
+                              isSelected ? "bg-white" : "bg-blue-200/45"
                             }`}
                           />
                           <span>{item.label}</span>

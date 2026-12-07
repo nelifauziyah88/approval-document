@@ -1,6 +1,6 @@
 import * as React from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps
@@ -18,6 +18,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "border border-[#7A96C2] bg-white text-[#1E293B] hover:bg-slate-50 active:bg-slate-100 focus-visible:ring-slate-300",
   ghost:
     "bg-transparent text-[#1E44B8] hover:bg-blue-50 active:bg-blue-100 focus-visible:ring-blue-200",
+  danger:
+    "bg-[#E61919] text-white hover:bg-[#CC1414] active:bg-[#B31010] focus-visible:ring-red-500/35",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

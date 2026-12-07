@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RequestorDashboard } from "@/features/requestor/components/RequestorDashboard";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Requestor - Approval Document",
+  title: "Dashboard",
   description:
     "Requestor dashboard overview for submitted documents and approval statuses.",
 };
