@@ -179,16 +179,31 @@ export function ApprovalInformationCard({
       );
     }
 
+    const signedCount = otherApprovers.filter(
+      (approver) => approver.status === "Approved"
+    ).length;
+
     return (
       <Card
         title="Approval Information"
         icon={APPROVAL_ICON}
         className="mt-5 p-4 sm:p-5"
       >
-        <p className="mb-3 text-[12.5px] text-slate-500">
-          Approver sign-offs configured for this uploaded document (
-          {otherApprovers.length} approvers).
-        </p>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[12.5px] text-slate-500">
+            Assigned approvers for this document ({signedCount} of{" "}
+            {otherApprovers.length} signed).
+          </p>
+          <span
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+              signedCount > 0
+                ? "border-[#003EFF]/25 bg-[#003EFF]/10 text-[#003EFF]"
+                : "border-amber-200 bg-amber-50 text-amber-700"
+            }`}
+          >
+            {signedCount}/{otherApprovers.length} Signed
+          </span>
+        </div>
         <ApprovalStagesTable
           stages={otherApprovers}
           firstColumnLabel="Signer"

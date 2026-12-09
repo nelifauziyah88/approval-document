@@ -1,4 +1,7 @@
-import type { SubmissionItem } from "../my-submission/mySubmissionData";
+import type {
+  SubmissionItem,
+  SubmissionStatus,
+} from "../my-submission/mySubmissionData";
 import type { DocumentTypeKey } from "../upload-document/constants";
 
 export type ApprovalStageStatus =
@@ -184,26 +187,13 @@ export function buildOtherDocumentApprovers(
             authority: "Authorized Approver",
             approverName: "Mahmud Amma Rizki",
             roleTitle: submission.currentApprover || "Section Manager",
+            signed: false,
           },
         ];
 
   return configs.map((config, index) => {
     const order = index + 1;
-    let status: ApprovalStageStatus = "Pending";
-    let date = "—";
-    let signatureText: string | undefined;
-
-    if (submission.status === "In Approval") {
-      if (configs.length === 1) {
-        status = "In Approval";
-      } else if (index === 0) {
-        status = "Approved";
-        date = submission.submittedDate;
-        signatureText = toSignatureMonogram(config.approverName);
-      } else if (index === 1) {
-        status = "In Approval";
-      }
-    }
+    const isSigned = submission.status !== "Draft" && Boolean(config.signed);
 
     return {
       id: `${submission.id}-approver-${order}`,
@@ -211,10 +201,27 @@ export function buildOtherDocumentApprovers(
       authority: config.authority,
       approverName: config.approverName,
       roleTitle: config.roleTitle,
-      signatureText,
-      date,
-      status,
+      signatureText: isSigned
+        ? toSignatureMonogram(config.approverName)
+        : undefined,
+      date: isSigned ? config.signedDate || submission.submittedDate : "—",
+      status: isSigned ? "Approved" : "Pending",
       includeInDocument: true,
     };
   });
+}
+
+export function deriveOtherDocumentStatus(
+  submission: SubmissionItem,
+  approvers: SequentialApprovalStage[]
+): SubmissionStatus {
+  if (submission.status === "Draft") {
+    return "Draft";
+  }
+
+  const signedCount = approvers.filter(
+    (approver) => approver.status === "Approved"
+  ).length;
+
+  return signedCount > 0 ? "In Approval" : "Pending Approval";
 }
