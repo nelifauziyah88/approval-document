@@ -13,7 +13,7 @@ export function LoginHeader({
 }: LoginHeaderProps) {
   return (
     <header className={`text-center ${className}`.trim()}>
-      <h1 className="text-[26px] font-bold tracking-[-0.015em] text-[#0639E6] sm:text-[28px]">
+      <h1 className="text-[26px] font-bold tracking-[-0.015em] text-[#003EFF] sm:text-[28px]">
         {title}
       </h1>
       {subtitle ? (

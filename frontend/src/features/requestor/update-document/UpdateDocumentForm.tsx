@@ -368,7 +368,7 @@ function UpdateDocumentFormInner({
                 type="submit"
                 variant="primary"
                 fullWidth
-                className="h-11 gap-2 rounded-lg bg-[#2563EB] text-sm font-semibold hover:bg-[#1D4ED8]"
+                className="h-11 gap-2 rounded-lg bg-[#003EFF] text-sm font-semibold hover:bg-[#0033D6]"
               >
                 <svg
                   aria-hidden="true"

@@ -50,7 +50,7 @@ export function DocumentPreviewCard({
   return (
     <Card className="p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[#0B55EC]">
+        <div className="flex items-center gap-2 text-[#003EFF]">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -129,7 +129,7 @@ export function DocumentPreviewCard({
               <span className="font-bold text-slate-700">B</span>
               <span className="italic text-slate-700">I</span>
               <span className="underline text-slate-700">U</span>
-              <span className="font-semibold text-[#0B55EC]">A</span>
+              <span className="font-semibold text-[#003EFF]">A</span>
               <span className="mx-1 h-3.5 w-px bg-slate-300" />
               <span className="text-[10.5px] text-slate-400">{fileName}</span>
             </div>
@@ -170,10 +170,10 @@ export function DocumentPreviewCard({
               <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                 Seatrium Internal Service System
               </p>
-              <h3 className="mt-4 text-[18px] font-bold tracking-tight text-[#1E50D8] sm:text-[20px]">
+              <h3 className="mt-4 text-[18px] font-bold tracking-tight text-[#003EFF] sm:text-[20px]">
                 {submission.documentName}
               </h3>
-              <p className="mt-2 text-[16px] font-bold tracking-tight text-[#1E50D8]">
+              <p className="mt-2 text-[16px] font-bold tracking-tight text-[#003EFF]">
                 {submission.documentNumber}
               </p>
             </div>
@@ -181,7 +181,7 @@ export function DocumentPreviewCard({
             <div className="mt-8 overflow-x-auto">
               <table className="w-full border-collapse border border-slate-400 text-center text-[11px]">
                 <thead>
-                  <tr className="bg-[#0B55EC] text-white">
+                  <tr className="bg-[#003EFF] text-white">
                     <th className="border border-slate-400 px-2.5 py-1.5 font-medium">
                       Authority
                     </th>
@@ -207,7 +207,7 @@ export function DocumentPreviewCard({
                       </td>
                       <td className="border border-slate-400 px-2.5 py-2">
                         {row.signatureText ? (
-                          <span className="font-serif text-[13px] italic font-semibold text-[#0B55EC]">
+                          <span className="font-serif text-[13px] italic font-semibold text-[#003EFF]">
                             {row.signatureText}
                           </span>
                         ) : (

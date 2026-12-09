@@ -159,7 +159,7 @@ export function UploadDocumentForm({
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Upload Document
           </h1>
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0B55EC] ring-1 ring-blue-200/70 ring-inset">
+          <span className="inline-flex items-center rounded-full bg-[#003EFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#003EFF] ring-1 ring-[#003EFF]/25 ring-inset">
             {DOCUMENT_TYPE_CONFIGS[values.documentType].label}
           </span>
         </div>
@@ -225,7 +225,7 @@ export function UploadDocumentForm({
                 type="submit"
                 variant="primary"
                 fullWidth
-                className="h-11 gap-2 rounded-lg bg-[#2563EB] text-sm font-semibold hover:bg-[#1D4ED8]"
+                className="h-11 gap-2 rounded-lg bg-[#003EFF] text-sm font-semibold hover:bg-[#0033D6]"
               >
                 <svg
                   aria-hidden="true"

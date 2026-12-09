@@ -84,7 +84,7 @@ export function MySubmissionTable({
                       onClick={() => onViewDetail(item)}
                       title="Detail"
                       aria-label={`View detail for ${item.documentName}`}
-                      className="inline-flex h-7 w-7 cursor-pointer flex-col items-center justify-center rounded-[4px] bg-[#004DE8] text-white transition-colors hover:bg-[#003EC2]"
+                      className="inline-flex h-7 w-7 cursor-pointer flex-col items-center justify-center rounded-[5px] border border-[#003EFF]/25 bg-[#003EFF]/10 text-[#003EFF] transition-colors hover:bg-[#003EFF]/20"
                     >
                       <svg
                         aria-hidden="true"
@@ -111,7 +111,7 @@ export function MySubmissionTable({
                         onClick={() => onUpdateDraft(item)}
                         title="Update Draft"
                         aria-label={`Update draft ${item.documentName}`}
-                        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] bg-[#E59D18] text-white transition-colors hover:bg-[#CA8A12]"
+                        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-amber-200 bg-amber-50 text-amber-700 transition-colors hover:bg-amber-100"
                       >
                         <svg
                           aria-hidden="true"
@@ -134,7 +134,7 @@ export function MySubmissionTable({
                       onClick={() => onDownloadFile(item, "docx")}
                       title="Download Word (.docx)"
                       aria-label={`Download Word file for ${item.documentName}`}
-                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-blue-200 bg-[#EBF2FF] text-[10px] font-bold text-[#2B579A] transition-colors hover:bg-[#DCE8FF]"
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-sky-200 bg-sky-50 text-[10px] font-bold text-sky-700 transition-colors hover:bg-sky-100"
                     >
                       W
                     </button>
@@ -144,7 +144,7 @@ export function MySubmissionTable({
                       onClick={() => onDownloadFile(item, "pdf")}
                       title="Download PDF"
                       aria-label={`Download PDF file for ${item.documentName}`}
-                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-red-200 bg-[#FEECEC] text-[9px] font-bold text-[#D9383A] transition-colors hover:bg-[#FDD8D8]"
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-rose-200 bg-rose-50 text-[9px] font-bold text-rose-600 transition-colors hover:bg-rose-100"
                     >
                       PDF
                     </button>

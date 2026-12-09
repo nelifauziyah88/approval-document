@@ -55,7 +55,7 @@ export default function RequestorUpdateDocumentPage({
   params: Promise<{ documentType: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen w-full bg-[#F6F8FC]" />}>
+    <Suspense fallback={<div className="min-h-screen w-full bg-[#F7F7F7]" />}>
       <UpdateDocumentRouteContent params={params} />
     </Suspense>
   );

@@ -9,7 +9,7 @@ interface StatusBadgeConfig {
 const STATUS_STYLE_MAP: Record<DocumentStatusType, StatusBadgeConfig> = {
   submitted: {
     bgClass: "bg-[#EFF4FF]",
-    iconColorClass: "text-[#2563EB]",
+    iconColorClass: "text-[#003EFF]",
   },
   pending: {
     bgClass: "bg-[#FEF9E7]",
@@ -17,7 +17,7 @@ const STATUS_STYLE_MAP: Record<DocumentStatusType, StatusBadgeConfig> = {
   },
   in_approval: {
     bgClass: "bg-[#EFF4FF]",
-    iconColorClass: "text-[#2563EB]",
+    iconColorClass: "text-[#003EFF]",
   },
   completed: {
     bgClass: "bg-[#ECFDF3]",

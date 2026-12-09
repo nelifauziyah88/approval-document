@@ -66,7 +66,7 @@ export function MySubmissionPagination({
                 aria-current={isActive ? "page" : undefined}
                 className={`inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-[5px] border px-2 text-[12.5px] font-medium transition-colors ${
                   isActive
-                    ? "border-[#004DE8] bg-[#004DE8] text-white"
+                    ? "border-[#003EFF] bg-[#003EFF] text-white"
                     : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -102,7 +102,7 @@ export function MySubmissionPagination({
             aria-label="Rows per page"
             value={String(pageSize)}
             onChange={(event) => onPageSizeChange(Number(event.target.value))}
-            className="h-8 cursor-pointer appearance-none rounded-[5px] border border-slate-300 bg-white pr-7 pl-2.5 text-[12.5px] font-medium text-slate-700 focus:border-[#004DE8] focus:outline-none"
+            className="h-8 cursor-pointer appearance-none rounded-[5px] border border-slate-300 bg-white pr-7 pl-2.5 text-[12.5px] font-medium text-slate-700 focus:border-[#003EFF] focus:outline-none"
           >
             {PAGE_SIZE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>

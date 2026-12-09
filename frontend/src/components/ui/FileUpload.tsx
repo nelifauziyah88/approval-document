@@ -75,13 +75,13 @@ export function FileUpload({
         onDrop={handleDrop}
         className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
           isDragging
-            ? "border-[#0B55EC] bg-blue-50/70"
+            ? "border-[#003EFF] bg-blue-50/70"
             : error
               ? "border-red-400 bg-red-50/20"
-              : "border-[#6D93D6] bg-slate-50/35 hover:border-[#0B55EC] hover:bg-blue-50/20"
+              : "border-[#6D93D6] bg-slate-50/35 hover:border-[#003EFF] hover:bg-blue-50/20"
         }`.trim()}
       >
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#6D93D6]/70 bg-white text-[#0B55EC]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#6D93D6]/70 bg-white text-[#003EFF]">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -105,7 +105,7 @@ export function FileUpload({
 
         <label
           htmlFor={inputId}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#6D93D6] bg-white px-4 py-1.5 text-[13px] font-semibold text-[#0B55EC] shadow-2xs transition-colors hover:border-[#0B55EC] hover:bg-blue-50"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#6D93D6] bg-white px-4 py-1.5 text-[13px] font-semibold text-[#003EFF] shadow-2xs transition-colors hover:border-[#003EFF] hover:bg-blue-50"
         >
           <svg
             aria-hidden="true"

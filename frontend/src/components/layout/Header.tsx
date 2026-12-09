@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { RequestorNavbar } from "@/features/requestor/components/RequestorNavbar";
-import { RequestorSubNavbar } from "@/features/requestor/components/RequestorSubNavbar";
 
 export interface HeaderProps {
   userName: string;
@@ -16,12 +15,10 @@ export function Header({
   isSidebarOpen,
 }: HeaderProps) {
   return (
-    <>
-      <RequestorNavbar userName={userName} />
-      <RequestorSubNavbar
-        onToggleSidebar={onToggleSidebar}
-        isSidebarOpen={isSidebarOpen}
-      />
-    </>
+    <RequestorNavbar
+      userName={userName}
+      onToggleSidebar={onToggleSidebar}
+      isSidebarOpen={isSidebarOpen}
+    />
   );
 }

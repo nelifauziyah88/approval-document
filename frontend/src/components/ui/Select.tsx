@@ -63,7 +63,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             } ${
               error
                 ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                : "border-[#7A96C2] focus:border-[#003CFF] focus:ring-[#003CFF]/15"
+                : "border-[#7A96C2] focus:border-[#003EFF] focus:ring-[#003EFF]/15"
             } ${className}`.trim()}
             {...props}
           >

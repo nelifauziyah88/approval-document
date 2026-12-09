@@ -75,7 +75,7 @@ export function MySubmissionFilters({
 
         <Button
           type="submit"
-          className="h-[38px] rounded-[6px] bg-[#004DE8] px-6 text-[13px] font-medium hover:bg-[#003EC2]"
+          className="h-[38px] rounded-[6px] bg-[#003EFF] px-6 text-[13px] font-medium hover:bg-[#0033D6]"
         >
           Filter
         </Button>

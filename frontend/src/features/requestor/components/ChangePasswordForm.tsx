@@ -141,7 +141,7 @@ export function ChangePasswordForm({
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors ${
                   isActive
-                    ? "bg-[#003CFF]/10 text-[#0639E6] ring-1 ring-[#003CFF]/20 ring-inset"
+                    ? "bg-[#003EFF]/10 text-[#003EFF] ring-1 ring-[#003EFF]/20 ring-inset"
                     : isCompleted
                       ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 ring-inset"
                       : "bg-slate-100 text-slate-400"
@@ -165,7 +165,7 @@ export function ChangePasswordForm({
       {statusMessage ? (
         <div
           role="status"
-          className="mb-5 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[13px] leading-snug text-[#1E44B8]"
+          className="mb-5 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[13px] leading-snug text-[#003EFF]"
         >
           {statusMessage}
         </div>
@@ -211,7 +211,7 @@ export function ChangePasswordForm({
           <div className="flex items-center justify-between pt-2">
             <Link
               href={dashboardHref}
-              className="text-[13px] font-medium text-slate-600 underline underline-offset-2 transition-colors hover:text-[#003CFF]"
+              className="text-[13px] font-medium text-slate-600 underline underline-offset-2 transition-colors hover:text-[#003EFF]"
             >
               Back to Dashboard
             </Link>

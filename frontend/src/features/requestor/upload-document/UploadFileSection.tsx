@@ -58,7 +58,7 @@ export function UploadFileSection({
       />
 
       <div className="mt-4 rounded-lg border border-[#7A96C2] bg-white px-3.5 py-3">
-        <p className="text-[12px] font-semibold text-[#0B55EC]">
+        <p className="text-[12px] font-semibold text-[#003EFF]">
           Please Ensure:
         </p>
         <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11.5px] leading-relaxed text-slate-700">

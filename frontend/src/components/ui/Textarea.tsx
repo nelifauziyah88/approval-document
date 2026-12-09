@@ -51,7 +51,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           className={`min-h-[104px] w-full resize-y rounded-[5px] border bg-white px-3.5 py-2.5 text-sm text-[#111827] transition-colors placeholder:text-[13px] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 ${
             error
               ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-              : "border-[#7A96C2] focus:border-[#003CFF] focus:ring-[#003CFF]/15"
+              : "border-[#7A96C2] focus:border-[#003EFF] focus:ring-[#003EFF]/15"
           } ${className}`.trim()}
           {...props}
         />

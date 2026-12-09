@@ -44,7 +44,7 @@ export function DocumentAttentionCard({
 
         <button
           type="button"
-          className="shrink-0 cursor-pointer text-[12.5px] font-medium text-[#0B55EC] transition-colors hover:text-[#083EA8] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B55EC]/40"
+          className="shrink-0 cursor-pointer text-[12.5px] font-medium text-[#003EFF] transition-colors hover:text-[#0033D6] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
         >
           View All
         </button>

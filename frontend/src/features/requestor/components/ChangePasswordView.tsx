@@ -14,7 +14,7 @@ export function ChangePasswordView() {
             <p className="text-[14px] font-medium text-slate-500">
               {REQUESTOR_USER_NAME}
             </p>
-            <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0B55EC] ring-1 ring-blue-200/70 ring-inset">
+            <span className="inline-flex items-center rounded-full bg-[#003EFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#003EFF] ring-1 ring-[#003EFF]/25 ring-inset">
               Account Security
             </span>
           </div>

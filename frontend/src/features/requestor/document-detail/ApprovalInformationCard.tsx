@@ -54,7 +54,7 @@ function ApprovalStagesTable({
               </td>
               <td className="px-3 py-2.5 text-center">
                 {stage.signatureText ? (
-                  <span className="inline-block rounded border border-blue-200 bg-blue-50/50 px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#0B55EC]">
+                  <span className="inline-block rounded border border-blue-200 bg-blue-50/50 px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#003EFF]">
                     {stage.signatureText}
                   </span>
                 ) : (
@@ -163,7 +163,7 @@ export function ApprovalInformationCard({
                 </dt>
                 <dd className="mt-0.5 text-slate-800">
                   {singleApprover.signatureText ? (
-                    <span className="inline-block rounded border border-blue-200 bg-white px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#0B55EC]">
+                    <span className="inline-block rounded border border-blue-200 bg-white px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#003EFF]">
                       {singleApprover.signatureText}
                     </span>
                   ) : (

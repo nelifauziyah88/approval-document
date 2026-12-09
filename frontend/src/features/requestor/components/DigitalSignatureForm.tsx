@@ -21,7 +21,7 @@ export interface DigitalSignatureFormProps {
 const PEN_COLORS = [
   { id: "navy", label: "Navy Ink", value: "#0F1F4D" },
   { id: "black", label: "Black Ink", value: "#0F172A" },
-  { id: "blue", label: "Royal Blue", value: "#0639E6" },
+  { id: "blue", label: "Royal Blue", value: "#003EFF" },
 ];
 
 const MAX_FILE_SIZE_BYTES = 2 * 1024 * 1024;
@@ -304,7 +304,7 @@ export function DigitalSignatureForm({
             }}
             className={`cursor-pointer rounded-md px-4 py-1.5 text-[13px] font-medium transition-all ${
               mode === "draw"
-                ? "bg-white text-[#0639E6] shadow-2xs ring-1 ring-slate-200/80"
+                ? "bg-white text-[#003EFF] shadow-2xs ring-1 ring-slate-200/80"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -322,7 +322,7 @@ export function DigitalSignatureForm({
             }}
             className={`cursor-pointer rounded-md px-4 py-1.5 text-[13px] font-medium transition-all ${
               mode === "upload"
-                ? "bg-white text-[#0639E6] shadow-2xs ring-1 ring-slate-200/80"
+                ? "bg-white text-[#003EFF] shadow-2xs ring-1 ring-slate-200/80"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
@@ -333,7 +333,7 @@ export function DigitalSignatureForm({
         {statusMessage ? (
           <div
             role="status"
-            className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[13px] leading-snug text-[#1E44B8]"
+            className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[13px] leading-snug text-[#003EFF]"
           >
             {statusMessage}
           </div>
@@ -366,7 +366,7 @@ export function DigitalSignatureForm({
                         onClick={() => setPenColor(color.value)}
                         className={`h-6 w-6 cursor-pointer rounded-full border-2 transition-transform ${
                           penColor === color.value
-                            ? "scale-110 border-[#003CFF] ring-2 ring-[#003CFF]/20"
+                            ? "scale-110 border-[#003EFF] ring-2 ring-[#003EFF]/20"
                             : "border-white ring-1 ring-slate-300"
                         }`}
                         style={{ backgroundColor: color.value }}
@@ -425,9 +425,9 @@ export function DigitalSignatureForm({
               {!uploadedDataUrl ? (
                 <label
                   htmlFor="signature-file-input"
-                  className="flex h-56 w-full cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#7A96C2] bg-slate-50/50 px-6 text-center transition-colors hover:border-[#003CFF] hover:bg-blue-50/30"
+                  className="flex h-56 w-full cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#7A96C2] bg-slate-50/50 px-6 text-center transition-colors hover:border-[#003EFF] hover:bg-blue-50/30"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#0B55EC]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#003EFF]/10 text-[#003EFF]">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
@@ -482,7 +482,7 @@ export function DigitalSignatureForm({
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <Link
               href={dashboardHref}
-              className="text-[13px] font-medium text-slate-600 underline underline-offset-2 transition-colors hover:text-[#003CFF]"
+              className="text-[13px] font-medium text-slate-600 underline underline-offset-2 transition-colors hover:text-[#003EFF]"
             >
               Back to Dashboard
             </Link>
@@ -518,7 +518,7 @@ export function DigitalSignatureForm({
               savedSignatureUrl
                 ? "bg-emerald-50 text-emerald-700 ring-emerald-200/80"
                 : previewDisplayUrl
-                  ? "bg-blue-50 text-[#0B55EC] ring-blue-200/70"
+                  ? "bg-[#003EFF]/10 text-[#003EFF] ring-[#003EFF]/25"
                   : "bg-slate-100 text-slate-500 ring-slate-200"
             }`}
           >

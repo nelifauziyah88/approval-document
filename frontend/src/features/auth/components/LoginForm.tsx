@@ -134,7 +134,7 @@ export function LoginForm({
           <div className="mt-2">
             <Link
               href={forgotPasswordHref}
-              className="inline-block text-[13px] font-normal text-[#1E293B] underline underline-offset-2 transition-colors hover:text-[#003CFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003CFF]/40"
+              className="inline-block text-[13px] font-normal text-[#1E293B] underline underline-offset-2 transition-colors hover:text-[#003EFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
             >
               Forgot Password
             </Link>

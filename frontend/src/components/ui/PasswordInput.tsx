@@ -59,7 +59,7 @@ export const PasswordInput = React.forwardRef<
           onClick={() => setShowPassword((prev) => !prev)}
           aria-label={showPassword ? "Hide password" : "Show password"}
           aria-pressed={showPassword}
-          className="flex cursor-pointer items-center justify-center rounded p-1 text-[#9CA3AF] transition-colors hover:text-[#4B5563] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003CFF]/40"
+          className="flex cursor-pointer items-center justify-center rounded p-1 text-[#9CA3AF] transition-colors hover:text-[#4B5563] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
         >
           {showPassword ? <EyeOffIcon /> : <EyeIcon />}
         </button>

@@ -194,7 +194,7 @@ export function ForgotPasswordForm({
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors ${
             step === 1
-              ? "bg-[#003CFF]/10 text-[#0639E6]"
+              ? "bg-[#003EFF]/10 text-[#003EFF]"
               : "bg-slate-100 text-slate-600"
           }`}
         >
@@ -207,7 +207,7 @@ export function ForgotPasswordForm({
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors ${
             step === 2
-              ? "bg-[#003CFF]/10 text-[#0639E6]"
+              ? "bg-[#003EFF]/10 text-[#003EFF]"
               : "bg-slate-100 text-slate-400"
           }`}
         >
@@ -219,7 +219,7 @@ export function ForgotPasswordForm({
       {statusMessage ? (
         <div
           role="status"
-          className="mb-4 rounded-[5px] border border-blue-200 bg-blue-50 px-3 py-2.5 text-[13px] leading-snug text-[#1E44B8]"
+          className="mb-4 rounded-[5px] border border-blue-200 bg-blue-50 px-3 py-2.5 text-[13px] leading-snug text-[#003EFF]"
         >
           {statusMessage}
         </div>
@@ -365,7 +365,7 @@ export function ForgotPasswordForm({
             <button
               type="button"
               onClick={handleBackToStepOne}
-              className="cursor-pointer text-[13px] font-normal text-[#1E293B] underline underline-offset-2 transition-colors hover:text-[#003CFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003CFF]/40"
+              className="cursor-pointer text-[13px] font-normal text-[#1E293B] underline underline-offset-2 transition-colors hover:text-[#003EFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
             >
               Back to Step 1
             </button>
@@ -382,7 +382,7 @@ export function ForgotPasswordForm({
       <div className="mt-6 text-center">
         <Link
           href={loginHref}
-          className="inline-block text-[13px] font-normal text-[#1E293B] underline underline-offset-2 transition-colors hover:text-[#003CFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003CFF]/40"
+          className="inline-block text-[13px] font-normal text-[#1E293B] underline underline-offset-2 transition-colors hover:text-[#003EFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
         >
           Back to Sign In
         </Link>

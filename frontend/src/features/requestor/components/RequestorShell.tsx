@@ -31,7 +31,7 @@ export function RequestorShell({
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#F6F8FC] text-slate-900">
+    <div className="flex min-h-screen w-full flex-col bg-[#F7F7F7] text-slate-900">
       <Header
         userName={REQUESTOR_USER_NAME}
         onToggleSidebar={handleToggleSidebar}
@@ -44,10 +44,11 @@ export function RequestorShell({
           isDesktopOpen={isDesktopSidebarOpen}
           isMobileOpen={isMobileSidebarOpen}
           onCloseMobile={() => setIsMobileSidebarOpen(false)}
+          onExpandDesktop={() => setIsDesktopSidebarOpen(true)}
           activeRoute={activeRoute}
         />
 
-        <main className="min-w-0 flex-1 bg-[#F6F8FC] px-4 py-6 sm:px-6 lg:px-8">
+        <main className="min-w-0 flex-1 bg-[#F7F7F7] px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1440px]">{children}</div>
         </main>
       </div>

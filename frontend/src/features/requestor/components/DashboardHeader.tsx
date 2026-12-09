@@ -12,7 +12,7 @@ export function DashboardHeader({ userName }: DashboardHeaderProps) {
           <p className="text-[14px] font-medium text-slate-500">
             Welcome back, {userName}
           </p>
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0B55EC] ring-1 ring-blue-200/70 ring-inset">
+          <span className="inline-flex items-center rounded-full bg-[#003EFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#003EFF] ring-1 ring-[#003EFF]/25 ring-inset">
             Requestor
           </span>
         </div>
@@ -50,10 +50,10 @@ export function DashboardHeader({ userName }: DashboardHeaderProps) {
             stroke="#93C5FD"
             strokeWidth="1"
           />
-          <rect x="55" y="16" width="22" height="3" rx="1.5" fill="#2563EB" />
+          <rect x="55" y="16" width="22" height="3" rx="1.5" fill="#003EFF" />
           <rect x="55" y="23" width="20" height="3" rx="1.5" fill="#60A5FA" />
           <rect x="55" y="30" width="14" height="3" rx="1.5" fill="#93C5FD" />
-          <circle cx="88" cy="46" r="12" fill="#0B55EC" />
+          <circle cx="88" cy="46" r="12" fill="#003EFF" />
           <path
             d="m83 46 3.5 3.5L93 43"
             fill="none"
@@ -64,7 +64,7 @@ export function DashboardHeader({ userName }: DashboardHeaderProps) {
           />
         </svg>
 
-        <p className="text-[12.5px] font-semibold leading-snug text-[#0B46C8]">
+        <p className="text-[12.5px] font-semibold leading-snug text-[#003EFF]">
           Submit. Track.
           <br />
           Get Approved.

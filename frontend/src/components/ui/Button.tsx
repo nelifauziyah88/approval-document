@@ -13,11 +13,11 @@ export interface ButtonProps
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#003CFF] text-white hover:bg-[#0031D6] active:bg-[#0027AD] focus-visible:ring-[#003CFF]/35",
+    "bg-[#003EFF] text-white hover:bg-[#0033D6] active:bg-[#0029AD] focus-visible:ring-[#003EFF]/35",
   secondary:
     "border border-[#7A96C2] bg-white text-[#1E293B] hover:bg-slate-50 active:bg-slate-100 focus-visible:ring-slate-300",
   ghost:
-    "bg-transparent text-[#1E44B8] hover:bg-blue-50 active:bg-blue-100 focus-visible:ring-blue-200",
+    "bg-transparent text-[#003EFF] hover:bg-blue-50 active:bg-blue-100 focus-visible:ring-blue-200",
   danger:
     "bg-[#E61919] text-white hover:bg-[#CC1414] active:bg-[#B31010] focus-visible:ring-red-500/35",
 };

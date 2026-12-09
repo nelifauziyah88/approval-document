@@ -79,7 +79,7 @@ export const APPROVAL_STATUS_LEGEND: ApprovalSliceItem[] = [
     label: "Pending Approval",
     count: 5,
     percentage: 21,
-    color: "#3B74F6",
+    color: "#003EFF",
   },
   {
     id: "in-approval",

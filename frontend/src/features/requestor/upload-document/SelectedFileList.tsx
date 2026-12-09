@@ -64,7 +64,7 @@ export function SelectedFileList({
               <button
                 type="button"
                 onClick={() => onReplaceFile(item.id)}
-                className="cursor-pointer rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-[#004DE8] hover:text-[#004DE8]"
+                className="cursor-pointer rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-[#003EFF] hover:text-[#003EFF]"
               >
                 Replace
               </button>
@@ -74,7 +74,7 @@ export function SelectedFileList({
               type="button"
               onClick={() => onRemoveFile(item.id)}
               aria-label={`Remove ${item.name}`}
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B55EC]/40"
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
             >
               <svg
                 aria-hidden="true"

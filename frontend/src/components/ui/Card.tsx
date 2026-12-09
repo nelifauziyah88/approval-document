@@ -21,7 +21,7 @@ export function Card({
     >
       {title ? (
         <div
-          className={`mb-4 flex items-center gap-2 text-[#0B55EC] ${headerClassName}`.trim()}
+          className={`mb-4 flex items-center gap-2 text-[#003EFF] ${headerClassName}`.trim()}
         >
           {icon ? <span className="shrink-0">{icon}</span> : null}
           <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>

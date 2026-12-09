@@ -149,7 +149,7 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
       {actionNotice ? (
         <div
           role="status"
-          className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[12.5px] text-[#1E44B8]"
+          className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[12.5px] text-[#003EFF]"
         >
           <span>{actionNotice}</span>
           <button
@@ -198,7 +198,7 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
                 setTableSearch(event.target.value);
                 setCurrentPage(1);
               }}
-              className="h-9 w-full rounded-[6px] border border-slate-300 bg-white pr-8 pl-9 text-[13px] text-slate-800 placeholder:text-[12.5px] placeholder:text-slate-400 focus:border-[#004DE8] focus:outline-none focus:ring-2 focus:ring-[#004DE8]/15"
+              className="h-9 w-full rounded-[6px] border border-slate-300 bg-white pr-8 pl-9 text-[13px] text-slate-800 placeholder:text-[12.5px] placeholder:text-slate-400 focus:border-[#003EFF] focus:outline-none focus:ring-2 focus:ring-[#003EFF]/15"
             />
 
             {tableSearch ? (

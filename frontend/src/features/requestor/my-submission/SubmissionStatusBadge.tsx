@@ -6,9 +6,11 @@ export interface SubmissionStatusBadgeProps {
 }
 
 const STATUS_BADGE_CLASSES: Record<SubmissionStatus, string> = {
-  "In Approval": "bg-[#3B6EF6] text-white",
-  "Pending Approval": "bg-[#E8BA30] text-white",
-  Draft: "bg-[#9CA3AF] text-white",
+  "In Approval":
+    "border border-[#003EFF]/25 bg-[#003EFF]/10 text-[#003EFF]",
+  "Pending Approval":
+    "border border-amber-200 bg-amber-50 text-amber-700",
+  Draft: "border border-slate-200 bg-slate-100 text-slate-600",
 };
 
 export function SubmissionStatusBadge({ status }: SubmissionStatusBadgeProps) {
