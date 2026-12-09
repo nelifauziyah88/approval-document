@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { DocumentFormatIcon } from "@/components/ui/DocumentFormatIcon";
 import { formatFileSize, type SelectedDocumentFile } from "./constants";
 
 export interface SelectedFileListProps {
@@ -10,23 +11,9 @@ export interface SelectedFileListProps {
 }
 
 function FileTypeBadge({ extension }: { extension: "docx" | "pdf" }) {
-  if (extension === "docx") {
-    return (
-      <span
-        aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#2B579A] text-[11px] font-bold tracking-tight text-white"
-      >
-        W
-      </span>
-    );
-  }
-
   return (
-    <span
-      aria-hidden="true"
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#D9383A] text-[10px] font-bold tracking-tight text-white"
-    >
-      PDF
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-slate-50/70">
+      <DocumentFormatIcon format={extension} className="h-6 w-6" />
     </span>
   );
 }

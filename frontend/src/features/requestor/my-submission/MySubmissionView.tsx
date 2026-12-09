@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import { Button } from "@/components/ui/Button";
 import { RequestorShell } from "../components/RequestorShell";
 import {
   DOCUMENT_TYPE_CONFIGS,
@@ -15,11 +14,7 @@ import {
 import { MySubmissionFilters } from "./MySubmissionFilters";
 import { MySubmissionPagination } from "./MySubmissionPagination";
 import { MySubmissionTable } from "./MySubmissionTable";
-import {
-  removeStoredSubmission,
-  updateStoredSubmission,
-  useSubmissionsStore,
-} from "./submissionStore";
+import { useSubmissionsStore } from "./submissionStore";
 
 export interface MySubmissionViewProps {
   documentType: DocumentTypeKey;
@@ -49,10 +44,6 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
   const [pageSize, setPageSize] = React.useState(10);
   const [tableSearch, setTableSearch] = React.useState("");
 
-  const [pendingDraftAction, setPendingDraftAction] = React.useState<{
-    type: "submit" | "cancel";
-    item: SubmissionItem;
-  } | null>(null);
   const [actionNotice, setActionNotice] = React.useState<string | null>(null);
 
   const filteredSubmissions = React.useMemo(() => {
@@ -125,31 +116,6 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
     );
   };
 
-  const handleConfirmDraftAction = () => {
-    if (!pendingDraftAction) {
-      return;
-    }
-
-    const { type, item } = pendingDraftAction;
-
-    if (type === "submit") {
-      updateStoredSubmission({
-        ...item,
-        status: "Pending Approval",
-      });
-      setActionNotice(
-        `Document "${item.documentName}" (${item.documentNumber}) has been submitted and is now Pending Approval.`
-      );
-    } else {
-      removeStoredSubmission(item.id);
-      setActionNotice(
-        `Draft document "${item.documentName}" (${item.documentNumber}) has been cancelled.`
-      );
-    }
-
-    setPendingDraftAction(null);
-  };
-
   const handleDownloadFile = (item: SubmissionItem, format: "docx" | "pdf") => {
     const fileName = `${item.documentName.replace(/\s+/g, "_")}_${item.revision}.${format}`;
     setActionNotice(
@@ -179,67 +145,6 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
         onChange={setDraftFilters}
         onFilter={handleFilter}
       />
-
-      {pendingDraftAction ? (
-        <div
-          role="alertdialog"
-          aria-labelledby="draft-action-title"
-          className={`mt-3 flex flex-col justify-between gap-3 rounded-lg border px-4 py-3 sm:flex-row sm:items-center ${
-            pendingDraftAction.type === "cancel"
-              ? "border-red-200 bg-red-50"
-              : "border-[#003EFF]/25 bg-blue-50"
-          }`}
-        >
-          <div>
-            <p
-              id="draft-action-title"
-              className={`text-[13px] font-semibold ${
-                pendingDraftAction.type === "cancel"
-                  ? "text-red-800"
-                  : "text-slate-900"
-              }`}
-            >
-              {pendingDraftAction.type === "submit"
-                ? `Submit draft document "${pendingDraftAction.item.documentName}" for approval?`
-                : `Cancel draft document "${pendingDraftAction.item.documentName}"?`}
-            </p>
-            <p
-              className={`text-[12px] ${
-                pendingDraftAction.type === "cancel"
-                  ? "text-red-700"
-                  : "text-slate-600"
-              }`}
-            >
-              {pendingDraftAction.type === "submit"
-                ? "Status will change from Draft to Pending Approval."
-                : "This will remove the draft submission from My Submission."}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => setPendingDraftAction(null)}
-            >
-              Back
-            </Button>
-            <Button
-              type="button"
-              variant={
-                pendingDraftAction.type === "cancel" ? "danger" : "primary"
-              }
-              size="sm"
-              onClick={handleConfirmDraftAction}
-            >
-              {pendingDraftAction.type === "submit"
-                ? "Confirm Submit"
-                : "Confirm Cancel"}
-            </Button>
-          </div>
-        </div>
-      ) : null}
 
       {actionNotice ? (
         <div
@@ -328,14 +233,6 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
           items={paginatedSubmissions}
           onViewDetail={handleViewDetail}
           onUpdateDraft={handleUpdateDraft}
-          onSubmitDraft={(item) => {
-            setActionNotice(null);
-            setPendingDraftAction({ type: "submit", item });
-          }}
-          onCancelDraft={(item) => {
-            setActionNotice(null);
-            setPendingDraftAction({ type: "cancel", item });
-          }}
           onDownloadFile={handleDownloadFile}
         />
 
