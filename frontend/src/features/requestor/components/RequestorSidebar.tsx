@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import * as React from "react";
 import type { SidebarCategory } from "../data/dashboardData";
 
@@ -184,6 +185,33 @@ function SubmenuGlyph({ itemId }: { itemId: string }) {
   }
 }
 
+function resolveActiveKeyFromPathname(
+  pathname: string | null,
+  fallbackRoute: string
+): string {
+  if (!pathname) {
+    return fallbackRoute;
+  }
+
+  if (pathname === "/requestor") {
+    return "dashboard";
+  }
+
+  const uploadMatch = pathname.match(/^\/requestor\/upload-document\/([^/]+)/);
+  if (uploadMatch?.[1]) {
+    return `${uploadMatch[1]}:upload`;
+  }
+
+  const categorySubMatch = pathname.match(
+    /^\/requestor\/([^/]+)\/(my-submission|update|detail)/
+  );
+  if (categorySubMatch?.[1]) {
+    return `${categorySubMatch[1]}:my-submission`;
+  }
+
+  return fallbackRoute;
+}
+
 export function RequestorSidebar({
   categories,
   isDesktopOpen,
@@ -192,11 +220,21 @@ export function RequestorSidebar({
   onExpandDesktop,
   activeRoute = "dashboard",
 }: RequestorSidebarProps) {
+  const pathname = usePathname();
   const [expandedIds, setExpandedIds] = React.useState<Record<string, boolean>>(
     () =>
       Object.fromEntries(categories.map((category) => [category.id, true]))
   );
-  const [activeItemKey, setActiveItemKey] = React.useState<string>(activeRoute);
+  const [placeholderSelection, setPlaceholderSelection] = React.useState<{
+    path: string | null;
+    key: string;
+  } | null>(null);
+
+  const routeActiveKey = resolveActiveKeyFromPathname(pathname, activeRoute);
+  const activeItemKey =
+    placeholderSelection && placeholderSelection.path === pathname
+      ? placeholderSelection.key
+      : routeActiveKey;
 
   const toggleCategory = (id: string) => {
     setExpandedIds((prev) => ({
@@ -225,7 +263,7 @@ export function RequestorSidebar({
           title="Dashboard"
           aria-label="Dashboard"
           onClick={() => {
-            setActiveItemKey("dashboard");
+            setPlaceholderSelection(null);
             onCloseMobile();
           }}
           className={`flex items-center rounded-lg text-[13px] font-medium transition-colors ${
@@ -358,7 +396,7 @@ export function RequestorSidebar({
                           <Link
                             href={targetHref}
                             onClick={() => {
-                              setActiveItemKey(itemKey);
+                              setPlaceholderSelection(null);
                               onCloseMobile();
                             }}
                             className={itemClassName}
@@ -381,7 +419,10 @@ export function RequestorSidebar({
                         <button
                           type="button"
                           onClick={() => {
-                            setActiveItemKey(itemKey);
+                            setPlaceholderSelection({
+                              path: pathname,
+                              key: itemKey,
+                            });
                             onCloseMobile();
                           }}
                           className={itemClassName}
