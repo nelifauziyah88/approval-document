@@ -203,9 +203,15 @@ function resolveActiveKeyFromPathname(
   }
 
   const categorySubMatch = pathname.match(
-    /^\/requestor\/([^/]+)\/(my-submission|update|detail)/
+    /^\/requestor\/([^/]+)\/(my-submission|update|detail|completed|rejected)/
   );
   if (categorySubMatch?.[1]) {
+    if (categorySubMatch[2] === "completed") {
+      return `${categorySubMatch[1]}:completed`;
+    }
+    if (categorySubMatch[2] === "rejected") {
+      return `${categorySubMatch[1]}:rejected`;
+    }
     return `${categorySubMatch[1]}:my-submission`;
   }
 
@@ -384,12 +390,18 @@ export function RequestorSidebar({
 
                     if (
                       item.id === "upload" ||
-                      item.id === "my-submission"
+                      item.id === "my-submission" ||
+                      item.id === "completed" ||
+                      item.id === "rejected"
                     ) {
                       const targetHref =
                         item.id === "upload"
                           ? `/requestor/upload-document/${category.id}`
-                          : `/requestor/${category.id}/my-submission`;
+                          : item.id === "completed"
+                            ? `/requestor/${category.id}/completed`
+                            : item.id === "rejected"
+                              ? `/requestor/${category.id}/rejected`
+                              : `/requestor/${category.id}/my-submission`;
 
                       return (
                         <li key={item.id}>

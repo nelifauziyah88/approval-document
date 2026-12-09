@@ -1,0 +1,167 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import * as React from "react";
+import { RequestorShell } from "../components/RequestorShell";
+import { DocumentInfoCard } from "../document-detail/DocumentInfoCard";
+import { DocumentPreviewCard } from "../document-detail/DocumentPreviewCard";
+import { OtherDocumentPreviewCard } from "../document-detail/OtherDocumentPreviewCard";
+import {
+  DOCUMENT_TYPE_CONFIGS,
+  type DocumentTypeKey,
+} from "../upload-document/constants";
+import {
+  buildRejectedOtherApprovers,
+  buildRejectedSequentialStages,
+  REJECTED_DOCUMENTS_DATA,
+  toRejectedSubmissionItem,
+} from "./rejectedDocumentsData";
+import { RejectionInformationCard } from "./RejectionInformationCard";
+
+export interface RejectedDocumentDetailViewProps {
+  documentType: DocumentTypeKey;
+}
+
+function RejectedDocumentDetailContent({
+  documentType,
+}: RejectedDocumentDetailViewProps) {
+  const searchParams = useSearchParams();
+  const requestedId = searchParams.get("id");
+
+  const rejectedItem = React.useMemo(() => {
+    const categoryItems = REJECTED_DOCUMENTS_DATA.filter(
+      (item) => item.documentType === documentType
+    );
+
+    if (requestedId) {
+      const exactMatch = categoryItems.find((item) => item.id === requestedId);
+      if (exactMatch) {
+        return exactMatch;
+      }
+    }
+
+    return categoryItems[0] ?? null;
+  }, [documentType, requestedId]);
+
+  const backHref = `/requestor/${documentType}/rejected`;
+
+  if (!rejectedItem) {
+    return (
+      <div className="rounded-lg border border-slate-300 bg-white p-6 text-center">
+        <p className="text-[14px] font-medium text-slate-700">
+          Rejected document not found.
+        </p>
+        <div className="mt-4">
+          <Link
+            href={backHref}
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-500 px-4 text-[13px] font-medium text-white hover:bg-slate-600"
+          >
+            Back To Rejected Document
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const isOtherDocument = rejectedItem.documentType === "other-documents";
+  const submission = toRejectedSubmissionItem(rejectedItem);
+  const sequentialStages = buildRejectedSequentialStages(rejectedItem);
+  const otherApprovers = isOtherDocument
+    ? buildRejectedOtherApprovers(rejectedItem)
+    : [];
+
+  return (
+    <div>
+      <div className="mb-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
+            Rejected Document Detail
+          </h1>
+          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+            {DOCUMENT_TYPE_CONFIGS[rejectedItem.documentType].label}
+          </span>
+          <span className="inline-flex items-center rounded-full border border-red-200 bg-[#FEF2F2] px-2.5 py-0.5 text-[11.5px] font-medium text-[#B91C1C]">
+            Rejected
+          </span>
+        </div>
+        <p className="mt-0.5 text-[13px] text-slate-500">
+          Review the document details, rejection notes, and approval history before revising.
+        </p>
+      </div>
+
+      {isOtherDocument ? (
+        <>
+          <div className="mb-5">
+            <DocumentInfoCard submission={submission} />
+          </div>
+
+          <OtherDocumentPreviewCard
+            submission={submission}
+            approvers={otherApprovers}
+          />
+        </>
+      ) : (
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <DocumentPreviewCard
+              submission={submission}
+              sequentialStages={sequentialStages}
+              otherApprovers={otherApprovers}
+            />
+          </div>
+
+          <div className="lg:col-span-5">
+            <DocumentInfoCard submission={submission} />
+          </div>
+        </div>
+      )}
+
+      <RejectionInformationCard
+        item={rejectedItem}
+        sequentialStages={sequentialStages}
+        otherApprovers={otherApprovers}
+      />
+
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <Link
+          href={backHref}
+          className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-500 px-4 text-[13px] font-medium text-white transition-colors hover:bg-slate-600"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4"
+          >
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          Back To Rejected Document
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export function RejectedDocumentDetailView({
+  documentType,
+}: RejectedDocumentDetailViewProps) {
+  return (
+    <RequestorShell activeRoute={`${documentType}:rejected`}>
+      <React.Suspense
+        fallback={
+          <div className="rounded-lg border border-slate-200 bg-white p-6 text-[13px] text-slate-500">
+            Loading rejected document details...
+          </div>
+        }
+      >
+        <RejectedDocumentDetailContent documentType={documentType} />
+      </React.Suspense>
+    </RequestorShell>
+  );
+}

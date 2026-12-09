@@ -1,0 +1,138 @@
+"use client";
+
+import * as React from "react";
+import { DocumentFormatIcon } from "@/components/ui/DocumentFormatIcon";
+import type { RejectedDocumentItem } from "./rejectedDocumentsData";
+
+export interface RejectedDocumentsTableProps {
+  items: RejectedDocumentItem[];
+  onViewDetail: (item: RejectedDocumentItem) => void;
+  onDownloadFile: (item: RejectedDocumentItem, format: "docx" | "pdf") => void;
+}
+
+export function RejectedDocumentsTable({
+  items,
+  onViewDetail,
+  onDownloadFile,
+}: RejectedDocumentsTableProps) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[920px] border-collapse text-left">
+        <thead>
+          <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-slate-600">
+            <th className="rounded-l-md px-3.5 py-2.5 text-center font-medium">
+              Document Number
+            </th>
+            <th className="px-3.5 py-2.5 text-center font-medium">
+              Document Name
+            </th>
+            <th className="px-3 py-2.5 text-center font-medium">Revision</th>
+            <th className="px-3 py-2.5 text-center font-medium">
+              Rejected Date
+            </th>
+            <th className="px-3 py-2.5 text-center font-medium">Rejected By</th>
+            <th className="px-3 py-2.5 text-center font-medium">Requestor</th>
+            <th className="px-3 py-2.5 text-center font-medium">Status</th>
+            <th className="rounded-r-md px-3.5 py-2.5 text-center font-medium">
+              Action
+            </th>
+          </tr>
+        </thead>
+
+        <tbody className="divide-y divide-slate-200 text-[12.5px] text-slate-800">
+          {items.length === 0 ? (
+            <tr>
+              <td
+                colSpan={8}
+                className="px-4 py-8 text-center text-[13px] text-slate-500"
+              >
+                No rejected documents match your search criteria.
+              </td>
+            </tr>
+          ) : (
+            items.map((item) => (
+              <tr key={item.id} className="hover:bg-slate-50/70">
+                <td className="px-3.5 py-3 text-center font-medium whitespace-nowrap text-slate-800">
+                  {item.documentNumber}
+                </td>
+                <td className="px-3.5 py-3 text-center text-slate-800">
+                  {item.documentName}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.revision}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.rejectedDate}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.rejectedBy}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.requestor}
+                </td>
+                <td className="px-3 py-3 text-center">
+                  <span className="inline-flex items-center justify-center rounded-full border border-red-200 bg-red-50 px-3 py-0.5 text-[11px] font-medium whitespace-nowrap text-red-700">
+                    {item.status}
+                  </span>
+                </td>
+                <td className="px-3.5 py-3">
+                  <div className="flex items-center justify-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onViewDetail(item)}
+                      title="Detail"
+                      aria-label={`View rejection detail for ${item.documentName}`}
+                      className="inline-flex h-7 w-7 cursor-pointer flex-col items-center justify-center rounded-[5px] border border-[#003EFF]/25 bg-[#003EFF]/10 text-[#003EFF] transition-colors hover:bg-[#003EFF]/20"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-3.5 w-3.5"
+                      >
+                        <line x1="8" y1="6" x2="21" y2="6" />
+                        <line x1="8" y1="12" x2="21" y2="12" />
+                        <line x1="8" y1="18" x2="21" y2="18" />
+                        <line x1="3" y1="6" x2="3.01" y2="6" />
+                        <line x1="3" y1="12" x2="3.01" y2="12" />
+                        <line x1="3" y1="18" x2="3.01" y2="18" />
+                      </svg>
+                    </button>
+
+                    {item.hasDocx ? (
+                      <button
+                        type="button"
+                        onClick={() => onDownloadFile(item, "docx")}
+                        title="Download Word (.docx)"
+                        aria-label={`Download Word file for ${item.documentName}`}
+                        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-slate-200 bg-white transition-colors hover:border-sky-300 hover:bg-sky-50/60"
+                      >
+                        <DocumentFormatIcon format="docx" className="h-5 w-5" />
+                      </button>
+                    ) : null}
+
+                    {item.hasPdf ? (
+                      <button
+                        type="button"
+                        onClick={() => onDownloadFile(item, "pdf")}
+                        title="Download PDF"
+                        aria-label={`Download PDF file for ${item.documentName}`}
+                        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-slate-200 bg-white transition-colors hover:border-rose-300 hover:bg-rose-50/60"
+                      >
+                        <DocumentFormatIcon format="pdf" className="h-5 w-5" />
+                      </button>
+                    ) : null}
+                  </div>
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}

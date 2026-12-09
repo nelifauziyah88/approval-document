@@ -1,0 +1,111 @@
+"use client";
+
+import * as React from "react";
+import { DocumentFormatIcon } from "@/components/ui/DocumentFormatIcon";
+import type { CompletedDocumentItem } from "./completedDocumentsData";
+
+export interface CompletedDocumentsTableProps {
+  items: CompletedDocumentItem[];
+  onDownloadFile: (
+    item: CompletedDocumentItem,
+    format: "docx" | "pdf"
+  ) => void;
+}
+
+export function CompletedDocumentsTable({
+  items,
+  onDownloadFile,
+}: CompletedDocumentsTableProps) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[920px] border-collapse text-left">
+        <thead>
+          <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-slate-600">
+            <th className="rounded-l-md px-3.5 py-2.5 text-center font-medium">
+              Document Number
+            </th>
+            <th className="px-3.5 py-2.5 text-center font-medium">
+              Document Name
+            </th>
+            <th className="px-3 py-2.5 text-center font-medium">Revision</th>
+            <th className="px-3 py-2.5 text-center font-medium">
+              Completed Date
+            </th>
+            <th className="px-3 py-2.5 text-center font-medium">
+              Completed Approver
+            </th>
+            <th className="px-3 py-2.5 text-center font-medium">Requestor</th>
+            <th className="px-3 py-2.5 text-center font-medium">Status</th>
+            <th className="rounded-r-md px-3.5 py-2.5 text-center font-medium">
+              Action
+            </th>
+          </tr>
+        </thead>
+
+        <tbody className="divide-y divide-slate-200 text-[12.5px] text-slate-800">
+          {items.length === 0 ? (
+            <tr>
+              <td
+                colSpan={8}
+                className="px-4 py-8 text-center text-[13px] text-slate-500"
+              >
+                No completed documents match your search criteria.
+              </td>
+            </tr>
+          ) : (
+            items.map((item) => (
+              <tr key={item.id} className="hover:bg-slate-50/70">
+                <td className="px-3.5 py-3 text-center font-medium whitespace-nowrap text-slate-800">
+                  {item.documentNumber}
+                </td>
+                <td className="px-3.5 py-3 text-center text-slate-800">
+                  {item.documentName}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.revision}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.completedDate}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.completedApprover}
+                </td>
+                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                  {item.requestor}
+                </td>
+                <td className="px-3 py-3 text-center">
+                  <span className="inline-flex items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-[11px] font-medium whitespace-nowrap text-emerald-700">
+                    {item.status}
+                  </span>
+                </td>
+                <td className="px-3.5 py-3">
+                  <div className="flex items-center justify-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onDownloadFile(item, "docx")}
+                      title="Download Word (.docx)"
+                      aria-label={`Download Word file for ${item.documentName}`}
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-slate-200 bg-white transition-colors hover:border-sky-300 hover:bg-sky-50/60"
+                    >
+                      <DocumentFormatIcon format="docx" className="h-5 w-5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onDownloadFile(item, "pdf")}
+                      title="Download PDF"
+                      aria-label={`Download PDF file for ${item.documentName}`}
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] border border-slate-200 bg-white transition-colors hover:border-rose-300 hover:bg-rose-50/60"
+                    >
+                      <DocumentFormatIcon format="pdf" className="h-5 w-5" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
