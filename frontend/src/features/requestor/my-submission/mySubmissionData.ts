@@ -10,6 +10,12 @@ export interface ExistingDocumentFile {
   extension: "docx" | "pdf";
 }
 
+export interface DocumentApproverConfig {
+  authority: string;
+  approverName: string;
+  roleTitle: string;
+}
+
 export interface SubmissionItem {
   id: string;
   documentType: DocumentTypeKey;
@@ -24,10 +30,10 @@ export interface SubmissionItem {
   description: string;
   status: SubmissionStatus;
   files?: ExistingDocumentFile[];
+  customApprovers?: DocumentApproverConfig[];
 }
 
 export interface SubmissionFilterValues {
-  search: string;
   department: string;
   relatedProject: string;
   status: string;
@@ -480,6 +486,13 @@ export const INITIAL_SUBMISSIONS: SubmissionItem[] = [
     relatedProject: "Internal Portal Upgrade",
     description: "Internal rollout memo for Approval Document portal.",
     status: "In Approval",
+    customApprovers: [
+      {
+        authority: "Authorized Approver",
+        approverName: "Mahmud Amma Rizki",
+        roleTitle: "Section Manager",
+      },
+    ],
   },
   {
     id: "other-2",
@@ -494,6 +507,90 @@ export const INITIAL_SUBMISSIONS: SubmissionItem[] = [
     relatedProject: "Overhead (YARD)",
     description: "Draft operational checklist for yard readiness.",
     status: "Draft",
+    customApprovers: [
+      {
+        authority: "Checked By",
+        approverName: "Deni Andrean",
+        roleTitle: "Team Lead",
+      },
+      {
+        authority: "Reviewed By",
+        approverName: "Reni Wahdini",
+        roleTitle: "QA Coordinator",
+      },
+      {
+        authority: "Verified By",
+        approverName: "Hendra Wijaya",
+        roleTitle: "Operations Supervisor",
+      },
+      {
+        authority: "Approved By",
+        approverName: "Mahmud Amma Rizki",
+        roleTitle: "Operations Manager",
+      },
+    ],
+  },
+  {
+    id: "other-3",
+    documentType: "other-documents",
+    documentNumber: "OTH-003-2026",
+    documentName: "BERITA ACARA SERAH TERIMA SISTEM",
+    revision: "Rev1",
+    submittedDate: "02/09/2026",
+    currentApprover: "IT Lead",
+    requestor: "Neli Fauziyah",
+    department: "IT",
+    relatedProject: "Approval Document System",
+    description: "Handover report requiring four departmental sign-offs.",
+    status: "Pending Approval",
+    customApprovers: [
+      {
+        authority: "Submitted By",
+        approverName: "Deni Andrean",
+        roleTitle: "IT Lead",
+      },
+      {
+        authority: "Verified By",
+        approverName: "Reni Wahdini",
+        roleTitle: "QA Lead",
+      },
+      {
+        authority: "Acknowledged By",
+        approverName: "Hendra Wijaya",
+        roleTitle: "Operations Lead",
+      },
+      {
+        authority: "Approved By",
+        approverName: "Mahmud Amma Rizki",
+        roleTitle: "Section Manager",
+      },
+    ],
+  },
+  {
+    id: "other-4",
+    documentType: "other-documents",
+    documentNumber: "OTH-004-2026",
+    documentName: "SURAT TUGAS TIM IMPLEMENTASI",
+    revision: "Rev1",
+    submittedDate: "30/08/2026",
+    currentApprover: "Department Head",
+    requestor: "Neli Fauziyah",
+    department: "HR",
+    relatedProject: "ISS Application",
+    description: "Assignment letter signed by HR Lead and Department Head.",
+    status: "In Approval",
+    customApprovers: [
+      {
+        authority: "Reviewed By",
+        approverName: "Reni Wahdini",
+        roleTitle: "HR Lead",
+      },
+      {
+        authority: "Approved By",
+        approverName: "Mahmud Amma Rizki",
+        roleTitle: "Department Head",
+      },
+    ],
   },
 ];
 

@@ -1,0 +1,215 @@
+import * as React from "react";
+import { Card } from "@/components/ui/Card";
+import type { DocumentTypeKey } from "../upload-document/constants";
+import { ApprovalStatusPill } from "./ApprovalStatusPill";
+import type { SequentialApprovalStage } from "./documentDetailData";
+
+export interface ApprovalInformationCardProps {
+  documentType: DocumentTypeKey;
+  sequentialStages: SequentialApprovalStage[];
+  otherApprovers: SequentialApprovalStage[];
+}
+
+function ApprovalStagesTable({
+  stages,
+  firstColumnLabel,
+}: {
+  stages: SequentialApprovalStage[];
+  firstColumnLabel: string;
+}) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[680px] border-collapse text-left">
+        <thead>
+          <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-slate-600">
+            <th className="rounded-l-md px-3 py-2.5 text-center font-medium">
+              {firstColumnLabel}
+            </th>
+            <th className="px-3 py-2.5 font-medium">Authority</th>
+            <th className="px-3 py-2.5 font-medium">Approver Name</th>
+            <th className="px-3 py-2.5 text-center font-medium">Signature</th>
+            <th className="px-3 py-2.5 text-center font-medium">Date</th>
+            <th className="rounded-r-md px-3 py-2.5 text-center font-medium">
+              Status
+            </th>
+          </tr>
+        </thead>
+
+        <tbody className="divide-y divide-slate-200 text-[12.5px] text-slate-800">
+          {stages.map((stage) => (
+            <tr key={stage.id}>
+              <td className="px-3 py-2.5 text-center font-semibold text-slate-600">
+                {stage.order}
+              </td>
+              <td className="px-3 py-2.5 font-medium text-slate-900">
+                {stage.authority}
+              </td>
+              <td className="px-3 py-2.5">
+                <span className="font-medium text-slate-800">
+                  {stage.approverName}
+                </span>
+                <span className="ml-1.5 text-[11.5px] text-slate-500">
+                  ({stage.roleTitle})
+                </span>
+              </td>
+              <td className="px-3 py-2.5 text-center">
+                {stage.signatureText ? (
+                  <span className="inline-block rounded border border-blue-200 bg-blue-50/50 px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#0B55EC]">
+                    {stage.signatureText}
+                  </span>
+                ) : (
+                  <span className="text-slate-400">—</span>
+                )}
+              </td>
+              <td className="px-3 py-2.5 text-center whitespace-nowrap text-slate-700">
+                {stage.date}
+              </td>
+              <td className="px-3 py-2.5 text-center">
+                <ApprovalStatusPill status={stage.status} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const APPROVAL_ICON = (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.8}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);
+
+export function ApprovalInformationCard({
+  documentType,
+  sequentialStages,
+  otherApprovers,
+}: ApprovalInformationCardProps) {
+  if (documentType === "other-documents") {
+    if (otherApprovers.length === 1) {
+      const singleApprover = otherApprovers[0];
+
+      return (
+        <Card
+          title="Approval Information"
+          icon={APPROVAL_ICON}
+          className="mt-5 p-4 sm:p-5"
+        >
+          <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+              <div>
+                <h3 className="text-[13.5px] font-semibold text-slate-900">
+                  Single Approver Authorization
+                </h3>
+                <p className="text-[12px] text-slate-500">
+                  This uploaded document requires single-approver authorization.
+                </p>
+              </div>
+              <ApprovalStatusPill status={singleApprover.status} />
+            </div>
+
+            <dl className="grid grid-cols-1 gap-4 text-[13px] sm:grid-cols-2 lg:grid-cols-5">
+              <div>
+                <dt className="text-[11.5px] font-medium text-slate-500">
+                  Authority
+                </dt>
+                <dd className="mt-0.5 font-semibold text-slate-800">
+                  {singleApprover.authority}
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-[11.5px] font-medium text-slate-500">
+                  Approver Name
+                </dt>
+                <dd className="mt-0.5 font-medium text-slate-800">
+                  {singleApprover.approverName}
+                </dd>
+                <dd className="text-[11px] text-slate-500">
+                  {singleApprover.roleTitle}
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-[11.5px] font-medium text-slate-500">
+                  Status
+                </dt>
+                <dd className="mt-1">
+                  <ApprovalStatusPill status={singleApprover.status} />
+                </dd>
+              </div>
+
+              <div>
+                <dt className="text-[11.5px] font-medium text-slate-500">
+                  Date
+                </dt>
+                <dd className="mt-0.5 text-slate-800">{singleApprover.date}</dd>
+              </div>
+
+              <div>
+                <dt className="text-[11.5px] font-medium text-slate-500">
+                  Signature
+                </dt>
+                <dd className="mt-0.5 text-slate-800">
+                  {singleApprover.signatureText ? (
+                    <span className="inline-block rounded border border-blue-200 bg-white px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#0B55EC]">
+                      {singleApprover.signatureText}
+                    </span>
+                  ) : (
+                    <span className="text-[12px] text-slate-400">
+                      Not available yet
+                    </span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </Card>
+      );
+    }
+
+    return (
+      <Card
+        title="Approval Information"
+        icon={APPROVAL_ICON}
+        className="mt-5 p-4 sm:p-5"
+      >
+        <p className="mb-3 text-[12.5px] text-slate-500">
+          Approver sign-offs configured for this uploaded document (
+          {otherApprovers.length} approvers).
+        </p>
+        <ApprovalStagesTable
+          stages={otherApprovers}
+          firstColumnLabel="Signer"
+        />
+      </Card>
+    );
+  }
+
+  return (
+    <Card
+      title="Approval Information"
+      icon={APPROVAL_ICON}
+      className="mt-5 p-4 sm:p-5"
+    >
+      <p className="mb-3 text-[12.5px] text-slate-500">
+        Sequential approval stages required for this document category.
+      </p>
+      <ApprovalStagesTable
+        stages={sequentialStages}
+        firstColumnLabel="Stage"
+      />
+    </Card>
+  );
+}

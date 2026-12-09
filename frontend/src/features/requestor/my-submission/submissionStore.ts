@@ -80,3 +80,18 @@ export function updateStoredSubmission(updatedItem: SubmissionItem): void {
   window.sessionStorage.setItem(STORAGE_KEY, serialized);
   window.dispatchEvent(new Event(STORE_EVENT));
 }
+
+export function removeStoredSubmission(id: string): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const currentList = readSnapshot();
+  const nextList = currentList.filter((item) => item.id !== id);
+  const serialized = JSON.stringify(nextList);
+
+  cachedRaw = serialized;
+  cachedList = nextList;
+  window.sessionStorage.setItem(STORAGE_KEY, serialized);
+  window.dispatchEvent(new Event(STORE_EVENT));
+}

@@ -1,0 +1,90 @@
+import * as React from "react";
+import { Card } from "@/components/ui/Card";
+import type { SubmissionItem } from "../my-submission/mySubmissionData";
+import { DOCUMENT_TYPE_CONFIGS } from "../upload-document/constants";
+
+export interface DocumentInfoCardProps {
+  submission: SubmissionItem;
+}
+
+export function DocumentInfoCard({ submission }: DocumentInfoCardProps) {
+  const rows = [
+    {
+      label: "Document Type",
+      value: DOCUMENT_TYPE_CONFIGS[submission.documentType].label,
+    },
+    {
+      label: "Document Number",
+      value: submission.documentNumber,
+    },
+    {
+      label: "Document Name",
+      value: submission.documentName,
+    },
+    {
+      label: "Uploaded Date",
+      value: submission.submittedDate,
+    },
+    {
+      label: "Uploaded By",
+      value: submission.requestor,
+    },
+    {
+      label: "Revision",
+      value: submission.revision,
+    },
+    {
+      label: "Department",
+      value: submission.department,
+    },
+    {
+      label: "Related Project",
+      value: submission.relatedProject,
+    },
+    {
+      label: "Description",
+      value: submission.description || "-",
+    },
+  ];
+
+  return (
+    <Card
+      title="Document Detail"
+      icon={
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <circle cx="11.5" cy="14.5" r="2.5" />
+          <path d="M13.3 16.3 15 18" />
+        </svg>
+      }
+      className="p-4 sm:p-5"
+    >
+      <dl className="space-y-3 text-[13px]">
+        {rows.map((row) => (
+          <div
+            key={row.label}
+            className="grid grid-cols-[125px_1fr] items-start gap-2 sm:grid-cols-[135px_1fr]"
+          >
+            <dt className="font-semibold text-slate-800">{row.label}</dt>
+            <dd className="flex items-start gap-2 text-slate-800">
+              <span aria-hidden="true" className="text-slate-400">
+                |
+              </span>
+              <span className="min-w-0 break-words">{row.value}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  );
+}

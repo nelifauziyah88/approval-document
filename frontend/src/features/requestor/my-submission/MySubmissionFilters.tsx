@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import {
   DEPARTMENT_OPTIONS,
@@ -16,17 +15,17 @@ import {
 export interface MySubmissionFiltersProps {
   values: SubmissionFilterValues;
   onChange: (nextValues: SubmissionFilterValues) => void;
-  onSearch: () => void;
+  onFilter: () => void;
 }
 
 export function MySubmissionFilters({
   values,
   onChange,
-  onSearch,
+  onFilter,
 }: MySubmissionFiltersProps) {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSearch();
+    onFilter();
   };
 
   return (
@@ -34,19 +33,7 @@ export function MySubmissionFilters({
       onSubmit={handleSubmit}
       className="rounded-lg border border-slate-300/80 bg-white px-4 py-3.5"
     >
-      <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_auto]">
-        <Input
-          name="search"
-          label="Search"
-          placeholder="Search document name"
-          value={values.search}
-          onChange={(event) =>
-            onChange({ ...values, search: event.target.value })
-          }
-          labelClassName="text-[12.5px] font-semibold text-slate-800"
-          className="h-[38px] border-slate-300 text-[13px] placeholder:text-[12.5px]"
-        />
-
+      <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
         <Select
           name="department"
           label="Department"
@@ -88,9 +75,9 @@ export function MySubmissionFilters({
 
         <Button
           type="submit"
-          className="h-[38px] rounded-[6px] bg-[#004DE8] px-5 text-[13px] font-medium hover:bg-[#003EC2]"
+          className="h-[38px] rounded-[6px] bg-[#004DE8] px-6 text-[13px] font-medium hover:bg-[#003EC2]"
         >
-          Search
+          Filter
         </Button>
       </div>
     </form>

@@ -14,7 +14,6 @@ import {
 import { MySubmissionFilters } from "./MySubmissionFilters";
 import { MySubmissionPagination } from "./MySubmissionPagination";
 import { MySubmissionTable } from "./MySubmissionTable";
-import { SubmissionDetailModal } from "./SubmissionModals";
 import { useSubmissionsStore } from "./submissionStore";
 
 export interface MySubmissionViewProps {
@@ -22,7 +21,6 @@ export interface MySubmissionViewProps {
 }
 
 const DEFAULT_FILTERS: SubmissionFilterValues = {
-  search: "",
   department: "",
   relatedProject: "",
   status: "",
@@ -44,20 +42,22 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
 
   const [currentPage, setCurrentPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(10);
+  const [tableSearch, setTableSearch] = React.useState("");
 
-  const [detailItem, setDetailItem] = React.useState<SubmissionItem | null>(
-    null
-  );
   const [actionNotice, setActionNotice] = React.useState<string | null>(null);
 
   const filteredSubmissions = React.useMemo(() => {
-    const query = appliedFilters.search.trim().toLowerCase();
+    const tableQuery = tableSearch.trim().toLowerCase();
 
     return submissions.filter((item) => {
       if (
-        query &&
-        !item.documentName.toLowerCase().includes(query) &&
-        !item.documentNumber.toLowerCase().includes(query)
+        tableQuery &&
+        !item.documentNumber.toLowerCase().includes(tableQuery) &&
+        !item.documentName.toLowerCase().includes(tableQuery) &&
+        !item.revision.toLowerCase().includes(tableQuery) &&
+        !item.currentApprover.toLowerCase().includes(tableQuery) &&
+        !item.requestor.toLowerCase().includes(tableQuery) &&
+        !item.status.toLowerCase().includes(tableQuery)
       ) {
         return false;
       }
@@ -82,7 +82,7 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
 
       return true;
     });
-  }, [submissions, appliedFilters]);
+  }, [submissions, appliedFilters, tableSearch]);
 
   const totalItems = filteredSubmissions.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
@@ -93,7 +93,7 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
     return filteredSubmissions.slice(startIndex, startIndex + pageSize);
   }, [filteredSubmissions, safeCurrentPage, pageSize]);
 
-  const handleSearch = () => {
+  const handleFilter = () => {
     setAppliedFilters(draftFilters);
     setCurrentPage(1);
     setActionNotice(null);
@@ -102,6 +102,12 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
   const handlePageSizeChange = (nextSize: number) => {
     setPageSize(nextSize);
     setCurrentPage(1);
+  };
+
+  const handleViewDetail = (item: SubmissionItem) => {
+    router.push(
+      `/requestor/${item.documentType}/detail?id=${encodeURIComponent(item.id)}`
+    );
   };
 
   const handleUpdateDraft = (item: SubmissionItem) => {
@@ -137,7 +143,7 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
       <MySubmissionFilters
         values={draftFilters}
         onChange={setDraftFilters}
-        onSearch={handleSearch}
+        onFilter={handleFilter}
       />
 
       {actionNotice ? (
@@ -161,13 +167,71 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
         aria-label="Document list"
         className="mt-4 rounded-lg border border-slate-300/80 bg-white p-4 sm:p-5"
       >
-        <h2 className="mb-3 text-[15px] font-semibold text-slate-900">
-          Document List
-        </h2>
+        <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="text-[15px] font-semibold text-slate-900">
+            Document List
+          </h2>
+
+          <div className="relative w-full sm:w-64">
+            <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+
+            <input
+              type="text"
+              aria-label="Search document list"
+              placeholder="Search document..."
+              value={tableSearch}
+              onChange={(event) => {
+                setTableSearch(event.target.value);
+                setCurrentPage(1);
+              }}
+              className="h-9 w-full rounded-[6px] border border-slate-300 bg-white pr-8 pl-9 text-[13px] text-slate-800 placeholder:text-[12.5px] placeholder:text-slate-400 focus:border-[#004DE8] focus:outline-none focus:ring-2 focus:ring-[#004DE8]/15"
+            />
+
+            {tableSearch ? (
+              <button
+                type="button"
+                aria-label="Clear table search"
+                onClick={() => {
+                  setTableSearch("");
+                  setCurrentPage(1);
+                }}
+                className="absolute inset-y-0 right-0 flex cursor-pointer items-center pr-2.5 text-slate-400 hover:text-slate-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-3.5 w-3.5"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            ) : null}
+          </div>
+        </div>
 
         <MySubmissionTable
           items={paginatedSubmissions}
-          onViewDetail={(item) => setDetailItem(item)}
+          onViewDetail={handleViewDetail}
           onUpdateDraft={handleUpdateDraft}
           onDownloadFile={handleDownloadFile}
         />
@@ -181,11 +245,6 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
           onPageSizeChange={handlePageSizeChange}
         />
       </section>
-
-      <SubmissionDetailModal
-        item={detailItem}
-        onClose={() => setDetailItem(null)}
-      />
     </div>
   );
 }
