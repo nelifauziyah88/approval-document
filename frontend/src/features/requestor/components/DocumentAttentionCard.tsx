@@ -37,7 +37,7 @@ export function DocumentAttentionCard({
           <h2 className="text-[16px] font-bold text-slate-900">
             Document Needing Attention
           </h2>
-          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold text-slate-600">
+          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold text-[#505358]">
             {documents.length}
           </span>
         </div>
@@ -74,7 +74,7 @@ export function DocumentAttentionCard({
                       {badge.label}
                     </span>
                     {extraNote ? (
-                      <span className="truncate text-[11.5px] text-slate-500">
+                      <span className="truncate text-[11.5px] text-[#505358]">
                         {extraNote}
                       </span>
                     ) : null}
@@ -82,7 +82,7 @@ export function DocumentAttentionCard({
                 </div>
               </div>
 
-              <span className="shrink-0 self-start text-[11px] font-medium whitespace-nowrap text-slate-400">
+              <span className="shrink-0 self-start text-[11px] font-medium whitespace-nowrap text-[#505358]">
                 {doc.timeAgo}
               </span>
             </li>

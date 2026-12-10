@@ -31,7 +31,7 @@ export function RequestorShell({
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#F7F7F7] text-slate-900">
+    <div className="flex min-h-screen w-full flex-col bg-[#F7F7F7] text-[#505358]">
       <Header
         userName={REQUESTOR_USER_NAME}
         onToggleSidebar={handleToggleSidebar}

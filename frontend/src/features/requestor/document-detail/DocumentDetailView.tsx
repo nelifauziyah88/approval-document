@@ -110,12 +110,12 @@ function DocumentDetailContent({ documentType }: DocumentDetailViewProps) {
           <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
             Document Detail
           </h1>
-          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-[#505358]">
             {DOCUMENT_TYPE_CONFIGS[submission.documentType].label}
           </span>
           <SubmissionStatusBadge status={displayStatus} />
         </div>
-        <p className="mt-0.5 text-[13px] text-slate-500">
+        <p className="mt-0.5 text-[13px] text-[#505358]">
           View your document details and approval progress.
         </p>
       </div>

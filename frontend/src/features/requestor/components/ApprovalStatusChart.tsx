@@ -87,7 +87,7 @@ export function ApprovalStatusChart({
           <h2 className="text-[16px] font-bold text-slate-900">
             Approval Status Overview
           </h2>
-          <p className="mt-0.5 text-[12.5px] text-slate-500">
+          <p className="mt-0.5 text-[12.5px] text-[#505358]">
             Distribution of your submitted documents by current status
           </p>
         </div>
@@ -143,7 +143,7 @@ export function ApprovalStatusChart({
             <text
               x={CHART_CENTER_X}
               y={CHART_CENTER_Y + 17}
-              fill="#64748B"
+              fill="#505358"
               fontSize="10.5"
               fontWeight="500"
               textAnchor="middle"
@@ -188,7 +188,7 @@ export function ApprovalStatusChart({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4 text-[12.5px]">
-                    <span className="flex items-center gap-2.5 text-slate-700">
+                    <span className="flex items-center gap-2.5 text-[#505358]">
                       <span
                         aria-hidden="true"
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
@@ -201,7 +201,7 @@ export function ApprovalStatusChart({
                       <span className="font-bold text-slate-900">
                         {item.count}
                       </span>
-                      <span className="w-8 text-right text-slate-500">
+                      <span className="w-8 text-right text-[#505358]">
                         {item.percentage}%
                       </span>
                     </span>

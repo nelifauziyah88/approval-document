@@ -259,7 +259,7 @@ export function RequestorSidebar({
 
   const renderSidebarContent = (isCollapsed: boolean) => (
     <div
-      className={`flex h-full flex-col border-r border-slate-200/90 bg-white py-4 text-slate-700 ${
+      className={`flex h-full flex-col border-r border-slate-200/90 bg-white py-4 text-[#505358] ${
         isCollapsed ? "w-[68px] items-center px-2" : "w-[240px] pr-3 pl-[14px]"
       }`}
     >
@@ -279,7 +279,7 @@ export function RequestorSidebar({
           } ${
             activeItemKey === "dashboard"
               ? "bg-[#003EFF] text-white"
-              : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+              : "text-[#505358] hover:bg-slate-100 hover:text-[#505358]"
           }`}
         >
           <svg
@@ -302,7 +302,7 @@ export function RequestorSidebar({
       </div>
 
       {!isCollapsed ? (
-        <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+        <p className="mb-1.5 px-3 text-[10px] font-semibold tracking-wider text-[#505358]/70 uppercase">
           Document Types
         </p>
       ) : null}
@@ -328,7 +328,7 @@ export function RequestorSidebar({
                   className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors ${
                     isCategoryActive
                       ? "bg-[#F1F5F9] text-[#003EFF]"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      : "text-[#505358] hover:bg-slate-100 hover:text-[#505358]"
                   }`}
                 >
                   <CategoryGlyph icon={category.icon} />
@@ -343,16 +343,16 @@ export function RequestorSidebar({
                 type="button"
                 onClick={() => toggleCategory(category.id)}
                 aria-expanded={isExpanded}
-                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition-colors ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-[#505358] transition-colors ${
                   isCategoryActive
-                    ? "bg-[#F1F5F9] text-[#003EFF]"
-                    : "text-slate-800 hover:bg-slate-100"
+                    ? "bg-[#F1F5F9]"
+                    : "hover:bg-slate-100"
                 }`}
               >
                 <span className="flex items-start gap-2.5">
                   <span
                     className={`mt-0.5 ${
-                      isCategoryActive ? "text-[#003EFF]" : "text-slate-500"
+                      isCategoryActive ? "text-[#003EFF]" : "text-[#505358]"
                     }`}
                   >
                     <CategoryGlyph icon={category.icon} />
@@ -369,7 +369,7 @@ export function RequestorSidebar({
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-150 ${
+                  className={`h-3.5 w-3.5 shrink-0 text-[#505358] transition-transform duration-150 ${
                     isExpanded ? "" : "-rotate-90"
                   }`}
                 >
@@ -385,7 +385,7 @@ export function RequestorSidebar({
                     const itemClassName = `flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] transition-colors ${
                       isSelected
                         ? "bg-[#003EFF] font-semibold text-white"
-                        : "font-normal text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                        : "font-normal text-[#505358] hover:bg-slate-100 hover:text-[#505358]"
                     }`;
 
                     if (
@@ -415,7 +415,7 @@ export function RequestorSidebar({
                           >
                             <span
                               className={
-                                isSelected ? "text-white" : "text-slate-400"
+                                isSelected ? "text-white" : "text-[#505358]/70"
                               }
                             >
                               <SubmenuGlyph itemId={item.id} />
@@ -441,7 +441,7 @@ export function RequestorSidebar({
                         >
                           <span
                             className={
-                              isSelected ? "text-white" : "text-slate-400"
+                              isSelected ? "text-white" : "text-[#505358]/70"
                             }
                           >
                             <SubmenuGlyph itemId={item.id} />

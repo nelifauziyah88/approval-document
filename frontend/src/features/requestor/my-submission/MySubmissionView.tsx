@@ -130,11 +130,11 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
           <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
             My Submission
           </h1>
-          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-[#505358]">
             {DOCUMENT_TYPE_CONFIGS[documentType].label}
           </span>
         </div>
-        <p className="mt-0.5 text-[13px] text-slate-500">
+        <p className="mt-0.5 text-[13px] text-[#505358]">
           View and track all documents you have submitted. You can check current
           status and approval progress here.
         </p>
@@ -198,7 +198,7 @@ function MySubmissionContent({ documentType }: MySubmissionViewProps) {
                 setTableSearch(event.target.value);
                 setCurrentPage(1);
               }}
-              className="h-9 w-full rounded-[6px] border border-slate-300 bg-white pr-8 pl-9 text-[13px] text-slate-800 placeholder:text-[12.5px] placeholder:text-slate-400 focus:border-[#003EFF] focus:outline-none focus:ring-2 focus:ring-[#003EFF]/15"
+              className="h-9 w-full rounded-[6px] border border-slate-300 bg-white pr-8 pl-9 text-[13px] text-[#505358] placeholder:text-[12.5px] placeholder:text-slate-400 focus:border-[#003EFF] focus:outline-none focus:ring-2 focus:ring-[#003EFF]/15"
             />
 
             {tableSearch ? (

@@ -42,7 +42,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         {label ? (
           <label
             htmlFor={selectId}
-            className={`mb-1.5 block text-sm font-medium leading-tight text-slate-800 ${labelClassName}`.trim()}
+            className={`mb-1.5 block text-sm font-medium leading-tight text-[#505358] ${labelClassName}`.trim()}
           >
             {label}
             {required ? <span className="ml-0.5 text-red-500">*</span> : null}
@@ -58,8 +58,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             aria-describedby={error ? errorId : undefined}
             className={`h-[42px] w-full appearance-none rounded-[5px] border px-3.5 pr-9 text-sm transition-colors focus:outline-none focus:ring-2 ${
               disabled
-                ? "cursor-not-allowed border-slate-300 bg-slate-200/75 text-slate-600"
-                : "cursor-pointer bg-white text-[#111827]"
+                ? "cursor-not-allowed border-slate-300 bg-slate-200/75 text-[#505358]"
+                : "cursor-pointer bg-white text-[#505358]"
             } ${
               error
                 ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"

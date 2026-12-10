@@ -42,7 +42,7 @@ export function OtherDocumentPreviewCard({
           <h2 className="text-center text-[15px] font-bold text-slate-900">
             {submission.documentName}
           </h2>
-          <p className="mt-1 text-center text-[11px] text-slate-500">
+          <p className="mt-1 text-center text-[11px] text-[#505358]">
             {submission.documentNumber} • {submission.revision}
           </p>
 
@@ -77,10 +77,10 @@ export function OtherDocumentPreviewCard({
                 </div>
 
                 <div className="border-t border-slate-600 pt-1">
-                  <p className="truncate text-[10px] font-medium text-slate-700">
+                  <p className="truncate text-[10px] font-medium text-[#505358]">
                     {approver.approverName}
                   </p>
-                  <p className="text-[9.5px] text-slate-500">
+                  <p className="text-[9.5px] text-[#505358]">
                     {approver.status === "Approved"
                       ? `Signed • ${approver.date}`
                       : "Pending signature"}

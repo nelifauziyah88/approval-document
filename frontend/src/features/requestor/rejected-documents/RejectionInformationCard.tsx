@@ -45,7 +45,7 @@ export function RejectionInformationCard({
         <div className="rounded-md border border-red-200 bg-[#FEF2F2]/70 p-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <p className="text-[11.5px] font-medium text-slate-500">
+              <p className="text-[11.5px] font-medium text-[#505358]">
                 Rejected By
               </p>
               <p className="mt-0.5 text-[13px] font-semibold text-slate-900">
@@ -53,23 +53,23 @@ export function RejectionInformationCard({
               </p>
             </div>
             <div>
-              <p className="text-[11.5px] font-medium text-slate-500">
+              <p className="text-[11.5px] font-medium text-[#505358]">
                 Authority
               </p>
-              <p className="mt-0.5 text-[13px] font-medium text-slate-800">
+              <p className="mt-0.5 text-[13px] font-medium text-[#505358]">
                 {item.rejectedAuthority}
               </p>
             </div>
             <div>
-              <p className="text-[11.5px] font-medium text-slate-500">
+              <p className="text-[11.5px] font-medium text-[#505358]">
                 Rejected Date
               </p>
-              <p className="mt-0.5 text-[13px] font-medium text-slate-800">
+              <p className="mt-0.5 text-[13px] font-medium text-[#505358]">
                 {item.rejectedDate}
               </p>
             </div>
             <div>
-              <p className="text-[11.5px] font-medium text-slate-500">Status</p>
+              <p className="text-[11.5px] font-medium text-[#505358]">Status</p>
               <div className="mt-0.5">
                 <ApprovalStatusPill status="Rejected" />
               </div>
@@ -77,10 +77,10 @@ export function RejectionInformationCard({
           </div>
 
           <div className="mt-3.5 border-t border-red-200/80 pt-3">
-            <p className="text-[11.5px] font-medium text-slate-500">
+            <p className="text-[11.5px] font-medium text-[#505358]">
               Rejection Reason
             </p>
-            <p className="mt-1 text-[13px] leading-relaxed text-slate-800">
+            <p className="mt-1 text-[13px] leading-relaxed text-[#505358]">
               {item.rejectionReason}
             </p>
           </div>
@@ -94,7 +94,7 @@ export function RejectionInformationCard({
                   <h3 className="text-[13px] font-semibold text-slate-900">
                     Direct Approver Review
                   </h3>
-                  <p className="text-[11.5px] text-slate-500">
+                  <p className="text-[11.5px] text-[#505358]">
                     Other Documents are reviewed directly without sequential approval stages.
                   </p>
                 </div>
@@ -103,37 +103,37 @@ export function RejectionInformationCard({
 
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
-                  <p className="text-[11.5px] font-medium text-slate-500">
+                  <p className="text-[11.5px] font-medium text-[#505358]">
                     Authority
                   </p>
-                  <p className="mt-0.5 text-[13px] font-medium text-slate-900">
+                  <p className="mt-0.5 text-[13px] font-medium text-[#505358]">
                     {directApprover.authority}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11.5px] font-medium text-slate-500">
+                  <p className="text-[11.5px] font-medium text-[#505358]">
                     Approver Name
                   </p>
-                  <p className="mt-0.5 text-[13px] font-medium text-slate-800">
+                  <p className="mt-0.5 text-[13px] font-medium text-[#505358]">
                     {directApprover.approverName}
                   </p>
-                  <p className="text-[11.5px] text-slate-500">
+                  <p className="text-[11.5px] text-[#505358]">
                     {directApprover.roleTitle}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11.5px] font-medium text-slate-500">
+                  <p className="text-[11.5px] font-medium text-[#505358]">
                     Decision Date
                   </p>
-                  <p className="mt-0.5 text-[13px] text-slate-700">
+                  <p className="mt-0.5 text-[13px] text-[#505358]">
                     {directApprover.date}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11.5px] font-medium text-slate-500">
+                  <p className="text-[11.5px] font-medium text-[#505358]">
                     Signature
                   </p>
-                  <p className="mt-0.5 text-[13px] text-slate-400">
+                  <p className="mt-0.5 text-[13px] text-[#505358]/70">
                     {directApprover.signatureText ?? "Not signed (Rejected)"}
                   </p>
                 </div>
@@ -146,31 +146,37 @@ export function RejectionInformationCard({
               <h3 className="text-[13px] font-semibold text-slate-900">
                 Approval Progress History
               </h3>
-              <span className="text-[12px] text-slate-500">
+              <span className="text-[12px] text-[#505358]">
                 Stopped at Stage {item.rejectedStageOrder} of {sequentialStages.length}
               </span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] border-collapse text-left">
+              <table className="w-full min-w-[680px] border-collapse border border-[#DEE2E6] text-left">
                 <thead>
-                  <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-slate-600">
-                    <th className="rounded-l-md px-3 py-2.5 text-center font-medium">
+                  <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-[#505358]">
+                    <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
                       Stage
                     </th>
-                    <th className="px-3 py-2.5 font-medium">Authority</th>
-                    <th className="px-3 py-2.5 font-medium">Approver Name</th>
-                    <th className="px-3 py-2.5 text-center font-medium">
+                    <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+                      Authority
+                    </th>
+                    <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+                      Approver Name
+                    </th>
+                    <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
                       Signature
                     </th>
-                    <th className="px-3 py-2.5 text-center font-medium">Date</th>
-                    <th className="rounded-r-md px-3 py-2.5 text-center font-medium">
+                    <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+                      Date
+                    </th>
+                    <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
                       Status
                     </th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-200 text-[12.5px] text-slate-800">
+                <tbody className="text-[12.5px] text-[#505358]">
                   {sequentialStages.map((stage) => (
                     <tr
                       key={stage.id}
@@ -178,33 +184,33 @@ export function RejectionInformationCard({
                         stage.status === "Rejected" ? "bg-[#FEF2F2]/50" : undefined
                       }
                     >
-                      <td className="px-3 py-2.5 text-center font-semibold text-slate-600">
+                      <td className="border border-[#DEE2E6] px-3 py-2.5 text-center font-semibold text-slate-700">
                         {stage.order}
                       </td>
-                      <td className="px-3 py-2.5 font-medium text-slate-900">
+                      <td className="border border-[#DEE2E6] px-3 py-2.5 font-medium text-[#505358]">
                         {stage.authority}
                       </td>
-                      <td className="px-3 py-2.5">
-                        <span className="font-medium text-slate-800">
+                      <td className="border border-[#DEE2E6] px-3 py-2.5">
+                        <span className="font-medium text-[#505358]">
                           {stage.approverName}
                         </span>
-                        <span className="ml-1.5 text-[11.5px] text-slate-500">
+                        <span className="ml-1.5 text-[11.5px] text-[#505358]">
                           ({stage.roleTitle})
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 text-center">
+                      <td className="border border-[#DEE2E6] px-3 py-2.5 text-center">
                         {stage.signatureText ? (
                           <span className="inline-block rounded border border-blue-200 bg-blue-50/50 px-2.5 py-0.5 font-serif text-[13px] font-semibold italic text-[#003EFF]">
                             {stage.signatureText}
                           </span>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-[#505358]/60">—</span>
                         )}
                       </td>
-                      <td className="px-3 py-2.5 text-center whitespace-nowrap text-slate-700">
+                      <td className="border border-[#DEE2E6] px-3 py-2.5 text-center whitespace-nowrap text-[#505358]">
                         {stage.date}
                       </td>
-                      <td className="px-3 py-2.5 text-center">
+                      <td className="border border-[#DEE2E6] px-3 py-2.5 text-center">
                         <ApprovalStatusPill status={stage.status} />
                       </td>
                     </tr>

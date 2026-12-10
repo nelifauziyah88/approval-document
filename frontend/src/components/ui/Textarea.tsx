@@ -35,7 +35,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         {label ? (
           <label
             htmlFor={textareaId}
-            className={`mb-1.5 block text-sm font-medium leading-tight text-slate-800 ${labelClassName}`.trim()}
+            className={`mb-1.5 block text-sm font-medium leading-tight text-[#505358] ${labelClassName}`.trim()}
           >
             {label}
           </label>
@@ -48,7 +48,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           maxLength={maxLength}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? errorId : undefined}
-          className={`min-h-[104px] w-full resize-y rounded-[5px] border bg-white px-3.5 py-2.5 text-sm text-[#111827] transition-colors placeholder:text-[13px] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 ${
+          className={`min-h-[104px] w-full resize-y rounded-[5px] border bg-white px-3.5 py-2.5 text-sm text-[#505358] transition-colors placeholder:text-[13px] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 ${
             error
               ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
               : "border-[#7A96C2] focus:border-[#003EFF] focus:ring-[#003EFF]/15"

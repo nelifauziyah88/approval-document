@@ -86,8 +86,8 @@ export function DocumentInfoCard({
             className="grid grid-cols-[125px_1fr] items-start gap-2 sm:grid-cols-[135px_1fr]"
           >
             <dt className="font-semibold text-slate-800">{row.label}</dt>
-            <dd className="flex items-start gap-2 text-slate-800">
-              <span aria-hidden="true" className="text-slate-400">
+            <dd className="flex items-start gap-2 text-[#505358]">
+              <span aria-hidden="true" className="text-[#505358]/60">
                 |
               </span>
               <span className="min-w-0 break-words">{row.value}</span>

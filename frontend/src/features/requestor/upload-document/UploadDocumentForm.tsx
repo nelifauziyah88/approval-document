@@ -163,7 +163,7 @@ export function UploadDocumentForm({
             {DOCUMENT_TYPE_CONFIGS[values.documentType].label}
           </span>
         </div>
-        <p className="mt-1 text-[13px] text-slate-500">
+        <p className="mt-1 text-[13px] text-[#505358]">
           Submit a new document for approval. Please complete the information
           below!
         </p>

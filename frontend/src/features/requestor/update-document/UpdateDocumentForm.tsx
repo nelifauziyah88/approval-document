@@ -295,11 +295,11 @@ function UpdateDocumentFormInner({
           <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
             Update Document
           </h1>
-          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-[#505358]">
             {DOCUMENT_TYPE_CONFIGS[values.documentType].label}
           </span>
         </div>
-        <p className="mt-0.5 text-[13px] text-slate-500">
+        <p className="mt-0.5 text-[13px] text-[#505358]">
           Review and update the document details or replace uploaded files
           below.
         </p>

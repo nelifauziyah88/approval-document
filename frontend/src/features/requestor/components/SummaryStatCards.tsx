@@ -27,13 +27,13 @@ export function SummaryStatCards({ stats }: SummaryStatCardsProps) {
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate text-[12.5px] font-medium text-slate-500">
+              <p className="truncate text-[12.5px] font-medium text-[#505358]">
                 {item.label}
               </p>
               <p className="mt-2 text-[28px] font-bold tracking-tight leading-none text-slate-900 tabular-nums">
                 {item.count}
               </p>
-              <p className="mt-2 text-[11px] font-medium text-slate-400">
+              <p className="mt-2 text-[11px] font-medium text-[#505358]/80">
                 {STAT_CAPTION_MAP[item.status]}
               </p>
             </div>

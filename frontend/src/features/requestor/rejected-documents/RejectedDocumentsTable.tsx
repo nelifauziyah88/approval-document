@@ -17,34 +17,42 @@ export function RejectedDocumentsTable({
 }: RejectedDocumentsTableProps) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[920px] border-collapse text-left">
+      <table className="w-full min-w-[920px] border-collapse border border-[#DEE2E6] text-left">
         <thead>
-          <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-slate-600">
-            <th className="rounded-l-md px-3.5 py-2.5 text-center font-medium">
+          <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-[#505358]">
+            <th className="border border-[#DEE2E6] px-3.5 py-2.5 text-center font-medium">
               Document Number
             </th>
-            <th className="px-3.5 py-2.5 text-center font-medium">
+            <th className="border border-[#DEE2E6] px-3.5 py-2.5 text-center font-medium">
               Document Name
             </th>
-            <th className="px-3 py-2.5 text-center font-medium">Revision</th>
-            <th className="px-3 py-2.5 text-center font-medium">
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              Revision
+            </th>
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
               Rejected Date
             </th>
-            <th className="px-3 py-2.5 text-center font-medium">Rejected By</th>
-            <th className="px-3 py-2.5 text-center font-medium">Requestor</th>
-            <th className="px-3 py-2.5 text-center font-medium">Status</th>
-            <th className="rounded-r-md px-3.5 py-2.5 text-center font-medium">
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              Rejected By
+            </th>
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              Requestor
+            </th>
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              Status
+            </th>
+            <th className="border border-[#DEE2E6] px-3.5 py-2.5 text-center font-medium">
               Action
             </th>
           </tr>
         </thead>
 
-        <tbody className="divide-y divide-slate-200 text-[12.5px] text-slate-800">
+        <tbody className="text-[12.5px] text-[#505358]">
           {items.length === 0 ? (
             <tr>
               <td
                 colSpan={8}
-                className="px-4 py-8 text-center text-[13px] text-slate-500"
+                className="border border-[#DEE2E6] px-4 py-8 text-center text-[13px] text-[#505358]"
               >
                 No rejected documents match your search criteria.
               </td>
@@ -52,30 +60,30 @@ export function RejectedDocumentsTable({
           ) : (
             items.map((item) => (
               <tr key={item.id} className="hover:bg-slate-50/70">
-                <td className="px-3.5 py-3 text-center font-medium whitespace-nowrap text-slate-800">
+                <td className="border border-[#DEE2E6] px-3.5 py-3 text-center font-medium whitespace-nowrap text-[#505358]">
                   {item.documentNumber}
                 </td>
-                <td className="px-3.5 py-3 text-center text-slate-800">
+                <td className="border border-[#DEE2E6] px-3.5 py-3 text-center text-[#505358]">
                   {item.documentName}
                 </td>
-                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                <td className="border border-[#DEE2E6] px-3 py-3 text-center whitespace-nowrap text-[#505358]">
                   {item.revision}
                 </td>
-                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                <td className="border border-[#DEE2E6] px-3 py-3 text-center whitespace-nowrap text-[#505358]">
                   {item.rejectedDate}
                 </td>
-                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                <td className="border border-[#DEE2E6] px-3 py-3 text-center whitespace-nowrap text-[#505358]">
                   {item.rejectedBy}
                 </td>
-                <td className="px-3 py-3 text-center whitespace-nowrap text-slate-700">
+                <td className="border border-[#DEE2E6] px-3 py-3 text-center whitespace-nowrap text-[#505358]">
                   {item.requestor}
                 </td>
-                <td className="px-3 py-3 text-center">
+                <td className="border border-[#DEE2E6] px-3 py-3 text-center">
                   <span className="inline-flex items-center justify-center rounded-full border border-red-200 bg-red-50 px-3 py-0.5 text-[11px] font-medium whitespace-nowrap text-red-700">
                     {item.status}
                   </span>
                 </td>
-                <td className="px-3.5 py-3">
+                <td className="border border-[#DEE2E6] px-3.5 py-3">
                   <div className="flex items-center justify-center gap-1.5">
                     <button
                       type="button"

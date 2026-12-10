@@ -53,7 +53,7 @@ export function RequestorNavbar({
               onClick={onToggleSidebar}
               aria-label="Toggle sidebar navigation"
               aria-expanded={isSidebarOpen}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-slate-50/80 text-[#505358] transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
             >
               <svg
                 aria-hidden="true"
@@ -124,7 +124,7 @@ export function RequestorNavbar({
                   href={changePasswordHref}
                   role="menuitem"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-100"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#505358] transition-colors hover:bg-slate-100"
                 >
                   <svg
                     aria-hidden="true"
@@ -134,7 +134,7 @@ export function RequestorNavbar({
                     strokeWidth={1.8}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0 text-slate-500"
+                    className="h-4 w-4 shrink-0 text-[#505358]"
                   >
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -145,7 +145,7 @@ export function RequestorNavbar({
                   href={digitalSignatureHref}
                   role="menuitem"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-100"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#505358] transition-colors hover:bg-slate-100"
                 >
                   <svg
                     aria-hidden="true"
@@ -155,7 +155,7 @@ export function RequestorNavbar({
                     strokeWidth={1.8}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0 text-slate-500"
+                    className="h-4 w-4 shrink-0 text-[#505358]"
                   >
                     <path d="M12 20h9" />
                     <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />

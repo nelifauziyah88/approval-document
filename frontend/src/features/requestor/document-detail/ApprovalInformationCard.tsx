@@ -19,52 +19,60 @@ function ApprovalStagesTable({
 }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[680px] border-collapse text-left">
+      <table className="w-full min-w-[680px] border-collapse border border-[#DEE2E6] text-left">
         <thead>
-          <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-slate-600">
-            <th className="rounded-l-md px-3 py-2.5 text-center font-medium">
+          <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-[#505358]">
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
               {firstColumnLabel}
             </th>
-            <th className="px-3 py-2.5 font-medium">Authority</th>
-            <th className="px-3 py-2.5 font-medium">Approver Name</th>
-            <th className="px-3 py-2.5 text-center font-medium">Signature</th>
-            <th className="px-3 py-2.5 text-center font-medium">Date</th>
-            <th className="rounded-r-md px-3 py-2.5 text-center font-medium">
+            <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+              Authority
+            </th>
+            <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+              Approver Name
+            </th>
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              Signature
+            </th>
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              Date
+            </th>
+            <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
               Status
             </th>
           </tr>
         </thead>
 
-        <tbody className="divide-y divide-slate-200 text-[12.5px] text-slate-800">
+        <tbody className="text-[12.5px] text-[#505358]">
           {stages.map((stage) => (
             <tr key={stage.id}>
-              <td className="px-3 py-2.5 text-center font-semibold text-slate-600">
+              <td className="border border-[#DEE2E6] px-3 py-2.5 text-center font-semibold text-slate-700">
                 {stage.order}
               </td>
-              <td className="px-3 py-2.5 font-medium text-slate-900">
+              <td className="border border-[#DEE2E6] px-3 py-2.5 font-medium text-[#505358]">
                 {stage.authority}
               </td>
-              <td className="px-3 py-2.5">
-                <span className="font-medium text-slate-800">
+              <td className="border border-[#DEE2E6] px-3 py-2.5">
+                <span className="font-medium text-[#505358]">
                   {stage.approverName}
                 </span>
-                <span className="ml-1.5 text-[11.5px] text-slate-500">
+                <span className="ml-1.5 text-[11.5px] text-[#505358]">
                   ({stage.roleTitle})
                 </span>
               </td>
-              <td className="px-3 py-2.5 text-center">
+              <td className="border border-[#DEE2E6] px-3 py-2.5 text-center">
                 {stage.signatureText ? (
-                  <span className="inline-block rounded border border-blue-200 bg-blue-50/50 px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#003EFF]">
+                  <span className="inline-block rounded border border-blue-200 bg-blue-50/50 px-2.5 py-0.5 font-serif text-[13px] font-semibold italic text-[#003EFF]">
                     {stage.signatureText}
                   </span>
                 ) : (
-                  <span className="text-slate-400">—</span>
+                  <span className="text-[#505358]/60">—</span>
                 )}
               </td>
-              <td className="px-3 py-2.5 text-center whitespace-nowrap text-slate-700">
+              <td className="border border-[#DEE2E6] px-3 py-2.5 text-center whitespace-nowrap text-[#505358]">
                 {stage.date}
               </td>
-              <td className="px-3 py-2.5 text-center">
+              <td className="border border-[#DEE2E6] px-3 py-2.5 text-center">
                 <ApprovalStatusPill status={stage.status} />
               </td>
             </tr>
@@ -112,7 +120,7 @@ export function ApprovalInformationCard({
                 <h3 className="text-[13.5px] font-semibold text-slate-900">
                   Single Approver Authorization
                 </h3>
-                <p className="text-[12px] text-slate-500">
+                <p className="text-[12px] text-[#505358]">
                   This uploaded document requires single-approver authorization.
                 </p>
               </div>
@@ -121,7 +129,7 @@ export function ApprovalInformationCard({
 
             <dl className="grid grid-cols-1 gap-4 text-[13px] sm:grid-cols-2 lg:grid-cols-5">
               <div>
-                <dt className="text-[11.5px] font-medium text-slate-500">
+                <dt className="text-[11.5px] font-medium text-[#505358]">
                   Authority
                 </dt>
                 <dd className="mt-0.5 font-semibold text-slate-800">
@@ -130,19 +138,19 @@ export function ApprovalInformationCard({
               </div>
 
               <div>
-                <dt className="text-[11.5px] font-medium text-slate-500">
+                <dt className="text-[11.5px] font-medium text-[#505358]">
                   Approver Name
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-800">
+                <dd className="mt-0.5 font-medium text-[#505358]">
                   {singleApprover.approverName}
                 </dd>
-                <dd className="text-[11px] text-slate-500">
+                <dd className="text-[11px] text-[#505358]">
                   {singleApprover.roleTitle}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[11.5px] font-medium text-slate-500">
+                <dt className="text-[11.5px] font-medium text-[#505358]">
                   Status
                 </dt>
                 <dd className="mt-1">
@@ -151,23 +159,23 @@ export function ApprovalInformationCard({
               </div>
 
               <div>
-                <dt className="text-[11.5px] font-medium text-slate-500">
+                <dt className="text-[11.5px] font-medium text-[#505358]">
                   Date
                 </dt>
-                <dd className="mt-0.5 text-slate-800">{singleApprover.date}</dd>
+                <dd className="mt-0.5 text-[#505358]">{singleApprover.date}</dd>
               </div>
 
               <div>
-                <dt className="text-[11.5px] font-medium text-slate-500">
+                <dt className="text-[11.5px] font-medium text-[#505358]">
                   Signature
                 </dt>
-                <dd className="mt-0.5 text-slate-800">
+                <dd className="mt-0.5 text-[#505358]">
                   {singleApprover.signatureText ? (
-                    <span className="inline-block rounded border border-blue-200 bg-white px-2.5 py-0.5 font-serif text-[13px] italic font-semibold text-[#003EFF]">
+                    <span className="inline-block rounded border border-blue-200 bg-white px-2.5 py-0.5 font-serif text-[13px] font-semibold italic text-[#003EFF]">
                       {singleApprover.signatureText}
                     </span>
                   ) : (
-                    <span className="text-[12px] text-slate-400">
+                    <span className="text-[12px] text-[#505358]/70">
                       Not available yet
                     </span>
                   )}
@@ -190,7 +198,7 @@ export function ApprovalInformationCard({
         className="mt-5 p-4 sm:p-5"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[12.5px] text-slate-500">
+          <p className="text-[12.5px] text-[#505358]">
             Assigned approvers for this document ({signedCount} of{" "}
             {otherApprovers.length} signed).
           </p>
@@ -218,7 +226,7 @@ export function ApprovalInformationCard({
       icon={APPROVAL_ICON}
       className="mt-5 p-4 sm:p-5"
     >
-      <p className="mb-3 text-[12.5px] text-slate-500">
+      <p className="mb-3 text-[12.5px] text-[#505358]">
         Sequential approval stages required for this document category.
       </p>
       <ApprovalStagesTable

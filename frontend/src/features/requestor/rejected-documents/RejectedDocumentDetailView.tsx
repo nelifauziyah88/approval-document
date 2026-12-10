@@ -93,14 +93,14 @@ function RejectedDocumentDetailContent({
             <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
               Rejected Document Detail
             </h1>
-            <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+            <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-[#505358]">
               {DOCUMENT_TYPE_CONFIGS[rejectedItem.documentType].label}
             </span>
             <span className="inline-flex items-center rounded-full border border-red-200 bg-[#FEF2F2] px-2.5 py-0.5 text-[11.5px] font-medium text-[#B91C1C]">
               Rejected
             </span>
           </div>
-          <p className="mt-0.5 text-[13px] text-slate-500">
+          <p className="mt-0.5 text-[13px] text-[#505358]">
             Review the document details and direct approver rejection note before revising.
           </p>
         </div>
@@ -152,14 +152,14 @@ function RejectedDocumentDetailContent({
           <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
             Document Rejection Detail
           </h1>
-          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-[#505358]">
             {DOCUMENT_TYPE_CONFIGS[rejectedItem.documentType].label}
           </span>
           <span className="inline-flex items-center rounded-full border border-red-200 bg-[#FEF2F2] px-2.5 py-0.5 text-[11.5px] font-medium text-[#B91C1C]">
             Rejected
           </span>
         </div>
-        <p className="mt-0.5 text-[13px] text-slate-500">
+        <p className="mt-0.5 text-[13px] text-[#505358]">
           Please double-check the details of the documents you submitted and make corrections based on the revisions.
         </p>
       </div>

@@ -78,7 +78,7 @@ export function DocumentInformation({
           required
           readOnly
           value={values.documentNumber}
-          labelClassName="text-slate-800"
+          labelClassName="text-[#505358]"
           error={errors.documentNumber}
         />
 
@@ -91,7 +91,7 @@ export function DocumentInformation({
           onChange={(event) =>
             onFieldChange("documentName", event.target.value)
           }
-          labelClassName="text-slate-800"
+          labelClassName="text-[#505358]"
           error={errors.documentName}
         />
 
@@ -102,7 +102,7 @@ export function DocumentInformation({
           required
           value={values.date}
           onChange={(event) => onFieldChange("date", event.target.value)}
-          labelClassName="text-slate-800"
+          labelClassName="text-[#505358]"
           error={errors.date}
         />
 
@@ -113,7 +113,7 @@ export function DocumentInformation({
           placeholder="Rev0"
           value={values.revision}
           onChange={(event) => onFieldChange("revision", event.target.value)}
-          labelClassName="text-slate-800"
+          labelClassName="text-[#505358]"
           error={errors.revision}
         />
 

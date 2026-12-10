@@ -108,7 +108,7 @@ export function DocumentPreviewCard({
       <div className="overflow-hidden rounded-lg border border-slate-300">
         {format === "docx" ? (
           <div className="border-b border-slate-300 bg-[#F8FAFC]">
-            <div className="flex flex-wrap items-center gap-4 border-b border-slate-200 px-3 py-1.5 text-[11px] font-medium text-slate-600">
+            <div className="flex flex-wrap items-center gap-4 border-b border-slate-200 px-3 py-1.5 text-[11px] font-medium text-[#505358]">
               <span>File</span>
               <span className="border-b-2 border-[#2B579A] pb-0.5 text-[#2B579A]">
                 Home
@@ -118,7 +118,7 @@ export function DocumentPreviewCard({
               <span>Help</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-3 py-1.5 text-[11px] text-slate-600">
+            <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-3 py-1.5 text-[11px] text-[#505358]">
               <span className="rounded border border-slate-300 bg-white px-2 py-0.5">
                 Calibri
               </span>
@@ -223,7 +223,7 @@ export function DocumentPreviewCard({
               </table>
             </div>
 
-            <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-left text-[12px] leading-relaxed text-slate-700">
+            <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-left text-[12px] leading-relaxed text-[#505358]">
               <div>
                 <h4 className="font-bold text-slate-900">
                   1. Document Purpose

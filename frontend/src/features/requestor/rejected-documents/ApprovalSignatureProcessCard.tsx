@@ -35,20 +35,34 @@ export function ApprovalSignatureProcessCard({
       className="mt-5"
     >
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[740px] border-collapse text-left">
+        <table className="w-full min-w-[740px] border-collapse border border-[#DEE2E6] text-left">
           <thead>
-            <tr className="border-b border-slate-200 text-[12.5px] font-semibold text-slate-800">
-              <th className="w-16 px-3 py-2.5 text-center">No.</th>
-              <th className="px-3 py-2.5">Approver</th>
-              <th className="px-3 py-2.5">Date &amp; Time</th>
-              <th className="px-3 py-2.5 text-center">Signature</th>
-              <th className="px-3 py-2.5 text-center">Status</th>
-              <th className="px-3 py-2.5 text-center">Action</th>
-              <th className="px-3 py-2.5">Remarks</th>
+            <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-[#505358]">
+              <th className="w-16 border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+                No.
+              </th>
+              <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+                Approver
+              </th>
+              <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+                Date &amp; Time
+              </th>
+              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+                Signature
+              </th>
+              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+                Status
+              </th>
+              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+                Action
+              </th>
+              <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+                Remarks
+              </th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-200 text-[12.5px] text-slate-800">
+          <tbody className="text-[12.5px] text-[#505358]">
             {stages.map((stage, index) => {
               const isRejectedStage = stage.status === "Rejected";
               const isApprovedStage = stage.status === "Approved";
@@ -58,11 +72,11 @@ export function ApprovalSignatureProcessCard({
                 ? "bg-[#FEF2F2] text-[#B91C1C] ring-1 ring-red-200"
                 : isApprovedStage
                   ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                  : "bg-slate-200 text-slate-600";
+                  : "bg-slate-200 text-[#505358]";
 
               return (
                 <tr key={stage.id}>
-                  <td className="relative px-3 py-3.5 text-center align-middle">
+                  <td className="relative border border-[#DEE2E6] px-3 py-3.5 text-center align-middle">
                     {hasNext ? (
                       <span
                         aria-hidden="true"
@@ -76,42 +90,42 @@ export function ApprovalSignatureProcessCard({
                     </span>
                   </td>
 
-                  <td className="px-3 py-3.5 align-middle">
-                    <p className="font-medium text-slate-900">
+                  <td className="border border-[#DEE2E6] px-3 py-3.5 align-middle">
+                    <p className="font-medium text-[#505358]">
                       {stage.approverName}
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-[#505358]">
                       {stage.roleTitle} ({stage.authority})
                     </p>
                   </td>
 
-                  <td className="px-3 py-3.5 align-middle whitespace-nowrap text-slate-700">
+                  <td className="border border-[#DEE2E6] px-3 py-3.5 align-middle whitespace-nowrap text-[#505358]">
                     {stage.status === "Pending" ? (
-                      <span className="text-slate-400">-</span>
+                      <span className="text-[#505358]/60">-</span>
                     ) : (
                       <span>{stage.date} 10:24</span>
                     )}
                   </td>
 
-                  <td className="px-3 py-3.5 text-center align-middle">
+                  <td className="border border-[#DEE2E6] px-3 py-3.5 text-center align-middle">
                     {stage.signatureText ? (
                       <span className="inline-block rounded border border-blue-200 bg-blue-50/50 px-2.5 py-0.5 font-serif text-[12.5px] font-semibold italic text-[#003EFF]">
                         {stage.signatureText}
                       </span>
                     ) : (
-                      <span className="text-slate-400">-</span>
+                      <span className="text-[#505358]/60">-</span>
                     )}
                   </td>
 
-                  <td className="px-3 py-3.5 text-center align-middle">
+                  <td className="border border-[#DEE2E6] px-3 py-3.5 text-center align-middle">
                     {stage.status === "Pending" ? (
-                      <span className="text-slate-400">-</span>
+                      <span className="text-[#505358]/60">-</span>
                     ) : (
                       <ApprovalStatusPill status={stage.status} />
                     )}
                   </td>
 
-                  <td className="px-3 py-3.5 text-center align-middle">
+                  <td className="border border-[#DEE2E6] px-3 py-3.5 text-center align-middle">
                     {isRejectedStage ? (
                       <span className="inline-flex items-center rounded-md border border-red-200 bg-[#FEF2F2] px-3 py-1 text-[11.5px] font-semibold text-[#B91C1C]">
                         Reject
@@ -121,15 +135,15 @@ export function ApprovalSignatureProcessCard({
                         Approve
                       </span>
                     ) : (
-                      <span className="text-slate-400">-</span>
+                      <span className="text-[#505358]/60">-</span>
                     )}
                   </td>
 
-                  <td className="max-w-[260px] px-3 py-3.5 align-middle text-slate-700">
+                  <td className="max-w-[260px] border border-[#DEE2E6] px-3 py-3.5 align-middle text-[#505358]">
                     {isRejectedStage ? (
                       <span className="leading-snug">{item.rejectionReason}</span>
                     ) : (
-                      <span className="text-slate-400">-</span>
+                      <span className="text-[#505358]/60">-</span>
                     )}
                   </td>
                 </tr>

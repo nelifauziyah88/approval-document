@@ -25,7 +25,7 @@ export function RejectedDocumentPreviewCard({
   return (
     <section aria-label="Document Preview" className="mt-5">
       <div className="mb-2.5 flex items-center gap-2">
-        <span className="inline-flex items-center rounded border border-slate-300 bg-white px-3 py-1 text-[12.5px] font-medium text-slate-700">
+        <span className="inline-flex items-center rounded border border-slate-300 bg-white px-3 py-1 text-[12.5px] font-medium text-[#505358]">
           Document Preview
         </span>
       </div>
@@ -71,8 +71,8 @@ export function RejectedDocumentPreviewCard({
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-300 bg-[#F8FAFC] px-4 py-2 text-[12px] text-slate-700">
-          <div className="flex items-center gap-1.5 text-slate-600">
+        <div className="flex flex-wrap items-center gap-3 border-b border-slate-300 bg-[#F8FAFC] px-4 py-2 text-[12px] text-[#505358]">
+          <div className="flex items-center gap-1.5 text-[#505358]">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -218,7 +218,7 @@ export function RejectedDocumentPreviewCard({
                   </p>
                 </div>
 
-                <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-left text-[12.5px] leading-relaxed text-slate-700">
+                <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-left text-[12.5px] leading-relaxed text-[#505358]">
                   <div>
                     <h4 className="font-bold text-slate-900">
                       1. Document Purpose
@@ -266,20 +266,20 @@ export function RejectedDocumentPreviewCard({
                   className="w-full rounded-md border border-slate-300 bg-white p-3.5 shadow-xs lg:mt-10"
                 >
                   <div className="flex items-start gap-2.5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[12px] font-semibold text-slate-700">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[12px] font-semibold text-[#505358]">
                       {reviewerInitial}
                     </span>
                     <div className="min-w-0">
                       <p className="text-[12.5px] font-semibold text-slate-900">
                         {item.rejectedBy}
                       </p>
-                      <p className="text-[10.5px] text-slate-500">
+                      <p className="text-[10.5px] text-[#505358]">
                         {item.rejectedDate} 10:24
                       </p>
                     </div>
                   </div>
 
-                  <p className="mt-2.5 border-t border-slate-100 pt-2.5 text-[12px] leading-relaxed text-slate-700">
+                  <p className="mt-2.5 border-t border-slate-100 pt-2.5 text-[12px] leading-relaxed text-[#505358]">
                     {item.rejectionReason}
                   </p>
                 </aside>
