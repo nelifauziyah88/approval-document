@@ -94,7 +94,7 @@ export const REJECTED_DOCUMENTS_DATA: RejectedDocumentItem[] = [
     description: "Yard work permit submission guideline for field contractors.",
     status: "Rejected",
     hasDocx: true,
-    hasPdf: false,
+    hasPdf: true,
   },
   {
     id: "rej-sop-1",
@@ -214,7 +214,7 @@ export const REJECTED_DOCUMENTS_DATA: RejectedDocumentItem[] = [
     relatedProject: "Overhead (YARD)",
     description: "Technical specification for browser-based CAD preview.",
     status: "Rejected",
-    hasDocx: false,
+    hasDocx: true,
     hasPdf: true,
   },
   {
