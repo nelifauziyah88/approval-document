@@ -1,22 +1,8 @@
-import * as React from "react";
-
-export interface DashboardHeaderProps {
-  userName: string;
-}
-
-export function DashboardHeader({ userName }: DashboardHeaderProps) {
+export function DashboardHeader() {
   return (
     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="text-[14px] font-medium text-slate-500">
-            Welcome back, {userName}
-          </p>
-          <span className="inline-flex items-center rounded-full bg-[#003EFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#003EFF] ring-1 ring-[#003EFF]/25 ring-inset">
-            Requestor
-          </span>
-        </div>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
           Dashboard
         </h1>
       </div>
