@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
+import { Button } from "@/components/ui/Button";
 import { RequestorShell } from "../components/RequestorShell";
 import { DocumentInfoCard } from "../document-detail/DocumentInfoCard";
-import { DocumentPreviewCard } from "../document-detail/DocumentPreviewCard";
 import { OtherDocumentPreviewCard } from "../document-detail/OtherDocumentPreviewCard";
+import { upsertStoredSubmission } from "../my-submission/submissionStore";
 import {
   DOCUMENT_TYPE_CONFIGS,
   type DocumentTypeKey,
 } from "../upload-document/constants";
+import { ApprovalSignatureProcessCard } from "./ApprovalSignatureProcessCard";
+import { RejectedDocumentPreviewCard } from "./RejectedDocumentPreviewCard";
 import {
   buildRejectedOtherApprovers,
   buildRejectedSequentialStages,
@@ -26,6 +29,7 @@ export interface RejectedDocumentDetailViewProps {
 function RejectedDocumentDetailContent({
   documentType,
 }: RejectedDocumentDetailViewProps) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const requestedId = searchParams.get("id");
 
@@ -71,12 +75,82 @@ function RejectedDocumentDetailContent({
     ? buildRejectedOtherApprovers(rejectedItem)
     : [];
 
+  const handleResubmit = () => {
+    upsertStoredSubmission({
+      ...submission,
+      status: "Draft",
+    });
+    router.push(
+      `/requestor/${documentType}/update?id=${encodeURIComponent(rejectedItem.id)}`
+    );
+  };
+
+  if (isOtherDocument) {
+    return (
+      <div>
+        <div className="mb-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
+              Rejected Document Detail
+            </h1>
+            <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+              {DOCUMENT_TYPE_CONFIGS[rejectedItem.documentType].label}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-red-200 bg-[#FEF2F2] px-2.5 py-0.5 text-[11.5px] font-medium text-[#B91C1C]">
+              Rejected
+            </span>
+          </div>
+          <p className="mt-0.5 text-[13px] text-slate-500">
+            Review the document details and direct approver rejection note before revising.
+          </p>
+        </div>
+
+        <div className="mb-5">
+          <DocumentInfoCard submission={submission} />
+        </div>
+
+        <OtherDocumentPreviewCard
+          submission={submission}
+          approvers={otherApprovers}
+        />
+
+        <RejectionInformationCard
+          item={rejectedItem}
+          sequentialStages={sequentialStages}
+          otherApprovers={otherApprovers}
+        />
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href={backHref}
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-500 px-4 text-[13px] font-medium text-white transition-colors hover:bg-slate-600"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            Back To Rejected Document
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="mb-4">
         <div className="flex flex-wrap items-center gap-2.5">
           <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
-            Rejected Document Detail
+            Document Rejection Detail
           </h1>
           <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
             {DOCUMENT_TYPE_CONFIGS[rejectedItem.documentType].label}
@@ -86,44 +160,20 @@ function RejectedDocumentDetailContent({
           </span>
         </div>
         <p className="mt-0.5 text-[13px] text-slate-500">
-          Review the document details, rejection notes, and approval history before revising.
+          Please double-check the details of the documents you submitted and make corrections based on the revisions.
         </p>
       </div>
 
-      {isOtherDocument ? (
-        <>
-          <div className="mb-5">
-            <DocumentInfoCard submission={submission} />
-          </div>
+      <DocumentInfoCard submission={submission} columns={3} />
 
-          <OtherDocumentPreviewCard
-            submission={submission}
-            approvers={otherApprovers}
-          />
-        </>
-      ) : (
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <DocumentPreviewCard
-              submission={submission}
-              sequentialStages={sequentialStages}
-              otherApprovers={otherApprovers}
-            />
-          </div>
+      <RejectedDocumentPreviewCard item={rejectedItem} />
 
-          <div className="lg:col-span-5">
-            <DocumentInfoCard submission={submission} />
-          </div>
-        </div>
-      )}
-
-      <RejectionInformationCard
+      <ApprovalSignatureProcessCard
         item={rejectedItem}
-        sequentialStages={sequentialStages}
-        otherApprovers={otherApprovers}
+        stages={sequentialStages}
       />
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           href={backHref}
           className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-500 px-4 text-[13px] font-medium text-white transition-colors hover:bg-slate-600"
@@ -143,6 +193,10 @@ function RejectedDocumentDetailContent({
           </svg>
           Back To Rejected Document
         </Link>
+
+        <Button type="button" onClick={handleResubmit}>
+          Resubmit
+        </Button>
       </div>
     </div>
   );

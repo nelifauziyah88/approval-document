@@ -327,7 +327,7 @@ export function RequestorSidebar({
                   onClick={() => handleCollapsedCategoryClick(category.id)}
                   className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors ${
                     isCategoryActive
-                      ? "bg-[#003EFF]/10 text-[#003EFF]"
+                      ? "bg-[#F1F5F9] text-[#003EFF]"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
@@ -345,7 +345,7 @@ export function RequestorSidebar({
                 aria-expanded={isExpanded}
                 className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition-colors ${
                   isCategoryActive
-                    ? "bg-[#003EFF]/10 text-[#003EFF]"
+                    ? "bg-[#F1F5F9] text-[#003EFF]"
                     : "text-slate-800 hover:bg-slate-100"
                 }`}
               >

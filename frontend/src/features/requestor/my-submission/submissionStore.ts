@@ -64,6 +64,15 @@ export function useSubmissionsStore(): SubmissionItem[] {
   );
 }
 
+function writeSnapshot(nextList: SubmissionItem[]): void {
+  const serialized = JSON.stringify(nextList);
+
+  cachedRaw = serialized;
+  cachedList = nextList;
+  window.sessionStorage.setItem(STORAGE_KEY, serialized);
+  window.dispatchEvent(new Event(STORE_EVENT));
+}
+
 export function updateStoredSubmission(updatedItem: SubmissionItem): void {
   if (typeof window === "undefined") {
     return;
@@ -73,12 +82,22 @@ export function updateStoredSubmission(updatedItem: SubmissionItem): void {
   const nextList = currentList.map((item) =>
     item.id === updatedItem.id ? updatedItem : item
   );
-  const serialized = JSON.stringify(nextList);
+  writeSnapshot(nextList);
+}
 
-  cachedRaw = serialized;
-  cachedList = nextList;
-  window.sessionStorage.setItem(STORAGE_KEY, serialized);
-  window.dispatchEvent(new Event(STORE_EVENT));
+export function upsertStoredSubmission(item: SubmissionItem): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const currentList = readSnapshot();
+  const exists = currentList.some((existing) => existing.id === item.id);
+  const nextList = exists
+    ? currentList.map((existing) =>
+        existing.id === item.id ? item : existing
+      )
+    : [item, ...currentList];
+  writeSnapshot(nextList);
 }
 
 export function removeStoredSubmission(id: string): void {
@@ -88,10 +107,5 @@ export function removeStoredSubmission(id: string): void {
 
   const currentList = readSnapshot();
   const nextList = currentList.filter((item) => item.id !== id);
-  const serialized = JSON.stringify(nextList);
-
-  cachedRaw = serialized;
-  cachedList = nextList;
-  window.sessionStorage.setItem(STORAGE_KEY, serialized);
-  window.dispatchEvent(new Event(STORE_EVENT));
+  writeSnapshot(nextList);
 }

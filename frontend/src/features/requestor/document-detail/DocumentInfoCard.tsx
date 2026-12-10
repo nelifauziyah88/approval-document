@@ -5,9 +5,13 @@ import { DOCUMENT_TYPE_CONFIGS } from "../upload-document/constants";
 
 export interface DocumentInfoCardProps {
   submission: SubmissionItem;
+  columns?: 1 | 3;
 }
 
-export function DocumentInfoCard({ submission }: DocumentInfoCardProps) {
+export function DocumentInfoCard({
+  submission,
+  columns = 1,
+}: DocumentInfoCardProps) {
   const rows = [
     {
       label: "Document Type",
@@ -69,7 +73,13 @@ export function DocumentInfoCard({ submission }: DocumentInfoCardProps) {
       }
       className="p-4 sm:p-5"
     >
-      <dl className="space-y-3 text-[13px]">
+      <dl
+        className={
+          columns === 3
+            ? "grid grid-cols-1 gap-x-8 gap-y-2.5 text-[13px] md:grid-flow-col md:grid-cols-3 md:grid-rows-3"
+            : "space-y-3 text-[13px]"
+        }
+      >
         {rows.map((row) => (
           <div
             key={row.label}
