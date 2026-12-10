@@ -13,11 +13,10 @@ export interface PendingApprovalTableProps {
 }
 
 const STATUS_BADGE_MAP: Record<ApproverPendingStatus, string> = {
-  "Pending Approval":
-    "border-amber-200 bg-[#FEF9E7] text-[#B45309]",
+  "Pending Approval": "border-amber-200 bg-[#FEF9E7] text-[#B45309]",
+  "In Approval": "border-[#003EFF]/25 bg-[#003EFF]/10 text-[#003EFF]",
   Approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  "Revision Requested":
-    "border-[#003EFF]/25 bg-[#003EFF]/10 text-[#003EFF]",
+  "Revision Requested": "border-indigo-200 bg-indigo-50 text-indigo-700",
   Rejected: "border-red-200 bg-[#FEF2F2] text-[#B91C1C]",
 };
 

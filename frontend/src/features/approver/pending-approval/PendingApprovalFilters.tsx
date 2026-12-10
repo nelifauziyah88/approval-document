@@ -8,21 +8,25 @@ import {
   RELATED_PROJECT_OPTIONS,
 } from "@/features/requestor/upload-document/constants";
 import {
-  APPROVER_PENDING_STATUS_OPTIONS,
+  type ApproverStageKey,
+  getStatusOptionsForStage,
   type PendingApprovalFilterValues,
 } from "./pendingApprovalData";
 
 export interface PendingApprovalFiltersProps {
+  stage: ApproverStageKey;
   values: PendingApprovalFilterValues;
   onChange: (nextValues: PendingApprovalFilterValues) => void;
   onFilter: () => void;
 }
 
 export function PendingApprovalFilters({
+  stage,
   values,
   onChange,
   onFilter,
 }: PendingApprovalFiltersProps) {
+  const statusOptions = getStatusOptionsForStage(stage);
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onFilter();
@@ -64,7 +68,7 @@ export function PendingApprovalFilters({
           name="status"
           label="All Status"
           placeholder="ALL"
-          options={APPROVER_PENDING_STATUS_OPTIONS}
+          options={statusOptions}
           value={values.status}
           onChange={(event) =>
             onChange({ ...values, status: event.target.value })

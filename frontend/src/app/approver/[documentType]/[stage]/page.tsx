@@ -34,7 +34,7 @@ export async function generateMetadata({
 
   if (!isApproverCategoryKey(documentType) || !isApproverStageKey(stage)) {
     return {
-      title: "Pending Approval | Approver - Approval Document",
+      title: "Pending Approval - Approver",
     };
   }
 

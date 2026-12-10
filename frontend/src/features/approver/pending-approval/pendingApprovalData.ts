@@ -10,6 +10,7 @@ export type ApproverStageKey =
 
 export type ApproverPendingStatus =
   | "Pending Approval"
+  | "In Approval"
   | "Approved"
   | "Revision Requested"
   | "Rejected";
@@ -103,10 +104,31 @@ export function isApproverStageKey(value: string): value is ApproverStageKey {
 
 export const APPROVER_PENDING_STATUS_OPTIONS: SelectOption[] = [
   { label: "Pending Approval", value: "Pending Approval" },
+  { label: "In Approval", value: "In Approval" },
   { label: "Approved", value: "Approved" },
   { label: "Revision Requested", value: "Revision Requested" },
   { label: "Rejected", value: "Rejected" },
 ];
+
+export function getStatusOptionsForStage(
+  stage: ApproverStageKey
+): SelectOption[] {
+  if (stage === "pending-it-team-lead") {
+    return [
+      { label: "Pending Approval", value: "Pending Approval" },
+      { label: "Approved", value: "Approved" },
+      { label: "Revision Requested", value: "Revision Requested" },
+      { label: "Rejected", value: "Rejected" },
+    ];
+  }
+
+  return [
+    { label: "In Approval", value: "In Approval" },
+    { label: "Approved", value: "Approved" },
+    { label: "Revision Requested", value: "Revision Requested" },
+    { label: "Rejected", value: "Rejected" },
+  ];
+}
 
 export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
@@ -257,6 +279,22 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
     id: "app-gdl-dev-1",
     documentType: "guideline",
     stage: "pending-it-devops",
+    documentNumber: "PTSME-IT-APPS-GUIDELINE-002",
+    documentName: "GUIDELINE REQUEST OVERTIME",
+    revision: "Rev0",
+    submittedDate: "05/09/2026",
+    currentApprover: "Deni Andrean",
+    requestor: "Neli Fauziyah",
+    department: "IT",
+    relatedProject: "ISS Application",
+    description:
+      "Operational guideline for submitting and verifying overtime requests in the internal portal.",
+    status: "In Approval",
+  },
+  {
+    id: "app-gdl-dev-2",
+    documentType: "guideline",
+    stage: "pending-it-devops",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-010",
     documentName: "GUIDELINE CI/CD RELEASE CHECKLIST",
     revision: "Rev1",
@@ -267,7 +305,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
     relatedProject: "Approval Document System",
     description:
       "Production release checklist and rollback verification guideline.",
-    status: "Pending Approval",
+    status: "In Approval",
   },
   {
     id: "app-sop-dev-1",
@@ -277,13 +315,61 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
     documentName: "SOP DATABASE BACKUP RECOVERY",
     revision: "Rev0",
     submittedDate: "08/09/2026",
-    currentApprover: "Reni Wahdini",
+    currentApprover: "Deni Andrean",
     requestor: "Rafi Pratama",
     department: "IT",
     relatedProject: "Internal Portal Upgrade",
     description:
       "Scheduled backup verification and point-in-time recovery procedure.",
-    status: "Pending Approval",
+    status: "In Approval",
+  },
+  {
+    id: "app-sop-dev-2",
+    documentType: "sop",
+    stage: "pending-it-devops",
+    documentNumber: "PTSME-OPS-APPS-SOP-009",
+    documentName: "SOP SERVER PATCH DEPLOYMENT",
+    revision: "Rev1",
+    submittedDate: "06/09/2026",
+    currentApprover: "Reni Wahdini",
+    requestor: "Siti Aminah",
+    department: "OPERATIONS",
+    relatedProject: "Overhead (YARD)",
+    description:
+      "Standard operating procedure for monthly production patch deployment.",
+    status: "In Approval",
+  },
+  {
+    id: "app-brd-dev-1",
+    documentType: "brd",
+    stage: "pending-it-devops",
+    documentNumber: "PTSME-IT-APPS-BRD-014",
+    documentName: "BRD CONTAINER PIPELINE TELEMETRY",
+    revision: "Rev0",
+    submittedDate: "09/09/2026",
+    currentApprover: "Deni Andrean",
+    requestor: "Neli Fauziyah",
+    department: "IT",
+    relatedProject: "Approval Document System",
+    description:
+      "Business requirements for centralized container build and deployment logs.",
+    status: "In Approval",
+  },
+  {
+    id: "app-srs-dev-1",
+    documentType: "srs",
+    stage: "pending-it-devops",
+    documentNumber: "PTSME-IT-APPS-SRS-016",
+    documentName: "SRS ZERO DOWNTIME DEPLOYMENT",
+    revision: "Rev1",
+    submittedDate: "07/09/2026",
+    currentApprover: "Deni Andrean",
+    requestor: "Rafi Pratama",
+    department: "IT",
+    relatedProject: "Internal Portal Upgrade",
+    description:
+      "Technical specification for blue-green deployment health check orchestration.",
+    status: "In Approval",
   },
   {
     id: "app-brd-am-1",
@@ -299,7 +385,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
     relatedProject: "Approval Document System",
     description:
       "Requirements for management audit visibility across active approval queues.",
-    status: "Pending Approval",
+    status: "In Approval",
   },
   {
     id: "app-srs-mgr-1",
@@ -315,6 +401,6 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
     relatedProject: "Internal Portal Upgrade",
     description:
       "Authentication integration specification for enterprise SSO sign-in.",
-    status: "Pending Approval",
+    status: "In Approval",
   },
 ];

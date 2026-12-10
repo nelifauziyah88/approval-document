@@ -160,6 +160,7 @@ function PendingApprovalContent({
       </div>
 
       <PendingApprovalFilters
+        stage={stage}
         values={draftFilters}
         onChange={setDraftFilters}
         onFilter={handleFilter}
