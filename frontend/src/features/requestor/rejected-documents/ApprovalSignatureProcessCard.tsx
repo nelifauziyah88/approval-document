@@ -34,29 +34,29 @@ export function ApprovalSignatureProcessCard({
       icon={PROCESS_ICON}
       className="mt-5"
     >
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[740px] border-collapse border border-[#DEE2E6] text-left">
+      <div className="overflow-x-auto rounded-lg border border-[#DEE2E6]">
+        <table className="w-full min-w-[740px] border-collapse text-left [&_tr>*:first-child]:border-l-0 [&_tr>*:last-child]:border-r-0 [&_thead>tr:first-child>*]:border-t-0 [&_tbody>tr:last-child>*]:border-b-0">
           <thead>
-            <tr className="bg-[#EAF0FA] text-[12.5px] font-medium text-[#505358]">
-              <th className="w-16 border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+            <tr className="bg-[#F0EFEF] text-[12.5px] font-semibold text-slate-900">
+              <th className="w-16 border border-[#DEE2E6] px-3 py-2.5 text-center font-semibold">
                 No.
               </th>
-              <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+              <th className="border border-[#DEE2E6] px-3 py-2.5 font-semibold">
                 Approver
               </th>
-              <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+              <th className="border border-[#DEE2E6] px-3 py-2.5 font-semibold">
                 Date &amp; Time
               </th>
-              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-semibold">
                 Signature
               </th>
-              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-semibold">
                 Status
               </th>
-              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-medium">
+              <th className="border border-[#DEE2E6] px-3 py-2.5 text-center font-semibold">
                 Action
               </th>
-              <th className="border border-[#DEE2E6] px-3 py-2.5 font-medium">
+              <th className="border border-[#DEE2E6] px-3 py-2.5 font-semibold">
                 Remarks
               </th>
             </tr>

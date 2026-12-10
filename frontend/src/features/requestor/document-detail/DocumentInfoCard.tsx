@@ -51,6 +51,25 @@ export function DocumentInfoCard({
     },
   ];
 
+  const renderRow = (row: { label: string; value: string }) => (
+    <div
+      key={row.label}
+      className={
+        columns === 3
+          ? "grid grid-cols-[120px_1fr] items-start gap-2"
+          : "grid grid-cols-[125px_1fr] items-start gap-2 sm:grid-cols-[135px_1fr]"
+      }
+    >
+      <dt className="font-semibold text-slate-800">{row.label}</dt>
+      <dd className="flex items-start gap-2 text-[#505358]">
+        <span aria-hidden="true" className="text-[#505358]/60">
+          |
+        </span>
+        <span className="min-w-0 break-words">{row.value}</span>
+      </dd>
+    </div>
+  );
+
   return (
     <Card
       title="Document Detail"
@@ -73,28 +92,19 @@ export function DocumentInfoCard({
       }
       className="p-4 sm:p-5"
     >
-      <dl
-        className={
-          columns === 3
-            ? "grid grid-cols-1 gap-x-8 gap-y-2.5 text-[13px] md:grid-flow-col md:grid-cols-3 md:grid-rows-3"
-            : "space-y-3 text-[13px]"
-        }
-      >
-        {rows.map((row) => (
-          <div
-            key={row.label}
-            className="grid grid-cols-[125px_1fr] items-start gap-2 sm:grid-cols-[135px_1fr]"
-          >
-            <dt className="font-semibold text-slate-800">{row.label}</dt>
-            <dd className="flex items-start gap-2 text-[#505358]">
-              <span aria-hidden="true" className="text-[#505358]/60">
-                |
-              </span>
-              <span className="min-w-0 break-words">{row.value}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {columns === 3 ? (
+        <div className="grid grid-cols-1 gap-x-8 gap-y-2 text-[13px] md:grid-cols-3">
+          {[rows.slice(0, 3), rows.slice(3, 6), rows.slice(6, 9)].map(
+            (group, groupIndex) => (
+              <dl key={groupIndex} className="space-y-1.5">
+                {group.map(renderRow)}
+              </dl>
+            )
+          )}
+        </div>
+      ) : (
+        <dl className="space-y-3 text-[13px]">{rows.map(renderRow)}</dl>
+      )}
     </Card>
   );
 }
