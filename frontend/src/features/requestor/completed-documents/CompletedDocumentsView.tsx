@@ -121,7 +121,7 @@ function CompletedDocumentsContent({
           <h1 className="text-[22px] font-bold tracking-tight text-slate-900">
             Completed Document
           </h1>
-          <span className="inline-flex items-center rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-[#505358]">
+          <span className="inline-flex items-center rounded-full bg-[#003EFF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#003EFF] ring-1 ring-[#003EFF]/25 ring-inset">
             {DOCUMENT_TYPE_CONFIGS[documentType].label}
           </span>
         </div>
