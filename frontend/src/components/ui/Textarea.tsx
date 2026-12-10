@@ -35,7 +35,13 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         {label ? (
           <label
             htmlFor={textareaId}
-            className={`mb-1.5 block text-sm font-medium leading-tight text-[#505358] ${labelClassName}`.trim()}
+            className={`mb-1.5 block text-sm leading-tight text-[#505358] ${
+              /\bfont-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b/.test(
+                labelClassName
+              )
+                ? ""
+                : "font-medium"
+            } ${labelClassName}`.trim()}
           >
             {label}
           </label>

@@ -69,6 +69,7 @@ export function DocumentInformation({
               event.target.value as UploadDocumentFormValues["documentType"]
             )
           }
+          labelClassName="font-semibold text-[#505358]"
           error={errors.documentType}
         />
 
@@ -78,7 +79,7 @@ export function DocumentInformation({
           required
           readOnly
           value={values.documentNumber}
-          labelClassName="text-[#505358]"
+          labelClassName="font-semibold text-[#505358]"
           error={errors.documentNumber}
         />
 
@@ -91,7 +92,7 @@ export function DocumentInformation({
           onChange={(event) =>
             onFieldChange("documentName", event.target.value)
           }
-          labelClassName="text-[#505358]"
+          labelClassName="font-semibold text-[#505358]"
           error={errors.documentName}
         />
 
@@ -102,7 +103,7 @@ export function DocumentInformation({
           required
           value={values.date}
           onChange={(event) => onFieldChange("date", event.target.value)}
-          labelClassName="text-[#505358]"
+          labelClassName="font-semibold text-[#505358]"
           error={errors.date}
         />
 
@@ -113,7 +114,7 @@ export function DocumentInformation({
           placeholder="Rev0"
           value={values.revision}
           onChange={(event) => onFieldChange("revision", event.target.value)}
-          labelClassName="text-[#505358]"
+          labelClassName="font-semibold text-[#505358]"
           error={errors.revision}
         />
 
@@ -125,6 +126,7 @@ export function DocumentInformation({
           options={DEPARTMENT_OPTIONS}
           value={values.department}
           onChange={(event) => onFieldChange("department", event.target.value)}
+          labelClassName="font-semibold text-[#505358]"
           error={errors.department}
         />
 
@@ -138,6 +140,7 @@ export function DocumentInformation({
           onChange={(event) =>
             onFieldChange("relatedProject", event.target.value)
           }
+          labelClassName="font-semibold text-[#505358]"
           error={errors.relatedProject}
         />
 
@@ -152,6 +155,7 @@ export function DocumentInformation({
             onChange={(event) =>
               onFieldChange("description", event.target.value)
             }
+            labelClassName="font-semibold text-[#505358]"
           />
         </div>
       </div>

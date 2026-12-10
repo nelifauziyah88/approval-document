@@ -36,7 +36,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label ? (
           <label
             htmlFor={inputId}
-            className={`mb-1.5 block text-sm font-medium leading-tight text-[#1E44B8] ${labelClassName}`.trim()}
+            className={`mb-1.5 block text-sm leading-tight text-[#1E44B8] ${
+              /\bfont-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b/.test(
+                labelClassName
+              )
+                ? ""
+                : "font-medium"
+            } ${labelClassName}`.trim()}
           >
             {label}
             {required ? <span className="ml-0.5 text-red-500">*</span> : null}

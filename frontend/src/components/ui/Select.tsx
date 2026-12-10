@@ -42,7 +42,13 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         {label ? (
           <label
             htmlFor={selectId}
-            className={`mb-1.5 block text-sm font-medium leading-tight text-[#505358] ${labelClassName}`.trim()}
+            className={`mb-1.5 block text-sm leading-tight text-[#505358] ${
+              /\bfont-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b/.test(
+                labelClassName
+              )
+                ? ""
+                : "font-medium"
+            } ${labelClassName}`.trim()}
           >
             {label}
             {required ? <span className="ml-0.5 text-red-500">*</span> : null}
