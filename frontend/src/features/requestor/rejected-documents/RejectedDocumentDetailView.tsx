@@ -32,6 +32,7 @@ function RejectedDocumentDetailContent({
   const router = useRouter();
   const searchParams = useSearchParams();
   const requestedId = searchParams.get("id");
+  const [downloadNotice, setDownloadNotice] = React.useState<string | null>(null);
 
   const rejectedItem = React.useMemo(() => {
     const categoryItems = REJECTED_DOCUMENTS_DATA.filter(
@@ -85,6 +86,17 @@ function RejectedDocumentDetailContent({
     );
   };
 
+  const handleDownloadOtherDocument = () => {
+    const fileSlug = rejectedItem.documentName
+      .trim()
+      .replace(/[^a-zA-Z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+    const ext = rejectedItem.hasPdf ? "pdf" : "docx";
+    setDownloadNotice(
+      `Prepared ${ext.toUpperCase()} download preview for "${fileSlug}_${rejectedItem.revision}.${ext}".`
+    );
+  };
+
   if (isOtherDocument) {
     return (
       <div>
@@ -106,18 +118,40 @@ function RejectedDocumentDetailContent({
         </div>
 
         <div className="mb-5">
-          <DocumentInfoCard submission={submission} />
+          <DocumentInfoCard submission={submission} columns={3} />
         </div>
+
+        {downloadNotice ? (
+          <div
+            role="status"
+            className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[12.5px] text-[#003EFF]"
+          >
+            <span>{downloadNotice}</span>
+            <button
+              type="button"
+              onClick={() => setDownloadNotice(null)}
+              aria-label="Dismiss notice"
+              className="cursor-pointer text-xs font-medium underline underline-offset-2"
+            >
+              Dismiss
+            </button>
+          </div>
+        ) : null}
 
         <OtherDocumentPreviewCard
           submission={submission}
           approvers={otherApprovers}
+          rejectionComment={{
+            author: rejectedItem.rejectedBy,
+            date: rejectedItem.rejectedDate,
+            reason: rejectedItem.rejectionReason,
+          }}
+          onDownloadDocument={handleDownloadOtherDocument}
         />
 
         <RejectionInformationCard
           item={rejectedItem}
           sequentialStages={sequentialStages}
-          otherApprovers={otherApprovers}
         />
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">

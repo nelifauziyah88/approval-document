@@ -8,6 +8,7 @@ export interface RequestorNavbarProps {
   userName: string;
   onToggleSidebar?: () => void;
   isSidebarOpen?: boolean;
+  homeHref?: string;
   changePasswordHref?: string;
   digitalSignatureHref?: string;
 }
@@ -16,6 +17,7 @@ export function RequestorNavbar({
   userName,
   onToggleSidebar,
   isSidebarOpen = true,
+  homeHref = "/requestor",
   changePasswordHref = "/requestor/change-password",
   digitalSignatureHref = "/requestor/digital-signature",
 }: RequestorNavbarProps) {
@@ -73,7 +75,7 @@ export function RequestorNavbar({
           ) : null}
 
           <Link
-            href="/requestor"
+            href={homeHref}
             className="flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
           >
             <Image

@@ -6,7 +6,6 @@ import type { RejectedDocumentItem } from "./rejectedDocumentsData";
 export interface RejectionInformationCardProps {
   item: RejectedDocumentItem;
   sequentialStages: SequentialApprovalStage[];
-  otherApprovers: SequentialApprovalStage[];
 }
 
 const REJECTION_ICON = (
@@ -29,10 +28,8 @@ const REJECTION_ICON = (
 export function RejectionInformationCard({
   item,
   sequentialStages,
-  otherApprovers,
 }: RejectionInformationCardProps) {
   const isOtherDocument = item.documentType === "other-documents";
-  const directApprover = otherApprovers[0];
 
   return (
     <Card
@@ -86,61 +83,7 @@ export function RejectionInformationCard({
           </div>
         </div>
 
-        {isOtherDocument ? (
-          directApprover ? (
-            <div className="rounded-md border border-slate-200 bg-white p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                <div>
-                  <h3 className="text-[13px] font-semibold text-slate-900">
-                    Direct Approver Review
-                  </h3>
-                  <p className="text-[11.5px] text-[#505358]">
-                    Other Documents are reviewed directly without sequential approval stages.
-                  </p>
-                </div>
-                <ApprovalStatusPill status={directApprover.status} />
-              </div>
-
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                  <p className="text-[11.5px] font-medium text-[#505358]">
-                    Authority
-                  </p>
-                  <p className="mt-0.5 text-[13px] font-medium text-[#505358]">
-                    {directApprover.authority}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11.5px] font-medium text-[#505358]">
-                    Approver Name
-                  </p>
-                  <p className="mt-0.5 text-[13px] font-medium text-[#505358]">
-                    {directApprover.approverName}
-                  </p>
-                  <p className="text-[11.5px] text-[#505358]">
-                    {directApprover.roleTitle}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11.5px] font-medium text-[#505358]">
-                    Decision Date
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-[#505358]">
-                    {directApprover.date}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[11.5px] font-medium text-[#505358]">
-                    Signature
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-[#505358]/70">
-                    {directApprover.signatureText ?? "Not signed (Rejected)"}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ) : null
-        ) : (
+        {!isOtherDocument ? (
           <div>
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-[13px] font-semibold text-slate-900">
@@ -219,7 +162,7 @@ export function RejectionInformationCard({
               </table>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </Card>
   );
