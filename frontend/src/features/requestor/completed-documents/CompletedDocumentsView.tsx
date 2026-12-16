@@ -99,6 +99,24 @@ function CompletedDocumentsContent({
     setActionNotice(null);
   };
 
+  const handleResetFilters = () => {
+    setDraftFilters(DEFAULT_FILTERS);
+    setAppliedFilters(DEFAULT_FILTERS);
+    setTableSearch("");
+    setCurrentPage(1);
+    setActionNotice(null);
+  };
+
+  const canResetFilters = Boolean(
+    draftFilters.department ||
+      draftFilters.relatedProject ||
+      draftFilters.status ||
+      appliedFilters.department ||
+      appliedFilters.relatedProject ||
+      appliedFilters.status ||
+      tableSearch.trim()
+  );
+
   const handlePageSizeChange = (nextSize: number) => {
     setPageSize(nextSize);
     setCurrentPage(1);
@@ -133,8 +151,10 @@ function CompletedDocumentsContent({
 
       <CompletedDocumentsFilters
         values={draftFilters}
+        canReset={canResetFilters}
         onChange={setDraftFilters}
         onFilter={handleFilter}
+        onReset={handleResetFilters}
       />
 
       {actionNotice ? (
