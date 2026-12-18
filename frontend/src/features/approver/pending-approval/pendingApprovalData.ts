@@ -3,10 +3,10 @@ import type { SelectOption } from "@/components/ui/Select";
 export type ApproverCategoryKey = "sop" | "guideline" | "brd" | "srs";
 
 export type ApproverStageKey =
-  | "pending-it-team-lead"
-  | "pending-it-devops"
-  | "pending-it-assistant-manager"
-  | "pending-it-manager";
+  | "team-lead"
+  | "devops"
+  | "assistant-manager"
+  | "manager";
 
 export type ApproverPendingStatus =
   | "Pending Approval"
@@ -48,29 +48,29 @@ export const APPROVER_STAGE_CONFIGS: Record<
   ApproverStageKey,
   ApproverStageConfig
 > = {
-  "pending-it-team-lead": {
-    key: "pending-it-team-lead",
+  "team-lead": {
+    key: "team-lead",
     label: "Pending IT Team Lead",
     roleTitle: "IT Team Lead",
     description:
       "Review documents that are currently waiting for your approval. Click action to approve or review the document.",
   },
-  "pending-it-devops": {
-    key: "pending-it-devops",
+  "devops": {
+    key: "devops",
     label: "Pending IT DevOps",
     roleTitle: "IT DevOps",
     description:
       "Review documents assigned to IT DevOps stage before forwarding to the next approver.",
   },
-  "pending-it-assistant-manager": {
-    key: "pending-it-assistant-manager",
+  "assistant-manager": {
+    key: "assistant-manager",
     label: "Pending IT Assistant Manager",
     roleTitle: "IT Assistant Manager",
     description:
       "Review documents awaiting IT Assistant Manager verification and approval.",
   },
-  "pending-it-manager": {
-    key: "pending-it-manager",
+  "manager": {
+    key: "manager",
     label: "Pending IT Manager",
     roleTitle: "IT Manager",
     description:
@@ -86,10 +86,10 @@ export const APPROVER_CATEGORY_KEYS: ApproverCategoryKey[] = [
 ];
 
 export const APPROVER_STAGE_KEYS: ApproverStageKey[] = [
-  "pending-it-team-lead",
-  "pending-it-devops",
-  "pending-it-assistant-manager",
-  "pending-it-manager",
+  "team-lead",
+  "devops",
+  "assistant-manager",
+  "manager",
 ];
 
 export function isApproverCategoryKey(
@@ -113,7 +113,7 @@ export const APPROVER_PENDING_STATUS_OPTIONS: SelectOption[] = [
 export function getStatusOptionsForStage(
   stage: ApproverStageKey
 ): SelectOption[] {
-  if (stage === "pending-it-team-lead") {
+  if (stage === "team-lead") {
     return [
       { label: "Pending Approval", value: "Pending Approval" },
       { label: "Approved", value: "Approved" },
@@ -134,7 +134,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-tl-1",
     documentType: "guideline",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-002",
     documentName: "GUIDELINE REQUEST OVERTIME",
     revision: "Rev0",
@@ -150,7 +150,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-tl-2",
     documentType: "guideline",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-009",
     documentName: "GUIDELINE ACCESS PROVISIONING",
     revision: "Rev1",
@@ -166,7 +166,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-tl-3",
     documentType: "guideline",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-OPS-APPS-GUIDELINE-004",
     documentName: "GUIDELINE DEPLOYMENT HANDOVER",
     revision: "Rev0",
@@ -182,7 +182,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-sop-tl-1",
     documentType: "sop",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-IT-APPS-SOP-014",
     documentName: "SOP INCIDENT ESCALATION",
     revision: "Rev2",
@@ -198,7 +198,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-sop-tl-2",
     documentType: "sop",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-HR-APPS-SOP-007",
     documentName: "SOP ONBOARDING SYSTEM ACCESS",
     revision: "Rev1",
@@ -214,7 +214,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-brd-tl-1",
     documentType: "brd",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-IT-APPS-BRD-011",
     documentName: "BRD VENDOR PORTAL INTEGRATION",
     revision: "Rev1",
@@ -230,7 +230,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-brd-tl-2",
     documentType: "brd",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-FIN-APPS-BRD-008",
     documentName: "BRD AUTOMATED INVOICE MATCHING",
     revision: "Rev0",
@@ -246,7 +246,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-srs-tl-1",
     documentType: "srs",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-IT-APPS-SRS-013",
     documentName: "SRS APPLICATION PCMS",
     revision: "Rev1",
@@ -262,7 +262,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-srs-tl-2",
     documentType: "srs",
-    stage: "pending-it-team-lead",
+    stage: "team-lead",
     documentNumber: "PTSME-ENG-APPS-SRS-009",
     documentName: "SRS DOCUMENT WATERMARK ENGINE",
     revision: "Rev0",
@@ -278,7 +278,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-dev-1",
     documentType: "guideline",
-    stage: "pending-it-devops",
+    stage: "devops",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-002",
     documentName: "GUIDELINE REQUEST OVERTIME",
     revision: "Rev0",
@@ -294,7 +294,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-dev-2",
     documentType: "guideline",
-    stage: "pending-it-devops",
+    stage: "devops",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-010",
     documentName: "GUIDELINE CI/CD RELEASE CHECKLIST",
     revision: "Rev1",
@@ -310,7 +310,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-sop-dev-1",
     documentType: "sop",
-    stage: "pending-it-devops",
+    stage: "devops",
     documentNumber: "PTSME-IT-APPS-SOP-015",
     documentName: "SOP DATABASE BACKUP RECOVERY",
     revision: "Rev0",
@@ -326,7 +326,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-sop-dev-2",
     documentType: "sop",
-    stage: "pending-it-devops",
+    stage: "devops",
     documentNumber: "PTSME-OPS-APPS-SOP-009",
     documentName: "SOP SERVER PATCH DEPLOYMENT",
     revision: "Rev1",
@@ -342,7 +342,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-brd-dev-1",
     documentType: "brd",
-    stage: "pending-it-devops",
+    stage: "devops",
     documentNumber: "PTSME-IT-APPS-BRD-014",
     documentName: "BRD CONTAINER PIPELINE TELEMETRY",
     revision: "Rev0",
@@ -358,7 +358,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-srs-dev-1",
     documentType: "srs",
-    stage: "pending-it-devops",
+    stage: "devops",
     documentNumber: "PTSME-IT-APPS-SRS-016",
     documentName: "SRS ZERO DOWNTIME DEPLOYMENT",
     revision: "Rev1",
@@ -374,7 +374,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-am-1",
     documentType: "guideline",
-    stage: "pending-it-assistant-manager",
+    stage: "assistant-manager",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-002",
     documentName: "GUIDELINE REQUEST OVERTIME",
     revision: "Rev0",
@@ -390,7 +390,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-am-2",
     documentType: "guideline",
-    stage: "pending-it-assistant-manager",
+    stage: "assistant-manager",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-011",
     documentName: "GUIDELINE CHANGE MANAGEMENT",
     revision: "Rev1",
@@ -406,7 +406,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-sop-am-1",
     documentType: "sop",
-    stage: "pending-it-assistant-manager",
+    stage: "assistant-manager",
     documentNumber: "PTSME-IT-APPS-SOP-016",
     documentName: "SOP PRODUCTION RELEASE SIGN-OFF",
     revision: "Rev1",
@@ -422,7 +422,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-brd-am-1",
     documentType: "brd",
-    stage: "pending-it-assistant-manager",
+    stage: "assistant-manager",
     documentNumber: "PTSME-IT-APPS-BRD-012",
     documentName: "BRD APPROVAL AUDIT DASHBOARD",
     revision: "Rev1",
@@ -438,7 +438,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-srs-am-1",
     documentType: "srs",
-    stage: "pending-it-assistant-manager",
+    stage: "assistant-manager",
     documentNumber: "PTSME-IT-APPS-SRS-017",
     documentName: "SRS ROLE PERMISSION MATRIX",
     revision: "Rev0",
@@ -454,7 +454,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-mgr-1",
     documentType: "guideline",
-    stage: "pending-it-manager",
+    stage: "manager",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-002",
     documentName: "GUIDELINE REQUEST OVERTIME",
     revision: "Rev0",
@@ -470,7 +470,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-gdl-mgr-2",
     documentType: "guideline",
-    stage: "pending-it-manager",
+    stage: "manager",
     documentNumber: "PTSME-IT-APPS-GUIDELINE-012",
     documentName: "GUIDELINE ENTERPRISE DATA RETENTION",
     revision: "Rev1",
@@ -486,7 +486,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-sop-mgr-1",
     documentType: "sop",
-    stage: "pending-it-manager",
+    stage: "manager",
     documentNumber: "PTSME-IT-APPS-SOP-018",
     documentName: "SOP ANNUAL SECURITY AUDIT",
     revision: "Rev2",
@@ -502,7 +502,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-brd-mgr-1",
     documentType: "brd",
-    stage: "pending-it-manager",
+    stage: "manager",
     documentNumber: "PTSME-FIN-APPS-BRD-015",
     documentName: "BRD EXECUTIVE APPROVAL SUMMARY",
     revision: "Rev1",
@@ -518,7 +518,7 @@ export const PENDING_APPROVAL_DATA: PendingApprovalItem[] = [
   {
     id: "app-srs-mgr-1",
     documentType: "srs",
-    stage: "pending-it-manager",
+    stage: "manager",
     documentNumber: "PTSME-IT-APPS-SRS-014",
     documentName: "SRS SINGLE SIGN-ON PORTAL",
     revision: "Rev2",

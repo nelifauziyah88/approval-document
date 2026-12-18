@@ -39,7 +39,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${APPROVER_STAGE_CONFIGS[stage].label} - ${DOCUMENT_TYPE_CONFIGS[documentType].label} | Approval Document`,
+    title: `${APPROVER_STAGE_CONFIGS[stage].label} - ${DOCUMENT_TYPE_CONFIGS[documentType].label}`,
     description: APPROVER_STAGE_CONFIGS[stage].description,
   };
 }

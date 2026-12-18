@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { MySubmissionPagination } from "@/features/requestor/my-submission/MySubmissionPagination";
 import { DOCUMENT_TYPE_CONFIGS } from "@/features/requestor/upload-document/constants";
@@ -31,6 +32,7 @@ function PendingApprovalContent({
   documentType,
   stage,
 }: PendingApprovalViewProps) {
+  const router = useRouter();
   const stageConfig = APPROVER_STAGE_CONFIGS[stage];
 
   const [itemsState, setItemsState] = React.useState<PendingApprovalItem[]>(
@@ -271,7 +273,11 @@ function PendingApprovalContent({
 
         <PendingApprovalTable
           items={paginatedItems}
-          onApprove={(item) => setApproveTarget(item)}
+          onApprove={(item) =>
+            router.push(
+              `/approver/${item.documentType}/review?id=${encodeURIComponent(item.id)}&stage=${encodeURIComponent(item.stage)}`
+            )
+          }
           onReview={(item) => setReviewTarget(item)}
         />
 

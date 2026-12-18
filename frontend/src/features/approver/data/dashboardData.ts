@@ -167,10 +167,10 @@ export const DOCUMENTS_AWAITING_REVIEW: ApproverReviewItem[] = [
 ];
 
 const APPROVER_PENDING_ROLE_ITEMS = [
-  { id: "pending-it-team-lead", label: "Pending IT Team Lead" },
-  { id: "pending-it-devops", label: "Pending IT DevOps" },
-  { id: "pending-it-assistant-manager", label: "Pending IT Assistant Manager" },
-  { id: "pending-it-manager", label: "Pending IT Manager" },
+  { id: "team-lead", label: "Pending IT Team Lead" },
+  { id: "devops", label: "Pending IT DevOps" },
+  { id: "assistant-manager", label: "Pending IT Assistant Manager" },
+  { id: "manager", label: "Pending IT Manager" },
 ];
 
 const OTHER_APPROVER_ITEMS = [
