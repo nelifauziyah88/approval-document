@@ -5,8 +5,8 @@ import { RequestorNavbar } from "@/features/requestor/components/RequestorNavbar
 
 export interface HeaderProps {
   userName: string;
-  onToggleSidebar: () => void;
-  isSidebarOpen: boolean;
+  onToggleSidebar?: () => void;
+  isSidebarOpen?: boolean;
 }
 
 export function Header({

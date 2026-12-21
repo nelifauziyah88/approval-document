@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
 import { Button } from "@/components/ui/Button";
-import { REQUESTOR_USER_NAME } from "../data/dashboardData";
+import { APPROVER_USER_NAME } from "../data/dashboardData";
 
 export type SignatureMode = "draw" | "upload";
 
@@ -29,7 +29,7 @@ const ALLOWED_MIME_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
 export function DigitalSignatureForm({
   onSave,
-  dashboardHref = "/requestor",
+  dashboardHref = "/approver",
 }: DigitalSignatureFormProps) {
   const [mode, setMode] = React.useState<SignatureMode>("draw");
   const [penColor, setPenColor] = React.useState<string>(PEN_COLORS[0].value);
@@ -555,10 +555,10 @@ export function DigitalSignatureForm({
 
           <div className="mt-4 border-t border-slate-200/80 pt-3">
             <p className="text-[13px] font-semibold text-slate-800">
-              {REQUESTOR_USER_NAME}
+              {APPROVER_USER_NAME}
             </p>
-            <p className="text-[11.5px] text-slate-500">
-              Requestor • Approval Document Portal
+            <p className="text-[11.5px] text-[#505358]">
+              Approver • Approval Document Portal
             </p>
           </div>
         </div>

@@ -19,7 +19,7 @@ export function RequestorNavbar({
   isSidebarOpen = true,
   homeHref = "/requestor",
   changePasswordHref = "/requestor/change-password",
-  digitalSignatureHref = "/requestor/digital-signature",
+  digitalSignatureHref,
 }: RequestorNavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const menuRef = React.useRef<HTMLDivElement>(null);
@@ -143,27 +143,29 @@ export function RequestorNavbar({
                   </svg>
                   <span>Change Password</span>
                 </Link>
-                <Link
-                  href={digitalSignatureHref}
-                  role="menuitem"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#505358] transition-colors hover:bg-slate-100"
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0 text-[#505358]"
+                {digitalSignatureHref ? (
+                  <Link
+                    href={digitalSignatureHref}
+                    role="menuitem"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-[#505358] transition-colors hover:bg-slate-100"
                   >
-                    <path d="M12 20h9" />
-                    <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
-                  </svg>
-                  <span>Digital Signature</span>
-                </Link>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.8}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4 shrink-0 text-[#505358]"
+                    >
+                      <path d="M12 20h9" />
+                      <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+                    </svg>
+                    <span>Digital Signature</span>
+                  </Link>
+                ) : null}
                 <div className="my-1 border-t border-slate-100" />
                 <Link
                   href="/login"

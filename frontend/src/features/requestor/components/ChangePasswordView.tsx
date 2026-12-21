@@ -7,7 +7,7 @@ import { RequestorShell } from "./RequestorShell";
 
 export function ChangePasswordView() {
   return (
-    <RequestorShell activeRoute="change-password">
+    <RequestorShell activeRoute="change-password" hideSidebar>
       <div className="mx-auto max-w-[540px]">
         <div className="mb-5">
           <div className="flex flex-wrap items-center gap-2">
@@ -22,7 +22,7 @@ export function ChangePasswordView() {
             Change Password
           </h1>
           <p className="mt-1 text-[13px] text-[#505358]">
-            Update your portal password in three quick steps.
+            Enter your current password and choose a new password below.
           </p>
         </div>
 
