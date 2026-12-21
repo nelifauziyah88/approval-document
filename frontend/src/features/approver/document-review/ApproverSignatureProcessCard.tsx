@@ -213,6 +213,7 @@ export function ApproverSignatureProcessCard({
 
             <tbody className="text-[12px] text-[#505358]">
               {stages.map((stage, index) => {
+                const isFinalManagerStage = stage.order === stages.length;
                 const isActiveTurn =
                   !isFinalized &&
                   activeTurnOrder === stage.order &&
@@ -222,7 +223,9 @@ export function ApproverSignatureProcessCard({
 
                 const circleClass =
                   stage.status === "Approved"
-                    ? "bg-emerald-100 text-emerald-700 ring-1 ring-emerald-300"
+                    ? isFinalManagerStage
+                      ? "bg-[#003EFF]/10 text-[#003EFF] ring-1 ring-[#003EFF]/35"
+                      : "bg-emerald-100 text-emerald-700 ring-1 ring-emerald-300"
                     : stage.status === "Rejected"
                       ? "bg-[#FEF2F2] text-[#B91C1C] ring-1 ring-red-300"
                       : isActiveTurn
@@ -280,8 +283,14 @@ export function ApproverSignatureProcessCard({
                           </svg>
                         </button>
                       ) : stage.status === "Approved" ? (
-                        <span className="inline-flex items-center rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                          Accept
+                        <span
+                          className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-semibold ${
+                            isFinalManagerStage
+                              ? "border-[#003EFF]/25 bg-[#003EFF]/10 text-[#003EFF]"
+                              : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          }`}
+                        >
+                          {isFinalManagerStage ? "Approved" : "Accept"}
                         </span>
                       ) : stage.status === "Rejected" ? (
                         <span className="inline-flex items-center rounded border border-red-200 bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-semibold text-[#B91C1C]">
@@ -313,6 +322,10 @@ export function ApproverSignatureProcessCard({
                     <td className="border border-[#DEE2E6] px-2.5 py-3 text-center align-middle">
                       {stage.status === "Pending" && !isActiveTurn ? (
                         <span className="text-[#505358]/60">-</span>
+                      ) : stage.status === "Approved" && isFinalManagerStage ? (
+                        <span className="inline-flex items-center justify-center rounded-full border border-[#003EFF]/25 bg-[#003EFF]/10 px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-[#003EFF]">
+                          Final Approved
+                        </span>
                       ) : (
                         <ApprovalStatusPill status={stage.status} />
                       )}
@@ -345,9 +358,13 @@ export function ApproverSignatureProcessCard({
                 setOpenMenu(null);
                 onRequestAccept(target);
               }}
-              className="flex w-full cursor-pointer items-center justify-center rounded-md bg-emerald-500 px-2.5 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-emerald-600"
+              className={`flex w-full cursor-pointer items-center justify-center rounded-md px-2.5 py-1.5 text-[12px] font-semibold text-white transition-colors ${
+                openMenu.stage.order === stages.length
+                  ? "bg-[#003EFF] hover:bg-[#0033D6]"
+                  : "bg-emerald-500 hover:bg-emerald-600"
+              }`}
             >
-              Accept
+              {openMenu.stage.order === stages.length ? "Approved" : "Accept"}
             </button>
 
             <button

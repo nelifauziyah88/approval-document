@@ -244,10 +244,14 @@ export function ApproverReviewModals({
               id="approver-accept-modal-title"
               className="text-[16px] font-bold text-slate-900"
             >
-              Confirm Accept Approval
+              {isFinalStage && record.documentType !== "other-documents"
+                ? "Confirm Final Approval"
+                : "Confirm Accept Approval"}
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-[#505358]">
-              Accept{" "}
+              {isFinalStage && record.documentType !== "other-documents"
+                ? "Approve"
+                : "Accept"}{" "}
               <span className="font-semibold text-slate-900">
                 {record.documentName}
               </span>{" "}
@@ -257,7 +261,7 @@ export function ApproverReviewModals({
               </span>
               ?{" "}
               {isFinalStage
-                ? "This is the final stage and will mark the document as Completed."
+                ? "This is the final stage and will mark the document as Final Approved (Completed)."
                 : "The document will proceed to the next approver in the sequence."}
             </p>
             <div className="mt-5 flex justify-end gap-2.5">
@@ -272,9 +276,15 @@ export function ApproverReviewModals({
               <Button
                 type="button"
                 onClick={() => onConfirmAccept(acceptStage)}
-                className="h-9 bg-emerald-600 px-4 text-[13px] hover:bg-emerald-700"
+                className={`h-9 px-4 text-[13px] ${
+                  isFinalStage && record.documentType !== "other-documents"
+                    ? "bg-[#003EFF] hover:bg-[#0033D6]"
+                    : "bg-emerald-600 hover:bg-emerald-700"
+                }`}
               >
-                Confirm Accept
+                {isFinalStage && record.documentType !== "other-documents"
+                  ? "Confirm Approved"
+                  : "Confirm Accept"}
               </Button>
             </div>
           </div>
