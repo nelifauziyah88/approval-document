@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ApproverDocumentReviewView } from "@/features/approver/document-review/ApproverDocumentReviewView";
+import { OtherDocumentApprovalDetailView } from "@/features/approver/other-documents/OtherDocumentApprovalDetailView";
 import {
   DOCUMENT_TYPE_CONFIGS,
   type DocumentTypeKey,
@@ -29,6 +30,14 @@ export async function generateMetadata({
     };
   }
 
+  if (documentType === "other-documents") {
+    return {
+      title: "Document Detail - Other Documents",
+      description:
+        "View document details, place digital signature, and submit or reject other documents.",
+    };
+  }
+
   return {
     title: `Document Review - ${DOCUMENT_TYPE_CONFIGS[documentType].label}`,
     description: `Review and approve ${DOCUMENT_TYPE_CONFIGS[documentType].label} document details.`,
@@ -44,6 +53,10 @@ async function ApproverDocumentReviewRouteContent({
 
   if (!isDocumentTypeKey(documentType)) {
     notFound();
+  }
+
+  if (documentType === "other-documents") {
+    return <OtherDocumentApprovalDetailView />;
   }
 
   return <ApproverDocumentReviewView documentType={documentType} />;

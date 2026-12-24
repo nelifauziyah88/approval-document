@@ -6,6 +6,15 @@ export type OtherPendingStatus =
   | "Approved"
   | "Rejected";
 
+export interface OtherDocumentSignerSlot {
+  id: string;
+  roleTitle: string;
+  signerName: string;
+  signed: boolean;
+  signedDate?: string;
+  isCurrentApprover?: boolean;
+}
+
 export interface OtherPendingDocumentItem {
   id: string;
   documentTypeLabel: string;
@@ -23,6 +32,8 @@ export interface OtherPendingDocumentItem {
   relatedProject: string;
   description: string;
   status: OtherPendingStatus;
+  totalPages: number;
+  signers: OtherDocumentSignerSlot[];
 }
 
 export interface OtherPendingFilterValues {
@@ -47,9 +58,9 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     revision: "Rev0",
     submittedDate: "05/09/2026",
     signedCount: 0,
-    totalApprovers: 1,
-    approverName: "Mahmud Amma Rizki",
-    approverRole: "Section Manager",
+    totalApprovers: 4,
+    approverName: "Deni Andrean",
+    approverRole: "Head of PMO",
     rejectReason: "-",
     requestor: "Neli Fauziyah",
     department: "OPERATIONS",
@@ -57,6 +68,34 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     description:
       "Material request form for yard fabrication block C consumables and assembly components.",
     status: "Pending Approval",
+    totalPages: 5,
+    signers: [
+      {
+        id: "oth-1-s1",
+        roleTitle: "Head of PMO",
+        signerName: "Deni Andrean",
+        signed: false,
+        isCurrentApprover: true,
+      },
+      {
+        id: "oth-1-s2",
+        roleTitle: "Contract Manager",
+        signerName: "Mahmud Amma Rizki",
+        signed: false,
+      },
+      {
+        id: "oth-1-s3",
+        roleTitle: "HR Staff",
+        signerName: "Reni Wahdini",
+        signed: false,
+      },
+      {
+        id: "oth-1-s4",
+        roleTitle: "HR Manager",
+        signerName: "Wahyu",
+        signed: false,
+      },
+    ],
   },
   {
     id: "app-oth-2",
@@ -76,6 +115,23 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     description:
       "Internal memo regarding scheduled weekend maintenance and controlled service downtime notice.",
     status: "In Approval",
+    totalPages: 5,
+    signers: [
+      {
+        id: "oth-2-s1",
+        roleTitle: "IT Team Lead",
+        signerName: "Reni Wahdini",
+        signed: true,
+        signedDate: "08/09/2026",
+      },
+      {
+        id: "oth-2-s2",
+        roleTitle: "IT DevOps",
+        signerName: "Deni Andrean",
+        signed: false,
+        isCurrentApprover: true,
+      },
+    ],
   },
   {
     id: "app-oth-3",
@@ -86,7 +142,7 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     submittedDate: "09/09/2026",
     signedCount: 0,
     totalApprovers: 1,
-    approverName: "Mahmud Amma Rizki",
+    approverName: "Deni Andrean",
     approverRole: "Section Manager",
     rejectReason: "-",
     requestor: "Siti Aminah",
@@ -95,6 +151,16 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     description:
       "Temporary facility and system access clearance form for external commissioning engineers.",
     status: "Pending Approval",
+    totalPages: 5,
+    signers: [
+      {
+        id: "oth-3-s1",
+        roleTitle: "Section Manager",
+        signerName: "Deni Andrean",
+        signed: false,
+        isCurrentApprover: true,
+      },
+    ],
   },
   {
     id: "app-oth-4",
@@ -105,7 +171,7 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     submittedDate: "10/09/2026",
     signedCount: 2,
     totalApprovers: 3,
-    approverName: "Wahyu",
+    approverName: "Deni Andrean",
     approverRole: "IT Manager",
     rejectReason: "-",
     requestor: "Neli Fauziyah",
@@ -114,6 +180,30 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     description:
       "Inter-department equipment handover record for calibrated testing hardware relocation.",
     status: "In Approval",
+    totalPages: 5,
+    signers: [
+      {
+        id: "oth-4-s1",
+        roleTitle: "Operations Lead",
+        signerName: "Reni Wahdini",
+        signed: true,
+        signedDate: "10/09/2026",
+      },
+      {
+        id: "oth-4-s2",
+        roleTitle: "Asset Control",
+        signerName: "Mahmud Amma Rizki",
+        signed: true,
+        signedDate: "10/09/2026",
+      },
+      {
+        id: "oth-4-s3",
+        roleTitle: "IT Manager",
+        signerName: "Deni Andrean",
+        signed: false,
+        isCurrentApprover: true,
+      },
+    ],
   },
   {
     id: "app-oth-5",
@@ -123,9 +213,9 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     revision: "Rev1",
     submittedDate: "11/09/2026",
     signedCount: 0,
-    totalApprovers: 1,
-    approverName: "Wahyu",
-    approverRole: "IT Manager",
+    totalApprovers: 2,
+    approverName: "Deni Andrean",
+    approverRole: "Finance Controller",
     rejectReason: "-",
     requestor: "Rafi Pratama",
     department: "FINANCE",
@@ -133,5 +223,33 @@ export const OTHER_PENDING_DOCUMENTS: OtherPendingDocumentItem[] = [
     description:
       "Supporting memo for Q4 software licensing budget reallocation across application support.",
     status: "Pending Approval",
+    totalPages: 5,
+    signers: [
+      {
+        id: "oth-5-s1",
+        roleTitle: "Finance Controller",
+        signerName: "Deni Andrean",
+        signed: false,
+        isCurrentApprover: true,
+      },
+      {
+        id: "oth-5-s2",
+        roleTitle: "IT Manager",
+        signerName: "Wahyu",
+        signed: false,
+      },
+    ],
   },
 ];
+
+export function findOtherPendingDocumentById(
+  id: string | null
+): OtherPendingDocumentItem {
+  if (id) {
+    const matched = OTHER_PENDING_DOCUMENTS.find((item) => item.id === id);
+    if (matched) {
+      return matched;
+    }
+  }
+  return OTHER_PENDING_DOCUMENTS[0];
+}
