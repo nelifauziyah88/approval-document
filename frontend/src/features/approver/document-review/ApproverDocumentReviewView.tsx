@@ -67,7 +67,7 @@ function ApproverDocumentReviewSession({
 
   const backHref = isApproverCategoryKey(initialRecord.documentType)
     ? `/approver/${initialRecord.documentType}/${initialRecord.stage}`
-    : "/approver";
+    : "/approver/other-documents/pending";
 
   const adaptedSubmission = toReviewSubmissionItem(initialRecord, overallStatus);
   const isFinalized =

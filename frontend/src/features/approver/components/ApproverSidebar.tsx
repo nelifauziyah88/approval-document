@@ -174,6 +174,10 @@ function resolveApproverActiveKey(
     return "dashboard";
   }
 
+  if (pathname === "/approver/other-documents/pending") {
+    return "other-documents:pending";
+  }
+
   const stageMatch = pathname.match(/^\/approver\/([^/]+)\/([^/]+)/);
   if (
     stageMatch?.[1] &&
@@ -365,6 +369,33 @@ export function ApproverSidebar({
                         <li key={item.id}>
                           <Link
                             href={`/approver/${category.id}/${item.id}`}
+                            onClick={() => {
+                              setPlaceholderSelection(null);
+                              onCloseMobile();
+                            }}
+                            className={itemClassName}
+                          >
+                            <span
+                              className={
+                                isSelected ? "text-white" : "text-[#505358]/70"
+                              }
+                            >
+                              <SubmenuGlyph itemId={item.id} />
+                            </span>
+                            <span className="leading-snug">{item.label}</span>
+                          </Link>
+                        </li>
+                      );
+                    }
+
+                    if (
+                      category.id === "other-documents" &&
+                      item.id === "pending"
+                    ) {
+                      return (
+                        <li key={item.id}>
+                          <Link
+                            href="/approver/other-documents/pending"
                             onClick={() => {
                               setPlaceholderSelection(null);
                               onCloseMobile();

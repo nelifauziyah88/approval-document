@@ -1,6 +1,7 @@
 import type { ApprovalStageStatus } from "@/features/requestor/document-detail/documentDetailData";
 import type { SubmissionItem } from "@/features/requestor/my-submission/mySubmissionData";
 import type { DocumentTypeKey } from "@/features/requestor/upload-document/constants";
+import { OTHER_PENDING_DOCUMENTS } from "../other-documents/otherPendingData";
 import {
   type ApproverStageKey,
   PENDING_APPROVAL_DATA,
@@ -37,40 +38,36 @@ export interface ApproverDocumentReviewRecord {
   relatedProject: string;
   description: string;
   overallStatus: ApproverReviewOverallStatus;
+  approverName?: string;
+  approverRole?: string;
   rejectionReason?: string;
 }
 
-const OTHER_DOCUMENT_REVIEW_RECORDS: ApproverDocumentReviewRecord[] = [
-  {
-    id: "app-oth-1",
+const OTHER_DOCUMENT_REVIEW_RECORDS: ApproverDocumentReviewRecord[] =
+  OTHER_PENDING_DOCUMENTS.map((item) => ({
+    id: item.id,
     documentType: "other-documents",
     stage: "team-lead",
-    documentNumber: "PTSME-OPS-APPS-OTHER-009",
-    documentName: "MATERIAL REQUEST BLOCK C",
-    revision: "Rev0",
-    uploadedDate: "04/09/2026",
-    uploadedBy: "Neli Fauziyah",
-    department: "OPERATIONS",
-    relatedProject: "Overhead (YARD)",
-    description: "Material request form for yard fabrication block C.",
-    overallStatus: "Pending Approval",
-  },
-  {
-    id: "app-oth-2",
-    documentType: "other-documents",
-    stage: "team-lead",
-    documentNumber: "PTSME-IT-APPS-OTHER-006",
-    documentName: "INTERNAL MEMO SERVER MAINTENANCE",
-    revision: "Rev1",
-    uploadedDate: "08/09/2026",
-    uploadedBy: "Rafi Pratama",
-    department: "IT",
-    relatedProject: "Internal Portal Upgrade",
-    description:
-      "Internal memo regarding scheduled weekend maintenance and service downtime notice.",
-    overallStatus: "Pending Approval",
-  },
-];
+    documentNumber: item.documentNumber,
+    documentName: item.documentName,
+    revision: item.revision,
+    uploadedDate: item.submittedDate,
+    uploadedBy: item.requestor,
+    department: item.department,
+    relatedProject: item.relatedProject,
+    description: item.description,
+    approverName: item.approverName,
+    approverRole: item.approverRole,
+    overallStatus:
+      item.status === "Approved"
+        ? "Completed"
+        : item.status === "In Approval"
+          ? "In Approval"
+          : item.status === "Rejected"
+            ? "Rejected"
+            : "Pending Approval",
+    rejectionReason: item.rejectReason !== "-" ? item.rejectReason : undefined,
+  }));
 
 const SEQUENTIAL_STAGE_BLUEPRINTS: Array<{
   order: number;
@@ -203,8 +200,8 @@ export function buildInitialStagesForRecord(
       id: `${record.id}-single`,
       order: 1,
       authority: "Authorized Approver",
-      approverName: "Mahmud Amma Rizki",
-      roleTitle: "Section Manager",
+      approverName: record.approverName ?? "Mahmud Amma Rizki",
+      roleTitle: record.approverRole ?? "Section Manager",
       dateTime: "—",
       status: "Pending",
       includeInDocument: true,
