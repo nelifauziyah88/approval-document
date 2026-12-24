@@ -2,19 +2,22 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ApproverDocumentEditorView } from "@/features/approver/document-review/ApproverDocumentEditorView";
+import { OtherDocumentReviewPageView } from "@/features/approver/other-documents/OtherDocumentReviewPageView";
+import { isApproverCategoryKey } from "@/features/approver/pending-approval/pendingApprovalData";
 import {
-  APPROVER_CATEGORY_KEYS,
-  type ApproverCategoryKey,
-  isApproverCategoryKey,
-} from "@/features/approver/pending-approval/pendingApprovalData";
-import { DOCUMENT_TYPE_CONFIGS } from "@/features/requestor/upload-document/constants";
+  DOCUMENT_TYPE_CONFIGS,
+  type DocumentTypeKey,
+  isDocumentTypeKey,
+} from "@/features/requestor/upload-document/constants";
 
 export function generateStaticParams(): Array<{
-  documentType: ApproverCategoryKey;
+  documentType: DocumentTypeKey;
 }> {
-  return APPROVER_CATEGORY_KEYS.map((documentType) => ({
-    documentType,
-  }));
+  return (Object.keys(DOCUMENT_TYPE_CONFIGS) as DocumentTypeKey[]).map(
+    (documentType) => ({
+      documentType,
+    })
+  );
 }
 
 export async function generateMetadata({
@@ -24,9 +27,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { documentType } = await params;
 
-  if (!isApproverCategoryKey(documentType)) {
+  if (!isDocumentTypeKey(documentType)) {
     return {
       title: "Review Document - Approver",
+    };
+  }
+
+  if (documentType === "other-documents") {
+    return {
+      title: "Review Document - Other Documents",
+      description:
+        "Review other document content and add inline review comments.",
     };
   }
 
@@ -42,6 +53,14 @@ async function ApproverDocumentPreviewRouteContent({
   params: Promise<{ documentType: string }>;
 }) {
   const { documentType } = await params;
+
+  if (!isDocumentTypeKey(documentType)) {
+    notFound();
+  }
+
+  if (documentType === "other-documents") {
+    return <OtherDocumentReviewPageView />;
+  }
 
   if (!isApproverCategoryKey(documentType)) {
     notFound();

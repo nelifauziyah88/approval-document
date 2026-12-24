@@ -4,11 +4,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import * as React from "react";
 import { ApproverShell } from "../components/ApproverShell";
-import { formatCurrentApprovalTimestamp } from "../document-review/documentReviewData";
-import {
-  type OtherDocumentCommentItem,
-  OtherDocumentCommentPanel,
-} from "./OtherDocumentCommentPanel";
 import { OtherDocumentDetailModals } from "./OtherDocumentDetailModals";
 import {
   OtherDocumentPageCanvas,
@@ -55,19 +50,6 @@ function OtherDocumentApprovalDetailSession({
   const [placedSignature, setPlacedSignature] =
     React.useState<PlacedDigitalSignature | null>(null);
   const [isSignModalOpen, setIsSignModalOpen] = React.useState(false);
-
-  const [isReviewPanelOpen, setIsReviewPanelOpen] = React.useState(false);
-  const [comments, setComments] = React.useState<OtherDocumentCommentItem[]>([
-    {
-      id: `${initialDocument.id}-c1`,
-      author: initialDocument.requestor,
-      role: `Requestor (${initialDocument.department})`,
-      page: 1,
-      timestamp: `${initialDocument.submittedDate} 09:15`,
-      message:
-        "Submitted document for verification and digital signature approval.",
-    },
-  ]);
 
   const [notice, setNotice] = React.useState<{
     tone: "info" | "warning" | "success" | "danger";
@@ -121,18 +103,6 @@ function OtherDocumentApprovalDetailSession({
       tone: "info",
       text: "Digital signature removed. Click Digital Sign to create a new signature.",
     });
-  };
-
-  const handleAddComment = (message: string) => {
-    const newItem: OtherDocumentCommentItem = {
-      id: `cmt-${Date.now()}`,
-      author: initialDocument.approverName,
-      role: initialDocument.approverRole,
-      page: currentPage,
-      timestamp: formatCurrentApprovalTimestamp(),
-      message,
-    };
-    setComments((prev) => [...prev, newItem]);
   };
 
   const handleRequestApprove = () => {
@@ -354,14 +324,9 @@ function OtherDocumentApprovalDetailSession({
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsReviewPanelOpen((prev) => !prev)}
-            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 text-[12.5px] font-medium transition-colors ${
-              isReviewPanelOpen
-                ? "border-[#003EFF] bg-[#EFF4FF] text-[#003EFF]"
-                : "border-[#D0D7DE] bg-white text-[#505358] hover:border-[#003EFF]/40 hover:bg-slate-50 hover:text-[#003EFF]"
-            }`}
+          <Link
+            href={`/approver/other-documents/preview?id=${encodeURIComponent(initialDocument.id)}&from=detail`}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D0D7DE] bg-white px-3.5 text-[12.5px] font-medium text-[#505358] transition-colors hover:border-[#003EFF]/40 hover:bg-slate-50 hover:text-[#003EFF]"
           >
             <svg
               aria-hidden="true"
@@ -379,7 +344,7 @@ function OtherDocumentApprovalDetailSession({
               <path d="M16 17H8" />
             </svg>
             <span>Review Document</span>
-          </button>
+          </Link>
         </div>
 
         <div className="flex flex-col lg:flex-row">
@@ -393,16 +358,6 @@ function OtherDocumentApprovalDetailSession({
             onRequestEditSignature={() => setIsSignModalOpen(true)}
             onRemoveSignature={handleRemoveSignature}
           />
-
-          {isReviewPanelOpen ? (
-            <OtherDocumentCommentPanel
-              document={initialDocument}
-              comments={comments}
-              currentPage={currentPage}
-              onAddComment={handleAddComment}
-              onClose={() => setIsReviewPanelOpen(false)}
-            />
-          ) : null}
         </div>
       </section>
 

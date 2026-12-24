@@ -11,7 +11,6 @@ import {
   type OtherPendingDocumentItem,
   type OtherPendingFilterValues,
 } from "./otherPendingData";
-import { OtherPendingReviewModal } from "./OtherPendingReviewModal";
 import { OtherPendingTable } from "./OtherPendingTable";
 
 const DEFAULT_FILTERS: OtherPendingFilterValues = {
@@ -22,9 +21,9 @@ const DEFAULT_FILTERS: OtherPendingFilterValues = {
 
 function OtherPendingContent() {
   const router = useRouter();
-  const [itemsState, setItemsState] = React.useState<
-    OtherPendingDocumentItem[]
-  >(OTHER_PENDING_DOCUMENTS);
+  const [itemsState] = React.useState<OtherPendingDocumentItem[]>(
+    OTHER_PENDING_DOCUMENTS
+  );
 
   const [draftFilters, setDraftFilters] =
     React.useState<OtherPendingFilterValues>(DEFAULT_FILTERS);
@@ -33,9 +32,6 @@ function OtherPendingContent() {
   const [tableSearch, setTableSearch] = React.useState("");
   const [currentPage, setCurrentPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(10);
-  const [actionNotice, setActionNotice] = React.useState<string | null>(null);
-  const [reviewTarget, setReviewTarget] =
-    React.useState<OtherPendingDocumentItem | null>(null);
 
   const filteredItems = React.useMemo(() => {
     const query = tableSearch.trim().toLowerCase();
@@ -98,7 +94,6 @@ function OtherPendingContent() {
   const handleFilter = () => {
     setAppliedFilters(draftFilters);
     setCurrentPage(1);
-    setActionNotice(null);
   };
 
   const handleResetFilters = () => {
@@ -106,7 +101,6 @@ function OtherPendingContent() {
     setAppliedFilters(DEFAULT_FILTERS);
     setTableSearch("");
     setCurrentPage(1);
-    setActionNotice(null);
   };
 
   const handlePageSizeChange = (nextSize: number) => {
@@ -120,32 +114,9 @@ function OtherPendingContent() {
     );
   };
 
-  const handleReviewDecision = (
-    target: OtherPendingDocumentItem,
-    decision: "Approved" | "Rejected",
-    remarks: string
-  ) => {
-    setItemsState((prev) =>
-      prev.map((item) =>
-        item.id === target.id
-          ? {
-              ...item,
-              status: decision,
-              signedCount:
-                decision === "Approved"
-                  ? item.totalApprovers
-                  : item.signedCount,
-              rejectReason:
-                decision === "Rejected" ? remarks : item.rejectReason,
-            }
-          : item
-      )
-    );
-    setReviewTarget(null);
-    setActionNotice(
-      decision === "Approved"
-        ? `Document "${target.documentName}" has been approved.`
-        : `Document "${target.documentName}" was rejected with remarks: "${remarks}".`
+  const handleOpenReview = (item: OtherPendingDocumentItem) => {
+    router.push(
+      `/approver/other-documents/preview?id=${encodeURIComponent(item.id)}&from=list`
     );
   };
 
@@ -174,23 +145,6 @@ function OtherPendingContent() {
         onFilter={handleFilter}
         onReset={handleResetFilters}
       />
-
-      {actionNotice ? (
-        <div
-          role="status"
-          className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-[12.5px] text-[#003EFF]"
-        >
-          <span>{actionNotice}</span>
-          <button
-            type="button"
-            onClick={() => setActionNotice(null)}
-            aria-label="Dismiss notice"
-            className="cursor-pointer text-xs font-medium underline underline-offset-2"
-          >
-            Dismiss
-          </button>
-        </div>
-      ) : null}
 
       <section
         aria-label="Other documents pending list"
@@ -263,7 +217,7 @@ function OtherPendingContent() {
         <OtherPendingTable
           items={paginatedItems}
           onApprove={handleOpenDetail}
-          onReview={(item) => setReviewTarget(item)}
+          onReview={handleOpenReview}
         />
 
         <MySubmissionPagination
@@ -275,13 +229,6 @@ function OtherPendingContent() {
           onPageSizeChange={handlePageSizeChange}
         />
       </section>
-
-      <OtherPendingReviewModal
-        item={reviewTarget}
-        onClose={() => setReviewTarget(null)}
-        onOpenDetail={handleOpenDetail}
-        onSubmitDecision={handleReviewDecision}
-      />
     </div>
   );
 }

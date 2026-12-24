@@ -178,6 +178,14 @@ function resolveApproverActiveKey(
     return "other-documents:pending";
   }
 
+  if (pathname === "/approver/other-documents/completed") {
+    return "other-documents:completed";
+  }
+
+  if (pathname === "/approver/other-documents/rejected") {
+    return "other-documents:rejected";
+  }
+
   const stageMatch = pathname.match(/^\/approver\/([^/]+)\/([^/]+)/);
   if (
     stageMatch?.[1] &&
@@ -390,12 +398,14 @@ export function ApproverSidebar({
 
                     if (
                       category.id === "other-documents" &&
-                      item.id === "pending"
+                      (item.id === "pending" ||
+                        item.id === "completed" ||
+                        item.id === "rejected")
                     ) {
                       return (
                         <li key={item.id}>
                           <Link
-                            href="/approver/other-documents/pending"
+                            href={`/approver/other-documents/${item.id}`}
                             onClick={() => {
                               setPlaceholderSelection(null);
                               onCloseMobile();
