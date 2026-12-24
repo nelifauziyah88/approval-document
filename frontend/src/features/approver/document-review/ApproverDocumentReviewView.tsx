@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
 import { DocumentInfoCard } from "@/features/requestor/document-detail/DocumentInfoCard";
 import {
@@ -40,6 +40,7 @@ function ApproverDocumentReviewSession({
 }: {
   initialRecord: ApproverDocumentReviewRecord;
 }) {
+  const router = useRouter();
   const initialSetup = React.useMemo(
     () => buildInitialStagesForRecord(initialRecord),
     [initialRecord]
@@ -202,7 +203,15 @@ function ApproverDocumentReviewSession({
             record={initialRecord}
             stages={stages}
             overallStatus={overallStatus}
-            onOpenReviewModal={() => setIsReviewModalOpen(true)}
+            onOpenReviewModal={() => {
+              if (initialRecord.documentType !== "other-documents") {
+                router.push(
+                  `/approver/${initialRecord.documentType}/preview?id=${encodeURIComponent(initialRecord.id)}&stage=${encodeURIComponent(initialRecord.stage)}&from=detail`
+                );
+                return;
+              }
+              setIsReviewModalOpen(true);
+            }}
           />
         </div>
 

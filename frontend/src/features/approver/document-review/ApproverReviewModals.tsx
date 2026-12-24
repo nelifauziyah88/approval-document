@@ -4,6 +4,10 @@ import * as React from "react";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { DOCUMENT_TYPE_CONFIGS } from "@/features/requestor/upload-document/constants";
+import {
+  ApproverFormatPreviewFrame,
+  type ApproverReviewFormat,
+} from "../components/ApproverFormatPreviewFrame";
 import type {
   ApproverDocumentReviewRecord,
   ApproverSequentialStage,
@@ -126,7 +130,10 @@ function DocumentNotesDialog({
   onCloseReviewModal: () => void;
   onSaveReviewNotes: (notes: string) => void;
 }) {
+  const [reviewFormat, setReviewFormat] =
+    React.useState<ApproverReviewFormat>("docx");
   const [notes, setNotes] = React.useState("");
+  const isOtherDocument = record.documentType === "other-documents";
 
   const handleSave = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -142,7 +149,9 @@ function DocumentNotesDialog({
     >
       <form
         onSubmit={handleSave}
-        className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-5 shadow-xl"
+        className={`max-h-[90vh] w-full overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-xl ${
+          isOtherDocument ? "max-w-lg" : "max-w-3xl"
+        }`}
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
@@ -180,12 +189,29 @@ function DocumentNotesDialog({
         </div>
 
         <div className="mt-4 space-y-3 text-[13px] text-[#505358]">
-          <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
-            <p className="text-[11.5px] font-semibold text-slate-800">
-              Document Summary
-            </p>
-            <p className="mt-1 leading-relaxed">{record.description}</p>
-          </div>
+          {!isOtherDocument ? (
+            <ApproverFormatPreviewFrame
+              documentType={record.documentType}
+              documentNumber={record.documentNumber}
+              documentName={record.documentName}
+              revision={record.revision}
+              submittedDate={record.uploadedDate}
+              requestor={record.uploadedBy}
+              department={record.department}
+              relatedProject={record.relatedProject}
+              description={record.description}
+              statusLabel={record.overallStatus}
+              format={reviewFormat}
+              onFormatChange={setReviewFormat}
+            />
+          ) : (
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+              <p className="text-[11.5px] font-semibold text-slate-800">
+                Document Summary
+              </p>
+              <p className="mt-1 leading-relaxed">{record.description}</p>
+            </div>
+          )}
 
           <Textarea
             name="reviewNotes"

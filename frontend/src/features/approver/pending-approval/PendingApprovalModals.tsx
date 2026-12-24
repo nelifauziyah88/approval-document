@@ -4,6 +4,10 @@ import * as React from "react";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { DOCUMENT_TYPE_CONFIGS } from "@/features/requestor/upload-document/constants";
+import {
+  ApproverFormatPreviewFrame,
+  type ApproverReviewFormat,
+} from "../components/ApproverFormatPreviewFrame";
 import type { PendingApprovalItem } from "./pendingApprovalData";
 
 export interface PendingApprovalModalsProps {
@@ -32,6 +36,8 @@ function ReviewDocumentDialog({
     remarks: string
   ) => void;
 }) {
+  const [reviewFormat, setReviewFormat] =
+    React.useState<ApproverReviewFormat>("docx");
   const [remarks, setRemarks] = React.useState("");
   const [remarksError, setRemarksError] = React.useState<string | undefined>();
 
@@ -54,7 +60,7 @@ function ReviewDocumentDialog({
       aria-labelledby="review-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
     >
-      <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-5 shadow-xl">
+      <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-xl">
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
             <h3
@@ -114,14 +120,20 @@ function ReviewDocumentDialog({
             </div>
           </div>
 
-          <div>
-            <p className="text-[11.5px] font-semibold text-slate-800">
-              Description
-            </p>
-            <p className="mt-0.5 leading-relaxed">
-              {reviewTarget.description}
-            </p>
-          </div>
+          <ApproverFormatPreviewFrame
+            documentType={reviewTarget.documentType}
+            documentNumber={reviewTarget.documentNumber}
+            documentName={reviewTarget.documentName}
+            revision={reviewTarget.revision}
+            submittedDate={reviewTarget.submittedDate}
+            requestor={reviewTarget.requestor}
+            department={reviewTarget.department}
+            relatedProject={reviewTarget.relatedProject}
+            description={reviewTarget.description}
+            statusLabel={reviewTarget.status}
+            format={reviewFormat}
+            onFormatChange={setReviewFormat}
+          />
 
           <Textarea
             name="reviewRemarks"

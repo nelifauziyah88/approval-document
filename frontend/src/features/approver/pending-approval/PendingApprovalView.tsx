@@ -278,7 +278,11 @@ function PendingApprovalContent({
               `/approver/${item.documentType}/review?id=${encodeURIComponent(item.id)}&stage=${encodeURIComponent(item.stage)}`
             )
           }
-          onReview={(item) => setReviewTarget(item)}
+          onReview={(item) =>
+            router.push(
+              `/approver/${item.documentType}/preview?id=${encodeURIComponent(item.id)}&stage=${encodeURIComponent(item.stage)}&from=list`
+            )
+          }
         />
 
         <MySubmissionPagination
