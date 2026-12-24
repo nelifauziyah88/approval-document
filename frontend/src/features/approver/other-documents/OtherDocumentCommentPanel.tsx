@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import type { OtherPendingDocumentItem } from "./otherPendingData";
 
 export interface OtherDocumentCommentItem {
   id: string;
@@ -12,6 +13,7 @@ export interface OtherDocumentCommentItem {
 }
 
 export interface OtherDocumentCommentPanelProps {
+  document: OtherPendingDocumentItem;
   comments: OtherDocumentCommentItem[];
   currentPage: number;
   onAddComment: (message: string) => void;
@@ -19,6 +21,7 @@ export interface OtherDocumentCommentPanelProps {
 }
 
 export function OtherDocumentCommentPanel({
+  document,
   comments,
   currentPage,
   onAddComment,
@@ -38,22 +41,19 @@ export function OtherDocumentCommentPanel({
 
   return (
     <aside
-      aria-label="Document comments"
-      className="flex w-full shrink-0 flex-col border-t border-[#DEE2E6] bg-white lg:w-[300px] lg:border-t-0 lg:border-l"
+      aria-label="Review document panel"
+      className="flex w-full shrink-0 flex-col border-t border-[#DEE2E6] bg-white lg:w-[310px] lg:border-t-0 lg:border-l"
     >
       <div className="flex items-center justify-between gap-2 border-b border-[#EEF1F4] px-4 py-3">
         <div className="flex items-center gap-2">
           <h3 className="text-[13.5px] font-semibold text-slate-900">
-            Comments
+            Review Document
           </h3>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-[#505358]">
-            {comments.length}
-          </span>
         </div>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close comments panel"
+          aria-label="Close review document panel"
           className="cursor-pointer rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
         >
           <svg
@@ -72,10 +72,23 @@ export function OtherDocumentCommentPanel({
         </button>
       </div>
 
-      <div className="max-h-[430px] flex-1 space-y-2.5 overflow-y-auto p-4">
+      <div className="border-b border-[#EEF1F4] bg-[#FAFBFD] px-4 py-3 text-[12px]">
+        <p className="font-semibold text-slate-900">{document.documentName}</p>
+        <p className="mt-0.5 text-[11.5px] text-[#505358]">
+          {document.department} • {document.relatedProject}
+        </p>
+        <p className="mt-1.5 leading-relaxed text-[#505358]">
+          {document.description}
+        </p>
+      </div>
+
+      <div className="max-h-[360px] flex-1 space-y-2.5 overflow-y-auto p-4">
+        <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+          Review Notes ({comments.length})
+        </p>
         {comments.length === 0 ? (
           <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50/70 p-4 text-center text-[12px] text-slate-400">
-            No comments yet. Add review notes for this document below.
+            No review notes yet. Add notes for this document below.
           </p>
         ) : (
           comments.map((comment) => (
@@ -110,14 +123,14 @@ export function OtherDocumentCommentPanel({
           htmlFor="other-doc-comment-input"
           className="mb-1.5 block text-[11.5px] font-semibold text-slate-700"
         >
-          Add comment (Page {currentPage})
+          Add review note (Page {currentPage})
         </label>
         <textarea
           id="other-doc-comment-input"
           rows={3}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="Write a review comment..."
+          placeholder="Write a review note..."
           className="w-full resize-none rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-[12.5px] text-[#505358] placeholder:text-slate-400 focus:border-[#003EFF] focus:outline-none focus:ring-2 focus:ring-[#003EFF]/15"
         />
         <div className="mt-2 flex justify-end">
@@ -126,7 +139,7 @@ export function OtherDocumentCommentPanel({
             disabled={!draft.trim()}
             className="inline-flex h-8 cursor-pointer items-center justify-center rounded-md bg-[#003EFF] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#0033D6] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Post Comment
+            Save Note
           </button>
         </div>
       </form>

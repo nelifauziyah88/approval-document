@@ -10,7 +10,11 @@ import {
   OtherDocumentCommentPanel,
 } from "./OtherDocumentCommentPanel";
 import { OtherDocumentDetailModals } from "./OtherDocumentDetailModals";
-import { OtherDocumentPageCanvas } from "./OtherDocumentPageCanvas";
+import {
+  OtherDocumentPageCanvas,
+  type PlacedDigitalSignature,
+} from "./OtherDocumentPageCanvas";
+import { OtherDocumentSignatureModal } from "./OtherDocumentSignatureModal";
 import {
   findOtherPendingDocumentById,
   type OtherDocumentSignerSlot,
@@ -48,7 +52,11 @@ function OtherDocumentApprovalDetailSession({
   const [rejectionReason, setRejectionReason] = React.useState<string | null>(
     initialDocument.rejectReason !== "-" ? initialDocument.rejectReason : null
   );
-  const [isCommentsOpen, setIsCommentsOpen] = React.useState(false);
+  const [placedSignature, setPlacedSignature] =
+    React.useState<PlacedDigitalSignature | null>(null);
+  const [isSignModalOpen, setIsSignModalOpen] = React.useState(false);
+
+  const [isReviewPanelOpen, setIsReviewPanelOpen] = React.useState(false);
   const [comments, setComments] = React.useState<OtherDocumentCommentItem[]>([
     {
       id: `${initialDocument.id}-c1`,
@@ -65,71 +73,53 @@ function OtherDocumentApprovalDetailSession({
     tone: "info" | "warning" | "success" | "danger";
     text: string;
   } | null>(null);
-  const [isSubmitModalOpen, setIsSubmitModalOpen] = React.useState(false);
+  const [isApproveModalOpen, setIsApproveModalOpen] = React.useState(false);
   const [isRejectModalOpen, setIsRejectModalOpen] = React.useState(false);
 
   const isFinalized = status === "Approved" || status === "Rejected";
-  const currentSigner = signers.find((slot) => slot.isCurrentApprover);
-  const hasCurrentSigned = Boolean(currentSigner?.signed);
 
-  const handleToggleDigitalSign = () => {
-    if (isFinalized) {
+  const handleApplyDrawnSignature = (dataUrl: string) => {
+    const today = formatTodayDate();
+    setPlacedSignature((prev) => ({
+      dataUrl,
+      page: currentPage,
+      xPercent: prev?.xPercent ?? 12,
+      yPercent: prev?.yPercent ?? 74,
+      widthPx: prev?.widthPx ?? 156,
+      signedDate: today,
+      isLocked: false,
+    }));
+    setIsSignModalOpen(false);
+    setNotice({
+      tone: "info",
+      text: `Signature added to Page ${currentPage}. Drag to position it on the document, then click the green checklist (✓) to stamp it in place.`,
+    });
+  };
+
+  const handleMoveSignatureToCurrentPage = () => {
+    if (!placedSignature || isFinalized) {
       return;
     }
 
-    const today = formatTodayDate();
-    setSigners((prev) =>
-      prev.map((slot) =>
-        slot.isCurrentApprover
-          ? {
-              ...slot,
-              signed: !slot.signed,
-              signedDate: !slot.signed ? today : undefined,
-            }
-          : slot
-      )
-    );
-
-    if (!hasCurrentSigned) {
-      setNotice({
-        tone: "info",
-        text: `Digital signature placed on ${currentSigner?.roleTitle ?? "your"} signature field. You may now click Approve Document.`,
-      });
-    } else {
-      setNotice({
-        tone: "info",
-        text: "Digital signature removed from the draft preview.",
-      });
-    }
-  };
-
-  const handleDownloadDocument = () => {
-    const safeName = initialDocument.documentNumber.replace(
-      /[^a-zA-Z0-9-_]/g,
-      "_"
-    );
-    const content = [
-      `${initialDocument.documentName}`,
-      `Document Number: ${initialDocument.documentNumber}`,
-      `Revision: ${initialDocument.revision}`,
-      `Department: ${initialDocument.department}`,
-      `Requestor: ${initialDocument.requestor}`,
-      `Submitted Date: ${initialDocument.submittedDate}`,
-      "",
-      initialDocument.description,
-    ].join("\n");
-
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = window.document.createElement("a");
-    link.href = url;
-    link.download = `${safeName}_${initialDocument.revision}.txt`;
-    link.click();
-    URL.revokeObjectURL(url);
-
+    setPlacedSignature({
+      ...placedSignature,
+      page: currentPage,
+      isLocked: false,
+    });
     setNotice({
       tone: "info",
-      text: `Downloaded preview copy of "${initialDocument.documentName}".`,
+      text: `Signature moved to Page ${currentPage}. Drag to adjust its position and click the checklist (✓) to lock it.`,
+    });
+  };
+
+  const handleRemoveSignature = () => {
+    if (isFinalized) {
+      return;
+    }
+    setPlacedSignature(null);
+    setNotice({
+      tone: "info",
+      text: "Digital signature removed. Click Digital Sign to create a new signature.",
     });
   };
 
@@ -145,33 +135,41 @@ function OtherDocumentApprovalDetailSession({
     setComments((prev) => [...prev, newItem]);
   };
 
-  const handleRequestSubmit = () => {
+  const handleRequestApprove = () => {
     if (isFinalized) {
       return;
     }
 
-    if (!hasCurrentSigned) {
+    if (!placedSignature) {
       setNotice({
         tone: "warning",
-        text: "Please apply your Digital Sign on the document before clicking Approve Document.",
+        text: "Please click Digital Sign to draw and place your signature on the document before clicking Approve Document.",
       });
       return;
     }
 
-    setIsSubmitModalOpen(true);
+    setIsApproveModalOpen(true);
   };
 
-  const handleConfirmSubmit = () => {
-    const signedAfter = signers.filter((slot) => slot.signed).length;
-    const allSigned = signedAfter >= signers.length;
+  const handleConfirmApprove = () => {
+    const today = formatTodayDate();
+    const updatedSigners = signers.map((slot) =>
+      slot.isCurrentApprover
+        ? { ...slot, signed: true, signedDate: today }
+        : slot
+    );
+    const signedAfter = updatedSigners.filter((slot) => slot.signed).length;
+    const allSigned = signedAfter >= updatedSigners.length;
 
+    setSigners(updatedSigners);
+    setPlacedSignature((prev) => (prev ? { ...prev, isLocked: true } : prev));
     setStatus(allSigned ? "Approved" : "In Approval");
-    setIsSubmitModalOpen(false);
+    setIsApproveModalOpen(false);
     setNotice({
       tone: "success",
       text: allSigned
         ? `Document "${initialDocument.documentName}" has been signed and approved. All required signatures are complete.`
-        : `Your approval signature for "${initialDocument.documentName}" has been recorded (${signedAfter}/${signers.length} signed).`,
+        : `Your approval signature for "${initialDocument.documentName}" has been saved on Page ${placedSignature?.page ?? currentPage} (${signedAfter}/${updatedSigners.length} signed).`,
     });
   };
 
@@ -210,8 +208,8 @@ function OtherDocumentApprovalDetailSession({
             </span>
           </div>
           <p className="mt-0.5 text-[13px] text-[#505358]">
-            Review the document, place your digital signature, and approve or
-            reject before finalizing.
+            Review the document, draw and drag your digital signature onto the
+            required spot, then approve or reject.
           </p>
         </div>
 
@@ -265,32 +263,10 @@ function OtherDocumentApprovalDetailSession({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={handleDownloadDocument}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#D0D7DE] bg-white px-3.5 text-[12.5px] font-medium text-[#505358] transition-colors hover:border-[#003EFF]/40 hover:bg-slate-50 hover:text-[#003EFF]"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Download Document</span>
-            </button>
-
-            <button
-              type="button"
               disabled={isFinalized}
-              onClick={handleToggleDigitalSign}
+              onClick={() => setIsSignModalOpen(true)}
               className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-[12.5px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-                hasCurrentSigned
+                placedSignature
                   ? "border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
                   : "bg-[#003EFF] text-white hover:bg-[#0033D6]"
               }`}
@@ -305,17 +281,25 @@ function OtherDocumentApprovalDetailSession({
                 strokeLinejoin="round"
                 className="h-4 w-4"
               >
-                {hasCurrentSigned ? (
-                  <path d="M20 6 9 17l-5-5" />
-                ) : (
-                  <>
-                    <path d="M12 20h9" />
-                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                  </>
-                )}
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
               </svg>
-              <span>{hasCurrentSigned ? "Digital Signed" : "Digital Sign"}</span>
+              <span>
+                {placedSignature ? "Edit Digital Sign" : "Digital Sign"}
+              </span>
             </button>
+
+            {placedSignature &&
+            placedSignature.page !== currentPage &&
+            !isFinalized ? (
+              <button
+                type="button"
+                onClick={handleMoveSignatureToCurrentPage}
+                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#003EFF]/30 bg-[#EFF4FF] px-3 text-[12px] font-medium text-[#003EFF] transition-colors hover:bg-[#003EFF]/15"
+              >
+                <span>Move Sign to Page {currentPage}</span>
+              </button>
+            ) : null}
           </div>
 
           <div className="inline-flex items-center rounded-lg border border-[#DEE2E6] bg-white p-0.5">
@@ -372,9 +356,9 @@ function OtherDocumentApprovalDetailSession({
 
           <button
             type="button"
-            onClick={() => setIsCommentsOpen((prev) => !prev)}
+            onClick={() => setIsReviewPanelOpen((prev) => !prev)}
             className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 text-[12.5px] font-medium transition-colors ${
-              isCommentsOpen
+              isReviewPanelOpen
                 ? "border-[#003EFF] bg-[#EFF4FF] text-[#003EFF]"
                 : "border-[#D0D7DE] bg-white text-[#505358] hover:border-[#003EFF]/40 hover:bg-slate-50 hover:text-[#003EFF]"
             }`}
@@ -389,12 +373,12 @@ function OtherDocumentApprovalDetailSession({
               strokeLinejoin="round"
               className="h-4 w-4"
             >
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
             </svg>
-            <span>Comment</span>
-            <span className="rounded-full bg-[#003EFF]/10 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#003EFF]">
-              {comments.length}
-            </span>
+            <span>Review Document</span>
           </button>
         </div>
 
@@ -403,16 +387,20 @@ function OtherDocumentApprovalDetailSession({
             document={initialDocument}
             currentPage={currentPage}
             signers={signers}
+            placedSignature={placedSignature}
             isFinalized={isFinalized}
-            onToggleCurrentSignature={handleToggleDigitalSign}
+            onUpdatePlacedSignature={setPlacedSignature}
+            onRequestEditSignature={() => setIsSignModalOpen(true)}
+            onRemoveSignature={handleRemoveSignature}
           />
 
-          {isCommentsOpen ? (
+          {isReviewPanelOpen ? (
             <OtherDocumentCommentPanel
+              document={initialDocument}
               comments={comments}
               currentPage={currentPage}
               onAddComment={handleAddComment}
-              onClose={() => setIsCommentsOpen(false)}
+              onClose={() => setIsReviewPanelOpen(false)}
             />
           ) : null}
         </div>
@@ -465,7 +453,7 @@ function OtherDocumentApprovalDetailSession({
 
             <button
               type="button"
-              onClick={handleRequestSubmit}
+              onClick={handleRequestApprove}
               className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[#003EFF] px-5 text-[13px] font-semibold text-white shadow-xs transition-colors hover:bg-[#0033D6]"
             >
               <span>Approve Document</span>
@@ -487,13 +475,20 @@ function OtherDocumentApprovalDetailSession({
         ) : null}
       </div>
 
+      <OtherDocumentSignatureModal
+        isOpen={isSignModalOpen}
+        approverName={initialDocument.approverName}
+        onClose={() => setIsSignModalOpen(false)}
+        onApplySignature={handleApplyDrawnSignature}
+      />
+
       <OtherDocumentDetailModals
         document={initialDocument}
-        isSubmitModalOpen={isSubmitModalOpen}
+        isSubmitModalOpen={isApproveModalOpen}
         isRejectModalOpen={isRejectModalOpen}
-        onCloseSubmit={() => setIsSubmitModalOpen(false)}
+        onCloseSubmit={() => setIsApproveModalOpen(false)}
         onCloseReject={() => setIsRejectModalOpen(false)}
-        onConfirmSubmit={handleConfirmSubmit}
+        onConfirmSubmit={handleConfirmApprove}
         onConfirmReject={handleConfirmReject}
       />
     </div>
