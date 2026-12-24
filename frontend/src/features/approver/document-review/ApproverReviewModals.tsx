@@ -44,7 +44,9 @@ function RejectReasonDialog({
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!reason.trim()) {
-      setReasonError("Rejection reason is required before rejecting this document.");
+      setReasonError(
+        "Comment/Remarks is required before rejecting this document."
+      );
       return;
     }
     onConfirmReject(rejectStage, reason.trim());
@@ -55,66 +57,153 @@ function RejectReasonDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="approver-reject-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[1px]"
     >
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-xl"
+        className="w-full max-w-[560px] overflow-hidden rounded-2xl border border-[#DEE2E6] bg-white shadow-[0_20px_50px_rgba(15,23,42,0.16)]"
       >
-        <h3
-          id="approver-reject-modal-title"
-          className="text-[16px] font-bold text-slate-900"
-        >
-          Reject Document
-        </h3>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#505358]">
-          Rejecting{" "}
-          <span className="font-semibold text-slate-900">
-            {record.documentName}
-          </span>{" "}
-          ({record.documentNumber}) as{" "}
-          <span className="font-medium text-slate-800">
-            {rejectStage.approverName}
-          </span>
-          . Please state the reason for rejection.
-        </p>
+        <div className="flex items-start justify-between gap-4 border-b border-[#EEF1F4] px-6 py-4">
+          <div className="flex items-start gap-3">
+            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <div>
+              <h3
+                id="approver-reject-modal-title"
+                className="text-[16px] font-bold tracking-tight text-slate-900"
+              >
+                Reject Document
+              </h3>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-[#505358]">
+                Provide a clear reason before rejecting this document.
+              </p>
+            </div>
+          </div>
 
-        <div className="mt-4">
-          <Textarea
-            name="rejectionReason"
-            label="Rejection Reason"
-            placeholder="Write clear revision instructions or rejection reason..."
-            maxLength={500}
-            showCount
-            value={reason}
-            onChange={(event) => {
-              setReason(event.target.value);
-              if (reasonError) {
-                setReasonError(undefined);
-              }
-            }}
-            error={reasonError}
-            labelClassName="text-[12.5px] font-semibold text-slate-800"
-          />
+          <button
+            type="button"
+            onClick={onCloseReject}
+            aria-label="Close reject modal"
+            className="cursor-pointer rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
 
-        <div className="mt-5 flex justify-end gap-2.5">
-          <Button
+        <div className="space-y-4 px-6 py-5">
+          <div className="rounded-xl border border-[#E5E9F0] bg-[#F8FAFC] px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11.5px] font-semibold uppercase tracking-wide text-slate-500">
+                {DOCUMENT_TYPE_CONFIGS[record.documentType].label}
+              </span>
+              <span className="rounded-md border border-[#DEE2E6] bg-white px-2 py-0.5 text-[11.5px] font-medium text-[#505358]">
+                {record.documentNumber}
+              </span>
+            </div>
+            <p className="mt-1.5 text-[13.5px] font-semibold text-slate-900">
+              {record.documentName}
+            </p>
+            <p className="mt-1 text-[12px] text-[#505358]">
+              Rejected by{" "}
+              <span className="font-medium text-slate-800">
+                {rejectStage.approverName}
+              </span>{" "}
+              ({rejectStage.roleTitle})
+            </p>
+          </div>
+
+          <div>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label
+                htmlFor="approver-rejection-reason"
+                className="text-[13px] font-semibold text-slate-800"
+              >
+                Comment / Remarks <span className="text-red-600">*</span>
+              </label>
+              <span className="text-[11.5px] text-slate-400">
+                Visible to requester
+              </span>
+            </div>
+
+            <Textarea
+              id="approver-rejection-reason"
+              name="rejectionReason"
+              placeholder="Explain what needs to be revised or why this document is rejected..."
+              maxLength={500}
+              showCount
+              value={reason}
+              onChange={(event) => {
+                setReason(event.target.value);
+                if (reasonError) {
+                  setReasonError(undefined);
+                }
+              }}
+              error={reasonError}
+              className="min-h-[136px] rounded-lg border-[#CBD5E1] text-[13.5px] leading-relaxed focus:border-red-500 focus:ring-red-500/15"
+            />
+          </div>
+
+          <p className="text-[12px] leading-relaxed text-[#505358]">
+            This remark will be displayed to the requester and recorded in the
+            approval history.
+          </p>
+        </div>
+
+        <div className="flex items-center justify-end gap-2.5 border-t border-[#EEF1F4] bg-[#FAFBFD] px-6 py-3.5">
+          <button
             type="button"
-            variant="secondary"
             onClick={onCloseReject}
-            className="h-9 px-4 text-[13px]"
+            className="inline-flex h-9 cursor-pointer items-center justify-center rounded-lg border border-[#D0D7DE] bg-white px-4 text-[13px] font-medium text-[#505358] transition-colors hover:bg-slate-50 hover:text-slate-900"
           >
             Cancel
-          </Button>
-          <Button
+          </button>
+          <button
             type="submit"
-            variant="danger"
-            className="h-9 px-4 text-[13px]"
+            className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] px-4 text-[13px] font-semibold text-white shadow-xs transition-colors hover:bg-[#B91C1C]"
           >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3.5 w-3.5"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="m15 9-6 6" />
+              <path d="m9 9 6 6" />
+            </svg>
             Confirm Reject
-          </Button>
+          </button>
         </div>
       </form>
     </div>
