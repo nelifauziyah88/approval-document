@@ -79,6 +79,7 @@ export const ADMIN_SIDEBAR_NAV_ITEMS: AdminSidebarNavItem[] = [
     id: "document-type",
     label: "Document Type",
     icon: "document-type",
+    href: "/admin/document-type",
   },
   {
     id: "approval-flow",

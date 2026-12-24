@@ -180,24 +180,41 @@ export function AdminSidebar({
           const isSelected = activeItemKey === item.id;
 
           if (isCollapsed) {
+            const collapsedClassName = `flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors ${
+              isSelected
+                ? "bg-[#003EFF] text-white"
+                : "text-[#505358] hover:bg-slate-100 hover:text-[#505358]"
+            }`;
+
             return (
               <div key={item.id} className="flex justify-center">
-                <button
-                  type="button"
-                  title={item.label}
-                  aria-label={item.label}
-                  onClick={() => {
-                    setPlaceholderSelection({ path: pathname, key: item.id });
-                    onExpandDesktop?.();
-                  }}
-                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors ${
-                    isSelected
-                      ? "bg-[#003EFF] text-white"
-                      : "text-[#505358] hover:bg-slate-100 hover:text-[#505358]"
-                  }`}
-                >
-                  <AdminNavGlyph icon={item.icon} />
-                </button>
+                {item.href ? (
+                  <Link
+                    href={item.href}
+                    title={item.label}
+                    aria-label={item.label}
+                    onClick={() => {
+                      setPlaceholderSelection(null);
+                      onCloseMobile();
+                    }}
+                    className={collapsedClassName}
+                  >
+                    <AdminNavGlyph icon={item.icon} />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    title={item.label}
+                    aria-label={item.label}
+                    onClick={() => {
+                      setPlaceholderSelection({ path: pathname, key: item.id });
+                      onExpandDesktop?.();
+                    }}
+                    className={collapsedClassName}
+                  >
+                    <AdminNavGlyph icon={item.icon} />
+                  </button>
+                )}
               </div>
             );
           }
