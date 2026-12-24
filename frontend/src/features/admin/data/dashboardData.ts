@@ -85,11 +85,13 @@ export const ADMIN_SIDEBAR_NAV_ITEMS: AdminSidebarNavItem[] = [
     id: "approval-flow",
     label: "Approval Flow",
     icon: "approval-flow",
+    href: "/admin/approval-flow",
   },
   {
     id: "document-activity",
     label: "Document Activity",
     icon: "document-activity",
+    href: "/admin/document-activity",
   },
 ];
 

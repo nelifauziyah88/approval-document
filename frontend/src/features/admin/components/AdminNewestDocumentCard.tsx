@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 import type {
   AdminDocumentStatusLabel,
@@ -53,12 +54,12 @@ export function AdminNewestDocumentCard({
             </span>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="/admin/document-activity"
             className="shrink-0 cursor-pointer text-[12.5px] font-medium text-[#003EFF] transition-colors hover:text-[#0033D6] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003EFF]/40"
           >
             See all &rarr;
-          </button>
+          </Link>
         </div>
 
         <div className="mt-4 overflow-x-auto rounded-lg border border-[#DEE2E6]">
